@@ -14,7 +14,27 @@ concurrency:
   group: zonaok-live-manual
   cancel-in-progress: false
 jobs:
+  pausa_nadal:
+    name: Comprovar pausa temporal d'importacions
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.termini.outputs.run }}
+    steps:
+      - name: Reactivació automàtica 28/12/2026 a les 00:00 (Europe/Madrid)
+        id: termini
+        shell: bash
+        run: |
+          if (( $(date -u +%s) >= $(date -u -d '2026-12-27 23:00:00 UTC' +%s) )); then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Importacions en pausa fins al 28/12/2026 a les 00:00 Europe/Madrid."
+          fi
   recuperar:
+    needs: pausa_nadal
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

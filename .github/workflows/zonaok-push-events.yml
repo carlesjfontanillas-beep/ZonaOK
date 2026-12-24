@@ -63,8 +63,27 @@ concurrency:
   queue: max
 
 jobs:
+  pausa_nadal:
+    name: Comprovar pausa temporal d'importacions
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.termini.outputs.run }}
+    steps:
+      - name: Reactivació automàtica 28/12/2026 a les 00:00 (Europe/Madrid)
+        id: termini
+        shell: bash
+        run: |
+          if (( $(date -u +%s) >= $(date -u -d '2026-12-27 23:00:00 UTC' +%s) )); then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Importacions en pausa fins al 28/12/2026 a les 00:00 Europe/Madrid."
+          fi
   validar-canvis:
-    if: github.event_name == 'push'
+    needs: pausa_nadal
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (github.event_name == 'push') }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -96,8 +115,8 @@ jobs:
               print(lane, counts(observed), "storage verified", flush=True)
           PY
   recuperar-cua-push:
-    if: ${{ always() && !cancelled() && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-cua-push]') && needs.validar-canvis.result == 'success') || (github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'outbox_recovery')) }}
-    needs: validar-canvis
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (always() && !cancelled() && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-cua-push]') && needs.validar-canvis.result == 'success') || (github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'outbox_recovery'))) }}
+    needs: [pausa_nadal, validar-canvis]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
@@ -136,8 +155,8 @@ jobs:
             push-incidents-transport-report.json
 
   recuperar-nacional-avui:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-nacional-20261208]')
-    needs: validar-canvis
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-nacional-20261208]')) }}
+    needs: [pausa_nadal, validar-canvis]
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
@@ -249,7 +268,8 @@ jobs:
             push-incidents-transport-report.json
 
   schedule-gate:
-    if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes' && inputs.test_scenario != 'outbox_recovery' && inputs.test_scenario != 'ws_smoke' && inputs.test_scenario != 'ws_verify'
+    needs: pausa_nadal
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (github.event_name != 'push' && inputs.test_scenario != 'agenda_changes' && inputs.test_scenario != 'outbox_recovery' && inputs.test_scenario != 'ws_smoke' && inputs.test_scenario != 'ws_verify') }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -303,8 +323,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ZONAOK_PUSH_PRODUCTION: ${{ github.event_name == 'schedule' || inputs.test_scenario == 'production' || inputs.test_scenario == 'scheduled_now' }}
-    needs: schedule-gate
-    if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run == 'true' }}
+    needs: [pausa_nadal, schedule-gate]
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (always() && !cancelled() && needs.schedule-gate.outputs.run == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -576,8 +596,8 @@ jobs:
   avisos-he:
     env:
       GH_TOKEN: ${{ github.token }}
-    needs: schedule-gate
-    if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run_he == 'true' }}
+    needs: [pausa_nadal, schedule-gate]
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (always() && !cancelled() && needs.schedule-gate.outputs.run_he == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -641,8 +661,9 @@ jobs:
 
 
   canvis-agenda:
+    needs: pausa_nadal
     name: ZonaOK Push - Canvis verificats d'agenda
-    if: ${{ inputs.test_scenario == 'agenda_changes' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[agenda-push-recovery-20261207]')) }}
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (inputs.test_scenario == 'agenda_changes' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[agenda-push-recovery-20261207]'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -688,8 +709,9 @@ jobs:
             push-transport-report.json
 
   avisos-ws:
+    needs: pausa_nadal
     name: ZonaOK Push WS
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.test_scenario == 'scheduled_now' && inputs.match_cycle_only && !inputs.hc_only) || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verificar-ws-push]')))
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.test_scenario == 'scheduled_now' && inputs.match_cycle_only && !inputs.hc_only) || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verificar-ws-push]')))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
