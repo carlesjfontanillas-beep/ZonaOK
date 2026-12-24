@@ -140,50 +140,57 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-back:focus-visible{
  html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-medium-label{font-size:13px!important;white-space:nowrap!important}
 }
 
-/* Dedicated, full-screen shortcut screen. The original mast remains in the
-   document for focus restoration and native action handlers, but neither
-   the mast controls nor the dock are visible while the profile is open. */
-body.zok-profile-hub-open main.app>.mast{
- visibility:hidden!important;overflow:visible!important;
-}
+
+/* Compact shortcut directory: keep the common mast, hide only the dock.
+   Every row has five complete buttons, with the label inside the card. */
 body.zok-profile-hub-open :is(.zok-bottom-nav,.zok-jp-bottom){
  visibility:hidden!important;pointer-events:none!important;
 }
 html body main.app>.mast .zok-profile[open]>.zok-profile-panel.zok-profile-dashboard{
- position:fixed!important;inset:0 auto auto 50%!important;transform:translateX(-50%)!important;
+ position:fixed!important;inset:var(--zok-profile-top,55px) auto auto 50%!important;transform:translateX(-50%)!important;
  z-index:9999!important;visibility:visible!important;
  width:min(100vw,1024px)!important;max-width:1024px!important;
- height:var(--zok-profile-height,100dvh)!important;max-height:100dvh!important;
- padding:max(5px,env(safe-area-inset-top,0px)) max(7px,env(safe-area-inset-right,0px)) max(5px,env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px))!important;
- box-sizing:border-box!important;--zok-profile-icon:52px;--zok-profile-tile-height:70px;
+ height:var(--zok-profile-height,calc(100dvh - 55px))!important;max-height:100dvh!important;
+ padding:7px max(7px,env(safe-area-inset-right,0px)) max(5px,env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px))!important;
+ box-sizing:border-box!important;--zok-profile-tile-height:70px;--zok-profile-icon:34px;
 }
-.zok-profile-dashboard.zok-profile-condensed{--zok-profile-icon:48px!important;--zok-profile-tile-height:65px!important}
-.zok-profile-dashboard.zok-profile-dense{--zok-profile-icon:43px!important;--zok-profile-tile-height:58px!important}
-.zok-profile-dashboard .zok-profile-content{max-width:800px}
-.zok-profile-dashboard .zok-profile-heading{height:42px!important;margin-bottom:3px!important;padding:0 6px!important}
-html body main.app>.mast .zok-profile-dashboard .zok-profile-back{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
-.zok-profile-dashboard .zok-profile-group{margin:3px 0 0!important;padding:0 1px 3px!important}
-.zok-profile-dashboard .zok-profile-group-title{font-size:13px!important;margin:0 0 3px!important;padding:1px 2px!important}
-.zok-profile-dashboard .zok-profile-grid{gap:3px 5px!important}
+.zok-profile-dashboard .zok-profile-content{max-width:490px}
+.zok-profile-dashboard .zok-profile-heading{
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+ overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important;
+}
+.zok-profile-dashboard .zok-profile-group{margin:2px 0 0!important;padding:0 0 6px!important}
+.zok-profile-dashboard .zok-profile-group-title{font-size:13px!important;margin:0 0 4px!important;padding:1px 2px!important}
+.zok-profile-dashboard .zok-profile-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile:not([hidden]),
 html.zok-admin-device body main.app>.mast .zok-profile-dashboard #refresh-home.zok-profile-tile:not([hidden]){
- min-height:var(--zok-profile-tile-height)!important;gap:2px!important;padding:1px 0 2px!important;
- font-size:13px!important;line-height:1.04!important;
+ justify-content:center!important;align-items:center!important;
+ min-height:var(--zok-profile-tile-height)!important;height:var(--zok-profile-tile-height)!important;
+ gap:3px!important;padding:4px 2px!important;border:1px solid #91b7d16b!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#214d6d,#14344e)!important;box-shadow:0 2px 5px #06192d48!important;
+ box-sizing:border-box!important;font-size:13px!important;line-height:1.04!important;
 }
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-glyph{
- width:var(--zok-profile-icon)!important;height:var(--zok-profile-icon)!important;min-width:var(--zok-profile-icon)!important;flex:0 0 var(--zok-profile-icon)!important;
- border-radius:12px!important;padding:4px!important;
+ width:var(--zok-profile-icon)!important;height:var(--zok-profile-icon)!important;min-width:0!important;flex:0 0 var(--zok-profile-icon)!important;
+ border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;
 }
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-glyph :is(svg,img,span){
- width:calc(var(--zok-profile-icon) * .64)!important;height:calc(var(--zok-profile-icon) * .64)!important;
-}
-html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-glyph img{
- width:calc(var(--zok-profile-icon) * .72)!important;height:calc(var(--zok-profile-icon) * .72)!important;
+ width:100%!important;height:100%!important;font-size:var(--zok-profile-icon)!important;
 }
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-label{
- font-size:13px!important;line-height:1.04!important;padding:0!important;
+ font-size:var(--zok-profile-label-size,13px)!important;line-height:1.12!important;padding:0!important;
+ text-transform:none!important;white-space:nowrap!important;text-overflow:clip!important;overflow:hidden!important;
 }
-html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-long-label{font-size:12px!important;white-space:nowrap!important}
-.zok-profile-dashboard.zok-profile-dense .zok-profile-group-title{font-size:12px!important}
-html body main.app>.mast .zok-profile-dashboard.zok-profile-dense .zok-profile-tile>.zok-profile-label{font-size:12px!important}
-.zok-profile-dashboard .zok-profile-initial{bottom:4px!important}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile:is([aria-current="page"],[href^="favorits.html"]){
+ border-color:#fbc252!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile:is(:hover,:active,:focus-visible){
+ background:#305a77!important;border-color:#ffc17c!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-circular-count{
+ top:-3px!important;right:-2px!important;left:auto!important;
+}
+.zok-profile-dashboard .zok-profile-initial{bottom:0!important}
+.zok-profile-dashboard.zok-profile-condensed{--zok-profile-tile-height:64px;--zok-profile-icon:30px}
+.zok-profile-dashboard.zok-profile-dense{--zok-profile-tile-height:58px;--zok-profile-icon:27px}
+@media(min-width:700px){.zok-profile-dashboard{--zok-profile-tile-height:76px!important;--zok-profile-icon:38px!important}}

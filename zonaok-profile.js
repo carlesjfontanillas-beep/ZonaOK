@@ -110,10 +110,9 @@
   const all=[...panel.querySelectorAll('.zok-profile-action')],byHref=p=>all.find(b=>(b.getAttribute('href')||'').split('?')[0]===p);
   const favorite=byHref('favorits.html'),notifications=byHref('notificacions.html'),circ=byHref('circulars.html')||byHref('circulars-fecapa.html'),about=byHref('que-es-zonaok.html'),guide=byHref('ajuda.html');
   const pref=all.find(b=>b.id==='zok-planning-prefs'),refresh=all.find(b=>b.id==='refresh-home');
-  const content=make('div','zok-profile-content'),bar=make('div','zok-profile-heading'),back=make('button','zok-profile-back');
-  heading=make('h1','','El meu perfil');heading.id='zok-profile-title';heading.tabIndex=-1;
-  back.type='button';back.title='Torna enrere';back.setAttribute('aria-label','Torna enrere');back.append(svg('<path d="m14 6-6 6 6 6M8 12h12"/>'));back.onclick=()=>close(true);
-  bar.append(heading,back);content.append(bar);
+  const content=make('div','zok-profile-content');
+  heading=make('h1','zok-profile-heading','El meu perfil');heading.id='zok-profile-title';heading.tabIndex=-1;
+  content.append(heading);
   const consult=group('Consultes');consultGrid=consult.grid;content.append(consult.section);
   const fav=group('Els meus favorits');favoritesGrid=fav.grid;preferredLink=original(favorite,labels[0]);content.append(fav.section);
   const agenda=group('Agenda i planificació');
@@ -134,15 +133,40 @@
   if(refresh){const admin=group('Administració','zok-profile-admin');admin.grid.append(original(refresh,labels[6]));content.append(admin.section)}
   panel.replaceChildren(content);built=true;rebuildNav();
  }
+ function fitLabels(){
+  const short={'Classificacions':'Classif.','Notificacions':'Notific.','Entrenament':'Entren.','Preferències':'Prefer.','Què és ZonaOK?':'Què és Z.','Guia ràpida':'Guia ràp.','Sant celoni':'Sant cel.'};
+  for(const label of panel.querySelectorAll('.zok-profile-tile>.zok-profile-label')){
+   if(!label.getClientRects().length)continue;
+   const tile=label.parentElement;
+   if(!label.dataset.fullLabel){
+    const original=label.textContent.trim();
+    const lower=original.toLocaleLowerCase('ca');
+    const sentence=lower.charAt(0).toLocaleUpperCase('ca')+lower.slice(1);
+    label.dataset.fullLabel=sentence.replace(/zonaok/gi,'ZonaOK');
+    if(!tile.title)tile.title=original;
+    if(!tile.hasAttribute('aria-label'))tile.setAttribute('aria-label',original);
+   }
+   const full=label.dataset.fullLabel;
+   label.textContent=full;label.style.setProperty('--zok-profile-label-size','13px');
+   if(label.scrollWidth>label.clientWidth)label.style.setProperty('--zok-profile-label-size','12px');
+   if(label.scrollWidth>label.clientWidth&&short[full])label.textContent=short[full];
+   if(label.scrollWidth>label.clientWidth){
+    let chars=Array.from(full);do{chars.pop();label.textContent=chars.join('').trimEnd()+'.'}while(chars.length>1&&label.scrollWidth>label.clientWidth);
+   }
+  }
+ }
  function measure(){
   if(!active)return;
   const vh=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
-  panel.style.setProperty('--zok-profile-height',Math.floor(vh)+'px');
+  const top=Math.max(0,Math.ceil(mast.getBoundingClientRect().bottom));
+  panel.style.setProperty('--zok-profile-top',top+'px');
+  panel.style.setProperty('--zok-profile-height',Math.max(0,Math.floor(vh-top))+'px');
   // Fit the menu in one screen whenever its shortcut count permits.
   // Very large favorite collections remain scrollable instead of hiding entries.
   panel.classList.remove('zok-profile-condensed','zok-profile-dense');
   if(panel.scrollHeight>panel.clientHeight+1)panel.classList.add('zok-profile-condensed');
   if(panel.scrollHeight>panel.clientHeight+1)panel.classList.add('zok-profile-dense');
+  fitLabels();
  }
  function open(){
   if(active)return;build();rebuildNav();active=true;
@@ -157,7 +181,7 @@
    navObserver.observe(nav,{childList:true,subtree:true});
   }
   window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
-  heading?.focus({preventScroll:true});
+  panel.querySelector('.zok-profile-tile:not([hidden])')?.focus({preventScroll:true});
  }
  function close(restore=false){
   if(profile.open)profile.open=false;
