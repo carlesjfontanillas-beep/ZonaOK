@@ -90,7 +90,45 @@ export function nextActaPresence(a,day=today()){
  return roster[side].includes(pid)?{state:'present',label:'Consta a l’acta'}:{state:'absent',label:'No consta a l’acta'};
 }
 function readLocal(k,fallback){try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch{return fallback}}
-function clubKey(fed,name){return key(fed,norm(name))}
+function clubEntryKey(fed,m,s){return JSON.stringify([fed,String(m.league||''),norm(team(m,s)),norm(club(m,s))])}
+function clubRecords(packet,fed){
+ return [...new Map(packet.matches.flatMap(m=>[0,1].map(side=>[clubEntryKey(fed,m,side),{fed,team:team(m,side),raw:club(m,side),leagueId:m.league}]))).entries()];
+}
+let clubCatalogPromise=null;
+function readClubCatalog(){
+ if(clubCatalogPromise)return clubCatalogPromise;
+ clubCatalogPromise=(async()=>{
+  const mod=await import('./zonaok-club-catalog.mjs?v=20261215-club-id1');
+  let packet={season:'2026/2027',clubLogos:window.ZonaOKFullAgendaClubLogos||{},clubAliases:window.ZonaOKFullAgendaClubAliases||{}};
+  if(!Object.keys(packet.clubLogos).length){
+   try{const response=await fetch('zonaok-agenda-setmanes.json',{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);const p=await response.json();if(p?.schema==='zonaok-partits-total-v1'&&p.season==='2026/2027')packet={season:p.season,clubLogos:p.clubLogos||{},clubAliases:p.clubAliases||{}};}catch{}
+  }
+  return {mod,packet};
+ })().catch(e=>{clubCatalogPromise=null;throw e});
+ return clubCatalogPromise;
+}
+// Use the exact same resolver (and public crest/alias catalogue) as Favorits.
+// Only the filter is grouped: per-team discipline and roster identities stay intact.
+export function groupAlertClubs(items,mod,packet){
+ const entries=items.flatMap(x=>x.clubRecords||[]),uniqueTeams=[...new Map(entries.map(([,r])=>[norm(r.team),{team:r.team}])).values()];
+ const resolve=mod?.makeClubResolver?.(uniqueTeams,packet?.clubLogos||{})||(r=>r.team);
+ const official=mod?.makeHcClubResolver?.(packet)||(()=>null);
+ const groups=new Map(),entryGroups=new Map();
+ for(const [id,r] of entries){
+  // FCP's league-scoped identity resolves otherwise ambiguous aliases.
+  // RFEP is resolved using the shared Favorites club resolver, never FCP IDs.
+  const verified=r.fed==='HC'?official(r.team,'','',r.leagueId):null;
+  const fromTeam=resolve({team:r.team,leagueId:r.leagueId});
+  const fromRaw=resolve({team:r.raw,leagueId:r.leagueId});
+  const name=verified?.name||((!fromTeam||norm(fromTeam)===norm(r.team))&&r.raw&&norm(r.raw)!==norm(r.team)?fromRaw||fromTeam:fromTeam)||r.raw||r.team;
+  if(!name||!norm(name))continue;
+  const k=norm(name);let group=groups.get(k);
+  if(!group){group={id:k,n:name,feds:new Set(),aliases:new Set()};groups.set(k,group)}
+  group.feds.add(r.fed);for(const n of [name,r.team,r.raw])if(n&&norm(n))group.aliases.add(norm(n));
+  entryGroups.set(id,k);
+ }
+ return {groups:[...groups.values()],key(a){return entryGroups.get(clubEntryKey(a.fed,a.match,a.side))||norm(a.club||a.team)}};
+}
 function favoriteScope(){
  const p=readLocal('ZONAOK_FAVORITS_V1',{}),j=readLocal('zonaok.jugadors.preferences.v1',{});
  const clubs=new Set((p.clubs||[]).map(norm)),teams=(p.teams||[]).filter(x=>typeof x==='string').map(x=>x.split('|')),leagues=(p.categories||[]).concat(p.competitions||[]).map(norm);
@@ -149,7 +187,7 @@ async function refresh(force=false){
  }
  pending=Promise.allSettled(['HC','HE'].map(async fed=>{
   const p=await packet(fed),rows=computeAlerts(p,fed);
-  return {fed,rows,categories:[...new Map(p.matches.map(m=>{const c=alertCategory(fed,m.category,m.competition);return [c.label,c]})).values()],clubs:[...new Map(p.matches.flatMap(m=>[0,1].map(s=>[clubKey(fed,club(m,s)),club(m,s)]))).entries()].filter(([k,n])=>n&&norm(n)),season:p.season,asOf:p.asOf,agendaAsOf:p.agendaAsOf,final:p.matches.filter(m=>m.final).length,complete:p.matches.filter(m=>m.covered).length};
+  return {fed,rows,categories:[...new Map(p.matches.map(m=>{const c=alertCategory(fed,m.category,m.competition);return [c.label,c]})).values()],clubRecords:clubRecords(p,fed),season:p.season,asOf:p.asOf,agendaAsOf:p.agendaAsOf,final:p.matches.filter(m=>m.final).length,complete:p.matches.filter(m=>m.covered).length};
  })).then(rs=>{
   const items=rs.filter(r=>r.status==='fulfilled').map(r=>r.value);
   data={items,failed:['HC','HE'].filter(f=>!items.some(x=>x.fed===f))};checked=Date.now();updateCount();return data;
@@ -380,12 +418,12 @@ function card(a){
 async function showSanctions(force=false){
  playerLookup?.destroy?.();playerLookup=null;sanctionFedChange=null;const gen=++generation;body.replaceChildren(make('p','Carregant actes i targetes…','za-note'));
  const shirts=loadShirts();
- const d=await refresh(force);if(gen!==generation||tab!=='sanctions'||!dialog.open)return;
+ const d=await refresh(force);const catalog=await readClubCatalog().catch(()=>({mod:null,packet:null}));const clubGroups=groupAlertClubs(d.items,catalog.mod,catalog.packet);if(gen!==generation||tab!=='sanctions'||!dialog.open)return;
  body.replaceChildren();const fav=favoriteScope(),controls=make('div',null,'za-filters'),all=d.items.flatMap(x=>x.rows);
  const state={fed:currentFederation(),category:'',club:'',mode:'active',selected:null};let limit=50;
  const filters=()=>{
-  const results=all.filter(a=>(state.fed==='all'||a.fed===state.fed)&&(!state.category||alertCategory(a.fed,a.category,a.competition).label===state.category)&&(!state.club||clubKey(a.fed,a.club)===state.club)&&(state.selected===null||a.pid===state.selected.pid&&a.fed===state.selected.fed));
-  return results.sort((a,b)=>Number(fav.match(b))-Number(fav.match(a)));
+  const results=all.filter(a=>(state.fed==='all'||a.fed===state.fed)&&(!state.category||alertCategory(a.fed,a.category,a.competition).label===state.category)&&(!state.club||clubGroups.key(a)===state.club)&&(state.selected===null||a.pid===state.selected.pid&&a.fed===state.selected.fed));
+  return results.sort((a,b)=>Number(fav.match(b)||fav.clubs.has(clubGroups.key(b)))-Number(fav.match(a)||fav.clubs.has(clubGroups.key(a))));
  };
  const [catWrap,cat]=select('Categoria',[['','Categoria: totes']],'',()=>{state.category=cat.value;paint()});
  const modes=make('div',null,'za-mode-tabs');modes.setAttribute('role','group');modes.setAttribute('aria-label','Mostra avisos');
@@ -393,7 +431,7 @@ async function showSanctions(force=false){
  for(const [v,l,aria] of modeValues){const b=button(l,()=>{state.mode=v;for(const x of modes.children)x.setAttribute('aria-pressed',String(x.dataset.mode===v));paint()});b.dataset.mode=v;b.setAttribute('aria-label',aria);b.setAttribute('aria-pressed',String(v===state.mode));modes.append(b);}
  cat.setAttribute('aria-label','Categoria');
  const clubRow=make('div',null,'za-club-row'),clubInput=make('input'),clubResults=make('div',null,'za-club-results');
- clubInput.type='text';clubInput.inputMode='search';clubInput.autocomplete='off';clubInput.placeholder='Cerca club';clubInput.setAttribute('aria-label','Club');clubInput.setAttribute('role','combobox');clubInput.setAttribute('aria-autocomplete','list');clubInput.setAttribute('aria-expanded','false');
+ clubInput.type='text';if(!catalog.mod){clubInput.disabled=true;clubInput.placeholder='Clubs no disponibles';}clubInput.inputMode='search';clubInput.autocomplete='off';clubInput.placeholder=catalog.mod?'Cerca club':'Clubs no disponibles';clubInput.setAttribute('aria-label','Club');clubInput.setAttribute('role','combobox');clubInput.setAttribute('aria-autocomplete','list');clubInput.setAttribute('aria-expanded','false');
  clubResults.id='za-club-results';clubResults.setAttribute('role','listbox');clubResults.setAttribute('aria-label','Clubs');clubResults.hidden=true;clubInput.setAttribute('aria-controls',clubResults.id);
  let clubOptions=[],visibleClubs=[],clubActive=-1;
  const clearClub=button('×',()=>chooseClub(''),'za-club-clear');clearClub.setAttribute('aria-label','Esborra el club');clearClub.hidden=true;
@@ -404,7 +442,7 @@ async function showSanctions(force=false){
  function showClubOptions(){
   const q=norm(clubInput.value),selectedLabel=clubOptions.find(x=>x.id===state.club)?.label;
   const words=clubInput.value===selectedLabel?[]:q.split(' ').filter(Boolean);
-  visibleClubs=[{id:'',label:'Tots els clubs'},...clubOptions.filter(x=>words.every(w=>norm(x.label).includes(w)))];
+  visibleClubs=[{id:'',label:'Tots els clubs'},...clubOptions.filter(x=>words.every(w=>[norm(x.label),...x.aliases].some(n=>n.includes(w))))];
   clubResults.replaceChildren();clubActive=-1;clubInput.removeAttribute('aria-activedescendant');
   for(const [i,x] of visibleClubs.entries()){
    const opt=button((x.favorite?'★ ':'')+x.label,()=>chooseClub(x.id),x.favorite?'za-club-favorite':'');
@@ -436,11 +474,11 @@ async function showSanctions(force=false){
   cat.replaceChildren();if(!categories.includes(state.category))state.category='';for(const v of ['',...categories]){const o=make('option',v||'Categoria: totes');o.value=v;cat.append(o)}cat.value=state.category;categoryPicker.sync();
  }
  function updateClubs(){
-  const opts=d.items.filter(x=>state.fed==='all'||x.fed===state.fed).flatMap(x=>x.clubs.map(([id,n])=>({id,n,fed:x.fed})));
-  opts.sort((a,b)=>Number(fav.clubs.has(norm(b.n)))-Number(fav.clubs.has(norm(a.n)))||a.n.localeCompare(b.n,'ca')||a.fed.localeCompare(b.fed));
-  const names=new Map();for(const x of opts)names.set(norm(x.n),(names.get(norm(x.n))||0)+1);
+  const opts=clubGroups.groups.filter(x=>state.fed==='all'||x.feds.has(state.fed));
+  const isFavorite=x=>fav.clubs.has(x.id)||[...x.aliases].some(n=>fav.clubs.has(n));
+  opts.sort((a,b)=>Number(isFavorite(b))-Number(isFavorite(a))||a.n.localeCompare(b.n,'ca'));
   if(!opts.some(x=>x.id===state.club))state.club='';
-  clubOptions=opts.map(x=>({...x,label:x.n+(names.get(norm(x.n))>1?' · '+x.fed:''),favorite:fav.clubs.has(norm(x.n))}));
+  clubOptions=opts.map(x=>({...x,label:x.n,favorite:isFavorite(x)}));
   syncClub();
  }
  function render(){

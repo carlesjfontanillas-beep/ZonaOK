@@ -138,7 +138,7 @@
   const u=new URL('favorits.html',location.href);u.searchParams.set('zokQuickPick',kind);location.href=u.href;
  }
  let alertsModule=null;
- function loadAlerts(){if(!alertsModule)alertsModule=import('./zonaok-alerts.js?v=20261224-alert-catpicker1').catch(e=>{alertsModule=null;throw e});return alertsModule;}
+ function loadAlerts(){if(!alertsModule)alertsModule=import('./zonaok-alerts.js?v=20261224-alert-clubgroups1').catch(e=>{alertsModule=null;throw e});return alertsModule;}
  function openAlerts(){loadAlerts().then(()=>window.ZonaOKAlerts?.open()).catch(()=>alert('No s’han pogut obrir les alertes. Torna-ho a provar.'));}
  // Refresh personalized alert counts on Home and resume, without fetching on
  // every subpage or for people with no followed clubs, teams or players.
