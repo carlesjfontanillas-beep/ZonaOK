@@ -187,6 +187,12 @@ html body .zok-alerts-dialog .zok-informative .zok-ia-filterrow select{appearanc
 .zok-informative .zok-ia-name{font-size:16px;font-weight:750;display:block;overflow-wrap:anywhere}
 .zok-informative .zok-ia-competition,.zok-informative .zok-ia-reason{font-size:14px;color:#c7dce7;display:block;overflow-wrap:anywhere}
 .zok-informative .zok-ia-itembody{min-width:0}
+.zok-informative .zok-ia-team{cursor:pointer}
+.zok-informative .zok-ia-itembody[role=button]{cursor:pointer;align-self:stretch;display:flex;flex-direction:column;justify-content:center;text-align:left;outline-offset:3px}
+.zok-informative .zok-ia-itembody:focus-visible,.zok-informative .zok-ia-link:focus-visible{outline:2px solid #ffc95f;outline-offset:2px}
+html body .zok-alerts-dialog .zok-informative .zok-ia-link{box-sizing:border-box;min-width:44px;width:44px;height:44px;padding:0;display:grid;place-items:center;line-height:1;text-decoration:none;color:#ffc95f;flex:none}
+.zok-informative .zok-ia-link svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
 .zok-informative .zok-ia-link{min-width:44px;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;color:#ffc95f;font-size:18px}
 .zok-informative .zok-ia-confirmed{border-color:#5d956b}
 .zok-informative .zok-ia-more{width:100%}
@@ -223,15 +229,30 @@ function teamCard(t,kind){
  if(kind!=='available'&&!(kind==='published-gap'&&t.reason==='Sense partit registrat'))body.append(make('span','zok-ia-reason',t.reason));
  else if(t.next)body.append(make('span','zok-ia-reason','Següent registrat: '+humanDate(t.next)));
  card.append(body);
- const a=make('button','zok-ia-link','↗');a.type='button';a.title='Partits de l’equip';a.setAttribute('aria-label','Obrir partits de '+t.name+' · '+t.competition);card.append(a);
+ // Separate the native team action from the external federation link.
+ // No nested button/anchor and no external page on a card click.
+ const aUrl=sourceUrl(t.fed,t.league);
+ if(aUrl){
+  const a=make('a','zok-ia-link');a.href=aUrl;a.target='_blank';a.rel='noopener noreferrer';
+  const label=t.fed==='HC'?'FECAPA':'RFEP';a.title='Calendari '+label;a.setAttribute('aria-label','Obrir calendari '+label+' · '+t.competition);
+  const mark=t.fed==='HC'?'<path d="M4 20V4h7M4 11h6M14 4v16m6-16-6 8 6 8"/>':'<path d="M3 20V4h5a4 4 0 0 1 0 8H3m5 0 4 8M15 20V4h7m-7 8h6"/>';
+  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+mark+'</svg>';
+  a.addEventListener('click',e=>e.stopPropagation());card.append(a);
+ }else card.style.gridTemplateColumns='minmax(0,1fr)';
  const row={home:t.name,homeTeamId:t.teamId||'',competition:t.competition,leagueId:t.league||'',federation:t.fed};
- const bind=()=>{if(!window.ZonaOKTeamLink?.bind)return false;window.ZonaOKTeamLink.bind(a,row,'home',t.name);a.setAttribute('aria-label','Obrir partits de '+t.name+' · '+t.competition);return true;};
+ const label='Obrir partits de '+t.name+' · '+t.competition;
+ body.tabIndex=0;body.setAttribute('role','button');body.setAttribute('aria-haspopup','dialog');body.setAttribute('aria-label',label);
+ const bind=()=>{if(!window.ZonaOKTeamLink?.bind)return false;window.ZonaOKTeamLink.bind(body,row,'home',t.name);body.setAttribute('aria-label',label);return true;};
  if(!bind()){
-  const lazy=async e=>{e.preventDefault();e.stopPropagation();if(a.disabled)return;a.disabled=true;
-   try{await import('./zonaok-equips.js?v=20261224-quick6');if(!bind())throw Error('Fitxa no disponible');a.removeEventListener('click',lazy);a.disabled=false;a.click();}
-   catch{a.disabled=false;const msg=card.querySelector('.zok-ia-link-failed')||make('p','zok-ia-reason zok-ia-link-failed');msg.textContent='Fitxa de l’equip no disponible';if(!msg.isConnected)body.append(msg);}
-  };a.addEventListener('click',lazy);
+  let busy=false;
+  const lazy=async e=>{e.preventDefault();e.stopPropagation();if(busy)return;busy=true;body.setAttribute('aria-busy','true');
+   try{await import('./zonaok-equips.js?v=20261224-quick6');if(!bind())throw Error('Fitxa no disponible');body.removeEventListener('click',lazy);body.removeEventListener('keydown',keyAction);body.removeAttribute('aria-busy');body.click();}
+   catch{busy=false;body.removeAttribute('aria-busy');const msg=card.querySelector('.zok-ia-link-failed')||make('p','zok-ia-reason zok-ia-link-failed');msg.textContent='Fitxa de l’equip no disponible';if(!msg.isConnected)body.append(msg);}
+  };
+  const keyAction=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)void lazy(e);};
+  body.addEventListener('click',lazy);body.addEventListener('keydown',keyAction);
  }
+ card.addEventListener('click',e=>{if(!e.target.closest('.zok-ia-itembody,.zok-ia-link'))body.click();});
  return card;
 }
 function fillList(host,items,kind){
