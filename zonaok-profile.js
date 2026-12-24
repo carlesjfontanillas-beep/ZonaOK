@@ -70,7 +70,7 @@
   const g=glyph(b,icon||make('span','zok-profile-symbol','☆'));
   const initial=source?.querySelector('.nav-player-initial');
   if(initial)g.append(make('b','zok-profile-initial',initial.textContent));
-  b.append(make('span','zok-profile-label'+(label==='Classificacions'?' zok-profile-long-label':''),label));
+  b.append(make('span','zok-profile-label'+(label==='Classificacions'?' zok-profile-long-label':label==='Entrenament'?' zok-profile-medium-label':''),label));
   b.onclick=onClick;return b;
  }
  function shortcut(key,label){
@@ -165,6 +165,7 @@
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&profile.open){event.preventDefault();close(true)}});
  window.addEventListener('pageshow',()=>close(false));
 })();
+
 
 
 (() => {

@@ -137,4 +137,5 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-back:focus-visible{
 @media(max-width:365px){.zok-profile-dashboard .zok-profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:366px) and (max-width:430px){
  html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-long-label{font-size:12px!important;white-space:nowrap!important}
+ html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-medium-label{font-size:13px!important;white-space:nowrap!important}
 }
