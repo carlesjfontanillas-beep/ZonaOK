@@ -177,7 +177,7 @@
   const agenda=group('Circulars i agenda','zok-profile-agenda');
   const friendly=shortcut('amistos','Partit amistós');
   const alertTile=tile('Alertes',icons.alertes(),openAlerts);alertTile.dataset.zokShortcut='alertes';
-  for(const b of [original(circ,labels[2]),friendly,shortcut('entrenament','Entrenament'),alertTile,original(refresh,labels[6])])if(b)agenda.grid.append(b);
+  for(const b of [original(circ,labels[2]),friendly,shortcut('entrenament','Entreno'),alertTile,original(refresh,labels[6])])if(b)agenda.grid.append(b);
   content.append(agenda.section);
   const info=group('Informació i ajuda','zok-profile-info');
   const contact=tile('Contacte',icons.contacte(),()=>window.ZonaOKContact?.open());contact.dataset.zokShortcut='contacte';contact.classList.add('zok-profile-contact');
