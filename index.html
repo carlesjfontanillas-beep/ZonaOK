@@ -573,7 +573,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 }
 </style>
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
-<script src="zonaok-nav-shared.js?v=20261224-favgroups1"></script>
+<script src="zonaok-nav-shared.js?v=20261224-favgroups2"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
 <script src="zonaok-ranking.js?v=20261223-pronostic-info1"></script>
 <style>
@@ -3813,6 +3813,10 @@ const LEAGUES={4789:{name:'Alev\u00ED OR 3',short:'Bar\u00E7a Alev\u00ED',team:/
 const KEY='ZONAOK_FECAPA_SAFARI_V2',OLD='ZONAOK_FECAPA_SAFARI_V1';
 const WEEK_KEY='ZONAOK_SETMANA_ACTIVA_V2';
 const $$=s=>document.querySelector(s), mk=(tag,cls,content)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;};
+let trainingView=new URLSearchParams(location.search).get('zokTrainingFavorite')||'';
+if(!window.ZonaOKSharedNav.trainingChoice(trainingView))trainingView='';
+if(trainingView){const u=new URL(location.href);u.searchParams.delete('zokTrainingFavorite');history.replaceState(history.state,'',u.href);}
+window.ZonaOKTrainingFavoriteFilter=()=>trainingView;
 let store=load(), section='home', selectedMonday=restoreMonday(), showSeason=false, totalAgendaRows=[];
 window.ZonaOKCurrentWeek=()=>selectedMonday;
 // V19: Inici i clubs tenen filtre SETMANAL; Magí i Ton sempre TEMPORADA.
@@ -4209,7 +4213,7 @@ function zonaokHomeFavoriteTitle(teamFavorites,clubFavorites){
  return {full,visible:labels.map((n,i)=>keys.indexOf(keys[i])===keys.lastIndexOf(keys[i])?n:names[i]).join(' · '),many};
 }
 function zonaokSetHomeFavoriteTitle(title,teamFavorites,clubFavorites){
- const {full,visible,many}=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);
+ const {full,visible,many}=trainingView?{full:window.ZonaOKSharedNav.trainingChoice(trainingView),visible:window.ZonaOKSharedNav.trainingChoice(trainingView),many:false}:zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);
  title.dataset.many=many?'1':'0';
  title.textContent=visible;
  title.title=full;
@@ -4421,7 +4425,13 @@ function renderHome(){
  window.ZonaOKFriendlies?.renderWeek(chosenWeek(),exportICS,matchFilter);
 }
 function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorites(state)){
- const box=$$('#home-cards');box.replaceChildren();if(section==='home'&&holdAgendaView('home',box))return;
+ const box=$$('#home-cards');box.replaceChildren();
+ if(trainingView){
+   box.classList.remove('zok-home-no-favorites');zonaokSetHomeFavoriteTitle(document.getElementById('home-favorites-title'),[],[]);
+   const empty=mk('div','empty','No hi ha entrenaments aquesta setmana.');empty.dataset.zokNoOfficialMatches='';box.append(empty);
+   $$('#home-count').textContent='0 entrenaments';return;
+ }
+ if(section==='home'&&holdAgendaView('home',box))return;
  const {teamFavorites,clubFavorites,mode}=favorites;
  const favoriteLeague=team=>mode==='esp'?state.teamLeagueIds?.[team.id]||'':'';
  zonaokSetHomeFavoriteTitle(document.getElementById('home-favorites-title'),teamFavorites,clubFavorites);
@@ -5525,8 +5535,17 @@ window.ZonaOKShowStanding= function(id){
   }
   window.ZonaOKOpenQuickActionPanel(quickStandingDialog,quickStandingDialog.querySelector('header button'));
 };
-function selectSection(key){window.ZonaOKFavoriteQuickClear?.();zonaokConfigureFavoriteNav();if(key==='classificacions')setStandingScope(window.ZonaOKFederacions?.mode==='esp'?'all':'favorites',true);showSeason=isSeasonMenu(key);if(key==='home'){section='home';$$('#results-section').classList.add('hide');$$('#home-cards').scrollIntoView({behavior:'smooth',block:'start'});}else{section=key;$$('#results-section').classList.remove('hide');renderSection(key);$$('#results-section').scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));}
+function selectSection(key){const wasTraining=!!trainingView;trainingView='';if(wasTraining)renderHome();window.ZonaOKFavoriteQuickClear?.();zonaokConfigureFavoriteNav();if(key==='classificacions')setStandingScope(window.ZonaOKFederacions?.mode==='esp'?'all':'favorites',true);showSeason=isSeasonMenu(key);if(key==='home'){section='home';$$('#results-section').classList.add('hide');$$('#home-cards').scrollIntoView({behavior:'smooth',block:'start'});}else{section=key;$$('#results-section').classList.remove('hide');renderSection(key);$$('#results-section').scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));}
 window.ZonaOKSelectSection=selectSection;
+const initialTrainingView=trainingView;
+window.ZonaOKOpenTrainingFavorite=type=>{
+ if(!window.ZonaOKSharedNav.trainingChoice(type))return;
+ if(window.ZonaOKFederacions?.mode!=='all')document.querySelector('.zok-fed-switch [data-federation="all"]')?.click();
+ document.querySelector('.zok-header-actions [data-tab="home"]')?.click();selectSection('home');
+ trainingView=type;renderHome();zonaokConfigureFavoriteNav();
+};
+if(initialTrainingView)window.addEventListener('load',()=>window.ZonaOKOpenTrainingFavorite(initialTrainingView),{once:true});
+window.addEventListener('zonaok:federacio-canvi',()=>{if(trainingView&&window.ZonaOKFederacions?.mode!=='all'){trainingView='';renderHome();}});
 /* Drecera d'equip favorit: obrir les classificacions internes amb el grup filtrat. */
 window.ZonaOKOpenFilteredStandings=(category,league='')=>{
   const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');
@@ -6175,7 +6194,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>
   <script defer src="zonaok-photo-editor.js?v=20261222-foto-pessic1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261224-passats1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261224-favgroups2"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261223-noms-compactes1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>

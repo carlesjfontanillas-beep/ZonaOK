@@ -1832,7 +1832,10 @@ function paint(){
  const weekTrainings=showOrganizer?followedTrainingRows(publicTrainings,trainings.rows,invitedRows('training'),selected,removedTraining).map(r=>({...r,kind:'training'})):[];
  const homeRows=homeMatchFilter?generalRows.filter(r=>r.invitation||r.bracketDisplay||isProgramFavorite(r,selected)||programTeamSelections(r,selected).length||isOK3X3(r)||homeMatchFilter(r)||
    (r.tournament?.bracket&&personalTournamentSide(r,t=>selectionCanFollowCandidate(r,t,selected,clubMatch)))):generalRows;
- integrate(homeHost,[...homeRows,...weekTrainings].filter(r=>r.date>=w.start&&r.date<=w.end).sort(order),false,homeCount);
+ const trainingView=root.ZonaOKTrainingFavoriteFilter?.()||'';
+ const visibleHome=(trainingView?weekTrainings.filter(r=>trainingView==='all'||r.type===trainingView):[...homeRows,...weekTrainings]).filter(r=>r.date>=w.start&&r.date<=w.end).sort(order);
+ integrate(homeHost,visibleHome,false,homeCount);
+ if(trainingView&&homeCount)homeCount.textContent=visibleHome.length+(visibleHome.length===1?' entrenament':' entrenaments');
  if(resultsView){
    const {host,period,missing,club,category,renderCard,matches}=resultsView,clubKey=norm(club),catKey=norm(category);
    const filtersPass=r=>matches?matches(friendlyFixture(r)):(!clubKey||[r.home,r.away].some(t=>norm(t.name).includes(clubKey)))&&(!catKey||norm(entryType(r)+' '+r.category).includes(catKey));
