@@ -122,7 +122,7 @@
   if(favLink)favLink.classList.add('zok-profile-favorites-main');
   const prefTile=pref?original(pref,labels[5]):shortcut('preferencies',labels[5]);
   prefTile.title=labels[5];prefTile.setAttribute('aria-label',labels[5]);prefTile.querySelector('.zok-profile-label').textContent='Preferències';
-  for(const b of [shortcut('inici','Inici'),favLink,original(notifications,labels[1]),prefTile,shortcut('itinerari','Itinerari')])if(b)main.grid.append(b);
+  for(const b of [favLink,shortcut('inici','Inici'),original(notifications,labels[1]),shortcut('itinerari','Itinerari')])if(b)main.grid.append(b);
   content.append(main.section);
   const consult=group('Consultes','zok-profile-consults');consultGrid=consult.grid;content.append(consult.section);
   const fav=group('Clubs i equips favorits','zok-profile-favorites-row');favoritesGrid=fav.grid;content.append(fav.section);
@@ -131,7 +131,7 @@
   for(const b of [original(circ,labels[2]),friendly,shortcut('entrenament','Entrenament')])if(b)agenda.grid.append(b);
   content.append(agenda.section);
   const info=group('Informació i ajuda','zok-profile-info');
-  for(const b of [original(about,labels[3]),original(guide,labels[4]),shortcut('ajuda','Ajuda')])if(b)info.grid.append(b);
+  for(const b of [original(about,labels[3]),original(guide,labels[4]),prefTile,shortcut('ajuda','Ajuda')])if(b)info.grid.append(b);
   content.append(info.section);
   // Do not lose future menu actions. Preserve their current visibility rules.
   const used=new Set([favorite,notifications,circ,about,guide,pref,refresh]);
@@ -154,11 +154,12 @@
     if(!tile.hasAttribute('aria-label'))tile.setAttribute('aria-label',original);
    }
    const full=label.dataset.fullLabel;
+   const overflow=()=>label.scrollWidth>label.clientWidth+1||label.scrollHeight>label.clientHeight+1;
    label.textContent=full;label.style.setProperty('--zok-profile-label-size','13px');
-   if(label.scrollWidth>label.clientWidth)label.style.setProperty('--zok-profile-label-size','12px');
-   if(label.scrollWidth>label.clientWidth&&short[full])label.textContent=short[full];
-   if(label.scrollWidth>label.clientWidth){
-    let chars=Array.from(full);do{chars.pop();label.textContent=chars.join('').trimEnd()+'.'}while(chars.length>1&&label.scrollWidth>label.clientWidth);
+   if(overflow())label.style.setProperty('--zok-profile-label-size','12px');
+   if(overflow()&&short[full])label.textContent=short[full];
+   if(overflow()){
+    let chars=Array.from(full);do{chars.pop();label.textContent=chars.join('').trimEnd()+'.'}while(chars.length>1&&overflow());
    }
   }
  }

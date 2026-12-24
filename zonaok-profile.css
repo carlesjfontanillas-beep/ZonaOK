@@ -217,3 +217,25 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-fa
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile[data-zok-pending]{
  opacity:.52!important;cursor:default!important;pointer-events:none!important;
 }
+
+/* Five equal-width columns, including consultations and personal favorites.
+   Extra shortcuts wrap within their group, with two readable lines per label. */
+html body main.app>.mast .zok-profile[open]>.zok-profile-panel.zok-profile-dashboard{
+ --zok-profile-tile-height:76px;--zok-profile-icon:34px;
+}
+.zok-profile-dashboard .zok-profile-grid,
+.zok-profile-dashboard .zok-profile-group:is(.zok-profile-consults,.zok-profile-favorites-row) .zok-profile-grid{
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px 4px!important;
+}
+.zok-profile-dashboard .zok-profile-group{
+ padding:0 0 3px!important;margin:0 0 3px!important;
+}
+.zok-profile-dashboard .zok-profile-group:is(.zok-profile-primary,.zok-profile-favorites-row,.zok-profile-agenda){
+ padding-bottom:9px!important;margin-bottom:10px!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-label{
+ white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+ hyphens:auto;line-height:1.10!important;height:2.2em!important;max-height:2.2em!important;
+}
+.zok-profile-dashboard.zok-profile-condensed{--zok-profile-tile-height:70px!important;--zok-profile-icon:30px!important}
+.zok-profile-dashboard.zok-profile-dense{--zok-profile-tile-height:64px!important;--zok-profile-icon:26px!important}
