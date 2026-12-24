@@ -235,7 +235,7 @@ html body main.app>.mast .zok-profile[open]>.zok-profile-panel.zok-profile-dashb
 }
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-label{
  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
- hyphens:auto;line-height:1.10!important;height:2.2em!important;max-height:2.2em!important;
+ -webkit-hyphens:none!important;hyphens:none!important;line-height:1.10!important;height:2.2em!important;max-height:2.2em!important;
 }
 .zok-profile-dashboard.zok-profile-condensed{--zok-profile-tile-height:70px!important;--zok-profile-icon:30px!important}
 .zok-profile-dashboard.zok-profile-dense{--zok-profile-tile-height:64px!important;--zok-profile-icon:26px!important}
