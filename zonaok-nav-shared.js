@@ -136,7 +136,7 @@ function groupIcon(kind){
  svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
  if(kind==='clubs')svg.innerHTML='<path d="M8 9h32v15q-2 12-16 20Q10 36 8 24Z"/><path d="M17 16l7 8 9-9M16 31h16" stroke="#b6d2e5"/><path d="M5 8v16q0 8 7 15M43 8v16q0 8-7 15" stroke="#fbc252" stroke-width="1.8"/>';
  else if(kind==='leagues')svg.innerHTML='<rect x="10" y="5" width="28" height="38" rx="4"/><path d="M10 15h28M17 23h3m5 0h6M17 30h3m5 0h6M17 37h3m5 0h6" stroke="#b6d2e5"/>';
- else if(kind==='trainings')svg.innerHTML='<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="7"/><path d="M24 6v11m0 14v11M6 24h11m14 0h11" stroke="#b6d2e5"/>';
+ else if(kind==='trainings')svg.innerHTML='<path d="M12 30 18 10h4l6 20M10 30h20l4 8H6l4-8zm6-6h10m10 14h8m-4-4v8"/>';
  else svg.innerHTML='<circle cx="24" cy="12" r="6"/><path d="M12 38v-4q0-11 12-11t12 11v4Z" fill="#b6d2e533"/><circle cx="9" cy="17" r="4.5"/><path d="M2 36v-4q0-8 9-9M37 23q9 1 9 9v4"/><circle cx="39" cy="17" r="4.5"/>';
  return svg;
 }
@@ -148,6 +148,25 @@ function ensureGroupStyle(){
 .zok-nav-favorite-group svg{width:min(27px,calc(var(--zok-favorite-group-size) - 13px));height:min(27px,calc(var(--zok-favorite-group-size) - 13px))}
 .zok-nav-grouped[data-compact=true] .zok-nav-favorite-group>span{font-size:clamp(7px,calc(var(--zok-favorite-group-size)*.22),10px)}
 .zok-nav-grouped .zok-nav-favorite-group>span{overflow:hidden;text-overflow:clip}
+/* Same square footprint on both sides, with the favorite side gently tinted. */
+html body nav.zok-bottom-nav.zok-dock-uniform{align-items:center!important}
+html body nav.zok-bottom-nav.zok-dock-uniform .zok-nav-fixed{align-items:center!important}
+html body nav.zok-bottom-nav.zok-dock-uniform :is(.zok-nav-fixed,.zok-nav-scroll) button.navbtn{
+ flex:0 0 var(--zok-dock-square)!important;width:var(--zok-dock-square)!important;
+ min-width:var(--zok-dock-square)!important;max-width:var(--zok-dock-square)!important;
+ height:var(--zok-dock-square)!important;min-height:var(--zok-dock-square)!important;max-height:var(--zok-dock-square)!important;
+ box-sizing:border-box!important;margin-block:0!important;
+}
+html body nav.zok-bottom-nav.zok-dock-uniform[data-zok-dock-small=true] .navbtn>span :is(svg,img){width:min(28px,calc(var(--zok-dock-square) - 7px))!important;height:min(28px,calc(var(--zok-dock-square) - 7px))!important}
+html body nav.zok-bottom-nav.zok-dock-uniform .zok-nav-scroll button:is(.navbtn,.zok-nav-favorite-group){
+ background:linear-gradient(145deg,#2c3d42,#182e3c)!important;border:1px solid #cfa750b3!important;
+ border-radius:10px!important;
+}
+html body nav.zok-bottom-nav.zok-dock-uniform .zok-nav-scroll button:is(.navbtn.active,.zok-nav-favorite-group[aria-expanded=true]){background:linear-gradient(145deg,#3d4947,#253d48)!important;border-color:#ffc254!important}
+html body nav.zok-bottom-nav.zok-dock-uniform .zok-nav-divider{background:#e2af5488!important}
+.zok-fav-picker-backdrop{position:fixed;inset:0;z-index:13999;background:rgba(1,9,18,.84);touch-action:none;overscroll-behavior:contain}
+html body.zok-fav-picker-open nav.zok-bottom-nav{z-index:14001!important}
+
 `;document.head.append(style);
 }
 function pickerButtons(host,kind){
@@ -159,7 +178,7 @@ function closePicker(restore=false){
  if(!picker)return;
  const p=picker;picker=null;
  p.trigger?.setAttribute('aria-expanded','false');
- p.panel.remove();
+ p.panel.remove();p.backdrop?.remove();document.body.classList.remove('zok-fav-picker-open');
  if(restore&&p.trigger?.isConnected)p.trigger.focus({preventScroll:true});
 }
 function pickerPosition(){
@@ -231,26 +250,30 @@ function paintPicker({restoreFocus=false}={}){
 function openPicker(host,kind,trigger){
  if(picker?.host===host&&picker.kind===kind){closePicker(true);return}
  closePicker();ensureGroupStyle();
+ const backdrop=el('div','zok-fav-picker-backdrop');backdrop.setAttribute('aria-hidden','true');backdrop.onclick=()=>closePicker(true);document.body.append(backdrop);document.body.classList.add('zok-fav-picker-open');
  const panel=el('section','zok-fav-picker');panel.id='zok-fav-picker';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-labelledby','zok-fav-picker-title');
  const header=el('header','zok-fav-picker-header'),heading=el('h2','zok-fav-picker-title');heading.id='zok-fav-picker-title';
  const close=el('button','zok-fav-picker-close');close.type='button';close.title='Tanca';close.setAttribute('aria-label','Tanca');close.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';close.onclick=()=>closePicker(true);
  const list=el('div','zok-fav-picker-list');header.append(heading,close);panel.append(header,list);document.body.append(panel);
- picker={host,kind,trigger,panel,list,heading};trigger.setAttribute('aria-expanded','true');paintPicker({restoreFocus:true});
+ picker={host,kind,trigger,panel,list,heading,backdrop};trigger.setAttribute('aria-expanded','true');paintPicker({restoreFocus:true});
 }
 function resizeGroupHost(host){
- if(!host?.classList.contains('zok-nav-grouped'))return;
- const {height:h,width:w}=host.getBoundingClientRect();
- if(h>0&&w>0){
-  const size=Math.max(28,Math.min(56,Math.floor(h),Math.floor((w-12)/4)));
-  host.style.setProperty('--zok-nav-group-size',size+'px');host.dataset.compact=String(size<45);
- }
+ const nav=host?.closest('nav.zok-bottom-nav'),fixed=nav?.querySelector('.zok-nav-fixed'),scroll=host?.parentElement;
+ if(!nav||!fixed||!scroll)return;
+ const w=nav.getBoundingClientRect().width,sty=getComputedStyle(nav),spacing=x=>parseFloat(x)||0;
+ if(w<=0)return;
+ const n=Math.max(4,fixed.querySelectorAll('button.navbtn').length),divide=nav.querySelector('.zok-nav-divider');
+ const remainder=spacing(sty.paddingLeft)+spacing(sty.paddingRight)+2*spacing(sty.columnGap)+(divide?.getBoundingClientRect().width||0)+
+  3*spacing(getComputedStyle(host).columnGap)+(n-1)*spacing(getComputedStyle(fixed).columnGap)+2;
+ const size=Math.max(28,Math.min(54,Math.floor((w-remainder)/(4+n)),innerHeight<=450?42:54));
+ nav.classList.add('zok-dock-uniform');nav.style.setProperty('--zok-dock-square',size+'px');nav.dataset.zokDockSmall=String(size<42);
+ host.style.setProperty('--zok-nav-group-size',size+'px');host.dataset.compact=String(size<45);
 }
-function resizeGroupHosts(){for(const h of document.querySelectorAll('.zok-nav-grouped'))resizeGroupHost(h)}
+function resizeGroupHosts(){for(const h of document.querySelectorAll('#zok-nav-favorites'))resizeGroupHost(h)}
 function mountGroups(host,s){
  const grouped=uniqueSaved(s)>GROUP_LIMIT;
- host.classList.toggle('zok-nav-grouped',grouped);
- if(!grouped){host.style.removeProperty('--zok-nav-group-size');if(picker?.host===host)closePicker();return}
- ensureGroupStyle();
+ ensureGroupStyle();host.classList.toggle('zok-nav-grouped',grouped);
+ if(!grouped){resizeGroupHost(host);requestAnimationFrame(()=>resizeGroupHost(host));if(picker?.host===host)closePicker();return}
  for(const [kind,label] of Object.entries(groupTitles)){
   const b=el('button','zok-nav-favorite-group');b.type='button';b.dataset.zokFavGroup=kind;
   const count=kind==='trainings'?trainingEntries(s).length:pickerButtons(host,kind).length+additionalOptions(kind,s).length;b.dataset.empty=String(!count&&kind!=='trainings');
@@ -263,10 +286,10 @@ function mountGroups(host,s){
  if(picker?.host===host)paintPicker({restoreFocus:true});
 }
 document.addEventListener('pointerdown',e=>{
- if(picker&&!picker.panel.contains(e.target)&&!e.target.closest?.('[data-zok-fav-group]'))closePicker();
+ if(picker&&e.target!==picker.backdrop&&!picker.panel.contains(e.target)&&!e.target.closest?.('[data-zok-fav-group]'))closePicker();
 },true);
 document.addEventListener('click',e=>{
- if(picker&&!picker.panel.contains(e.target)&&!e.target.closest?.('[data-zok-fav-group]'))closePicker();
+ if(picker&&e.target!==picker.backdrop&&!picker.panel.contains(e.target)&&!e.target.closest?.('[data-zok-fav-group]'))closePicker();
 },true);
 document.addEventListener('keydown',e=>{if(picker&&e.key==='Escape'){e.preventDefault();e.stopPropagation();closePicker(true)}},true);
 window.addEventListener('resize',()=>{resizeGroupHosts();pickerPosition()});
