@@ -75,6 +75,18 @@
 .zok-t-directory {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
 #public-list {display:grid;gap:14px}
 .zok-t-directory-section h3 {margin:0 0 8px;font-size:1.04rem;color:#d9eefc}
+/* Keep completed tournaments in a single, compact native foldout. */
+.zok-t-directory-past{min-width:0;border:1px solid #47708a;border-radius:12px;background:#13354d;overflow:hidden}
+.zok-t-directory-past-summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;list-style:none;cursor:pointer;color:#d9eefc;font-size:1.04rem;font-weight:800;line-height:1.15;touch-action:manipulation}
+.zok-t-directory-past-summary::-webkit-details-marker{display:none}
+.zok-t-directory-past-summary::marker{content:''}
+.zok-t-directory-past-summary::after{content:'';margin-inline-start:auto;width:10px;height:10px;border-right:2px solid #ffcf77;border-bottom:2px solid #ffcf77;transform:translateY(-3px) rotate(45deg);flex:none}
+.zok-t-directory-past[open]>.zok-t-directory-past-summary::after{transform:translateY(3px) rotate(225deg)}
+.zok-t-directory-past-summary:focus-visible{outline:2px solid #ffcf77;outline-offset:-3px;border-radius:10px}
+.zok-t-directory-past-count{color:#d2e7f6;font-size:.86rem;font-weight:700}
+.zok-t-directory-past[open]>.zok-t-directory-past-summary{border-bottom:1px solid #47708a}
+.zok-t-directory-past[open]>.zok-t-directory{padding:8px}
+
 .zok-t-directory-card.is-past {position:relative;padding-inline-end:58px}
 .zok-t-directory-check {position:absolute;inset-block-start:12px;inset-inline-end:16px;color:#8ef7ac;font-size:2.55rem;font-weight:800;line-height:1}
 .zok-t-directory-card {display:grid;align-content:start;gap:5px;min-height:0;padding:11px 13px;border:1px solid #47708a;border-left:4px solid #ffbc45;border-radius:16px;background:#13354d;color:#eef8ff;text-decoration:none}

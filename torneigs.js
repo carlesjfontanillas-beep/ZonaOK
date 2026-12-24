@@ -242,7 +242,7 @@ if(typeof document!=='undefined')(()=>{
  }
 
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261223-public-colors1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261224-passats1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -318,7 +318,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=sortTournamentCategories(['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans']);
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261223-public-colors1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261224-passats1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -706,13 +706,22 @@ if(typeof document!=='undefined')(()=>{
   const renderOrder=()=>{
    if(directoryVersion!==version)return;
    const focused=links.contains(document.activeElement)?document.activeElement:null;
+   const previousPast=links.querySelector('.zok-t-directory-past');
+   const pastOpen=previousPast?.open===true;
+   const focusedPastSummary=focused===previousPast?.firstElementChild;
    const today=madridCalendarDate();
    const ordered=cards.slice().sort((a,b)=>tournamentDirectoryOrder(a.t,b.t,today));
    const sections=[['Propers',false],['Passats',true]].flatMap(([heading,passed])=>{
     const group=ordered.filter(({t})=>tournamentIsPast(t,today)===passed);
     if(!group.length)return [];
-    const section=elt('section',null,'zok-t-directory-section'),grid=elt('div',null,'zok-t-directory');
-    section.append(elt('h3',heading),grid);
+    const section=elt(passed?'details':'section',null,'zok-t-directory-section'+(passed?' zok-t-directory-past':''));
+    const grid=elt('div',null,'zok-t-directory');
+    if(passed){
+     section.open=pastOpen;
+     const summary=elt('summary',null,'zok-t-directory-past-summary');
+     summary.append(elt('span',heading),elt('span',String(group.length),'zok-t-directory-past-count'));
+     section.append(summary,grid);
+    }else section.append(elt('h3',heading),grid);
     for(const {a,check} of group){
      a.classList.toggle('is-past',passed);
      if(passed)a.append(check);else check.remove();
@@ -720,7 +729,9 @@ if(typeof document!=='undefined')(()=>{
     }
     return [section];
    });
-   links.replaceChildren(...sections);focused?.focus({preventScroll:true});
+   links.replaceChildren(...sections);
+   if(focusedPastSummary)links.querySelector('.zok-t-directory-past-summary')?.focus({preventScroll:true});
+   else if(focused&&links.contains(focused))focused.focus({preventScroll:true});
   };
   renderOrder();
   async function enrich(){
