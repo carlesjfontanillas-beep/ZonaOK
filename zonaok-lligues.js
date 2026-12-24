@@ -74,6 +74,7 @@
    requestAnimationFrame(()=>{
     const target=[...list.querySelectorAll('.zok-lligues-star')].find(x=>x.dataset.favoriteKey===key&&x.dataset.favoriteFed===family.fed);
     if(target){
+     if(g)target.closest('.zok-lligues-family')?.querySelector('.zok-lligues-fold[aria-expanded=false]')?.click();
      target.focus({preventScroll:true});
      // When a new family moves to the top, show its FAVORITS header rather
      // than scrolling past the separator to the selected star.
@@ -122,7 +123,7 @@
   row.append(star(family,parent?null:g,keys),text,groupActions(g));return row;
  }
  const expandedFamilies=new Set();
- function familySection(family,items,keys){
+ function familySection(family,items,keys,picked){
   const section=make('section','zok-lligues-family');section.dataset.familyKey=family.key;section.dataset.fed=family.fed;
   const parent=items.find(g=>norm(g.name)===family.key);
   let header;
@@ -138,7 +139,7 @@
    const toggle=btn('',()=>{},'zok-lligues-fold');
    const title=make('span','zok-lligues-league-name',label.textContent),arrow=make('span','zok-lligues-fold-arrow','⌄');arrow.setAttribute('aria-hidden','true');
    toggle.append(title,arrow);label.replaceWith(toggle);
-   const id=family.id;
+   const id=family.id+'|'+(picked?'favorites':'regular');
    const paint=()=>{
     const opened=expandedFamilies.has(id);toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label',(opened?'Tanca ':'Obre ')+title.textContent);arrow.textContent=opened?'⌃':'⌄';
     for(const child of children)child.hidden=!opened;
@@ -287,7 +288,7 @@
   heading.textContent=focusFavorite?focusFavorite.toLocaleUpperCase('ca'):'LLIGUES';state='list';filters.hidden=false;updateFilters();list.replaceChildren();
   const wanted=codes[mode],key=norm(focusFavorite),available=groups.filter(g=>(mode==='all'||g.fed===wanted)&&(!key||norm(g.name)===key||norm(familyName(g.name))===key||norm(g.name).startsWith(key+' '))),keys=markedKeys(selectedPrefs());
   const allFamilies=groupFamilies(available);
-  if(focusFavorite&&!expandedFamilies.size)for(const family of allFamilies)expandedFamilies.add(family.id);
+  if(focusFavorite&&!expandedFamilies.size)for(const family of allFamilies)for(const section of ['favorites','regular'])expandedFamilies.add(family.id+'|'+section);
   const favorite=(family,g)=>keys.has(family.key)||keys.has(norm(g.name));
   const favoriteCount=allFamilies.reduce((n,f)=>n+f.groups.filter(g=>favorite(f,g)).length,0);
   for(const picked of [true,false]){
@@ -300,7 +301,7 @@
     if(!families.length)continue;
     const group=make('div','zok-lligues-federation');group.setAttribute('aria-label',labels[fed]);
     if(!picked)group.append(make('h3','zok-lligues-federation-title',labels[fed]));
-    for(const [family,items] of families)group.append(familySection(family,items,keys));
+    for(const [family,items] of families)group.append(familySection(family,items,keys,picked));
     block.append(group);
    }
    list.append(block);
