@@ -719,9 +719,75 @@ async function profileSyncRoute(req,env,origin,url){
  }catch{return err('storage_unavailable',503);}
 }
 
+// Private feedback inbox. No public read, no GitHub projection or notification payload.
+const contactSchema='zonaok-contact-v1';
+const contactId=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+const contactDDL='CREATE TABLE IF NOT EXISTS private_contact_v1 (id TEXT PRIMARY KEY, created INTEGER NOT NULL, read INTEGER NOT NULL DEFAULT 0, name TEXT NOT NULL, phone TEXT NOT NULL, message TEXT NOT NULL)';
+const contactQuotaDDL='CREATE TABLE IF NOT EXISTS private_contact_quota_v1 (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)';
+function contactPayload(p){
+ if(!shape(p,['action','id','name','phone','message','website'])||p.action!=='send'||!contactId.test(p.id||'')||p.website!=='')return null;
+ if(!['name','phone','message'].every(k=>typeof p[k]==='string'))return null;
+ const name=p.name.trim(),phone=p.phone.trim(),message=p.message.trim();
+ if(name.length<2||name.length>100||/[\p{Cc}\p{Cf}]/u.test(name)||phone.length>32||!/^\+?[0-9 ()-]+$/.test(phone)||phone.replace(/\D/g,'').length<7||phone.replace(/\D/g,'').length>15||
+  message.length<3||message.length>2000||/[\p{Cc}\p{Cf}]/u.test(message.replace(/[\r\n\t]/g,'')))return null;
+ return {id:p.id.toLowerCase(),name,phone,message};
+}
+async function contactRoute(req,env,origin,url){
+ const err=(error,status)=>reply({schema:contactSchema,error},status,origin),ok=x=>reply({schema:contactSchema,...x},200,origin);
+ if(url.search)return err('not_found',404);
+ if(!origins.has(origin))return err('origin',403);
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:headersFor(origin)});
+ if(req.method!=='POST')return err('method',405);
+ if(env.CONTACT_ENABLED!=='yes'||!env.TRAININGS||!keyRe.test(env.TRAINING_PUBLISH_KEY||''))return err('unavailable',503);
+ if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
+ const p=await body(req,12000);
+ if(!p||typeof p!=='object'||Array.isArray(p))return err('payload',400);
+ const db=env.TRAININGS;
+ try{
+  if(p.action==='send'){
+   const v=contactPayload(p);if(!v)return err('invalid_fields',422);
+   await db.prepare(contactDDL).run();
+   // An exact retry is acknowledged without creating another entry.
+   const prior=await db.prepare('SELECT name,phone,message FROM private_contact_v1 WHERE id=?').bind(v.id).first();
+   if(prior)return prior.name===v.name&&prior.phone===v.phone&&prior.message===v.message?ok({confirmed:true,id:v.id}):err('conflict',409);
+   await db.prepare(contactQuotaDDL).run();
+   const now=Date.now(),day=Math.floor(now/86400000),window=Math.floor(now/600000);
+   const mac=encode64(await crypto.subtle.sign('HMAC',await importKey(env.TRAINING_PUBLISH_KEY),enc.encode('ZonaOK contact quota v1:'+String(req.headers.get('CF-Connecting-IP')||'unknown'))));
+   for(const [bucket,expires,limit] of [['short:'+mac+':'+window,(window+2)*600000,3],['day:'+mac+':'+day,(day+2)*86400000,12],['global:'+day,(day+2)*86400000,500]]){
+    const hit=await db.prepare('INSERT INTO private_contact_quota_v1 (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,expires,limit).run();
+    if(!hit.meta?.changes)return err('rate_limited',429);
+   }
+   await db.prepare('DELETE FROM private_contact_quota_v1 WHERE expires<?').bind(now).run();
+   const hit=await db.prepare('INSERT INTO private_contact_v1 (id,created,name,phone,message) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(v.id,now,v.name,v.phone,v.message).run();
+   if(!hit.meta?.changes){
+    const other=await db.prepare('SELECT name,phone,message FROM private_contact_v1 WHERE id=?').bind(v.id).first();
+    if(!other||other.name!==v.name||other.phone!==v.phone||other.message!==v.message)return err('conflict',409);
+   }
+   return ok({confirmed:true,id:v.id});
+  }
+  // Existing signed creator permissions are deliberately insufficient.
+  const auth=await authenticate(req,env);if(!auth||auth.role!=='admin')return err('permission',403);
+  await db.prepare(contactDDL).run();
+  const counts=async()=>await db.prepare('SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN read=0 THEN 1 ELSE 0 END),0) AS unread FROM private_contact_v1').first();
+  if(p.action==='count'&&shape(p,['action']))return ok(await counts());
+  if(p.action==='list'&&shape(p,['action','offset'])&&Number.isInteger(p.offset)&&p.offset>=0&&p.offset<=100000){
+   const {results}=await db.prepare('SELECT id,created,read,name,phone,message FROM private_contact_v1 ORDER BY created DESC,id DESC LIMIT 50 OFFSET ?').bind(p.offset).all();
+   return ok({rows:results,...await counts()});
+  }
+  if(['read','delete'].includes(p.action)&&shape(p,['action','id'])&&contactId.test(p.id||'')){
+   const sql=p.action==='read'?'UPDATE private_contact_v1 SET read=1 WHERE id=?':'DELETE FROM private_contact_v1 WHERE id=?';
+   const hit=await db.prepare(sql).bind(p.id.toLowerCase()).run();
+   if(!hit.meta?.changes)return err('not_found',404);
+   return ok({confirmed:true,...await counts()});
+  }
+  return err('action',400);
+ }catch{return err('storage_unavailable',503);}
+}
+
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
+ if(url.pathname==='/v1/contact')return contactRoute(req,env,origin,url);
  if(url.pathname==='/v1/profile-sync')return profileSyncRoute(req,env,origin,url);
  if(url.pathname==='/v1/photos')return publicPhotoRoute(req,env,origin,url);
  if(url.pathname==='/v1/tournaments')return tournamentRoute(req,env,origin,url);
