@@ -5,9 +5,10 @@
  // Keep a text filter within the keyboard-visible part of the screen. A
  // hardware keyboard, desktop focus, toolbar resize and pinch zoom must NOT
  // cause the page to move. Only keyboard-size viewport reductions do.
- const textFilters='#jp-search-panel #jp-search,#jp-search-panel .zok-jp-filters input,#zok-equips-page .zok-eq-filters input,#standings-filters input,#zok-resultats-7dies .zok-recent-filters input,#zok-cir-tools #zok-cir-search,.zok-favorites-app .zok-favorite-category-search,#jugadors-favorits .zok-jp-search-line input[type="search"]';
+ const textFilters='#jp-search-panel #jp-search,#jp-search-panel .zok-jp-filters input,#zok-equips-page .zok-eq-filters input,#standings-filters input,#zok-resultats-7dies .zok-recent-filters input,#zok-cir-tools #zok-cir-search,.zok-favorites-app .zok-favorite-category-search,#jugadors-favorits .zok-jp-search-line input[type="search"],.zok-favorites-app input[type="search"],.zok-favorites-app input[type="text"]';
  const style=document.createElement('style');style.textContent=`html.zok-filter-keyboard-active:has(body[data-zok-ui-tab="classificacions"]),html.zok-filter-keyboard-active:has(body[data-zok-ui-tab="classificacions"]) body{scroll-snap-type:none!important}main.app [data-zok-keyboard-menu]{max-height:var(--zok-keyboard-menu-max)!important;overflow-y:auto!important}@media(pointer:coarse){:is(${textFilters}){font-size:16px!important}}`;document.head.append(style);
  const vv=window.visualViewport;
+ const favorites=main.matches('.zok-favorites-app')?main.querySelector('#favorites-groups'):null;
  const touchDevice=()=>navigator.maxTouchPoints>0||window.matchMedia('(pointer:coarse)').matches;
  const viewport=()=>({top:vv?.offsetTop||0,height:vv?.height||window.innerHeight,width:vv?.width||window.innerWidth,scale:vv?.scale||1});
  let fullHeight=Math.max(window.innerHeight,viewport().height),fullWidth=viewport().width;
@@ -19,8 +20,9 @@
  function isTextFilter(node){
   return node instanceof HTMLInputElement&&['search','text','tel','number','email','url'].includes(node.type)&&node.matches(textFilters)&&!node.disabled&&!node.readOnly;
  }
+ function releaseFavoriteSpace(){favorites?.style.removeProperty('--zok-fav-keyboard-space');}
  function clearFocus(){
-  focused=null;clearTimeout(settleTimer);settleTimer=0;settleUntil=0;releaseMenu();document.documentElement.classList.remove('zok-filter-keyboard-active');
+  focused=null;releaseFavoriteSpace();clearTimeout(settleTimer);settleTimer=0;settleUntil=0;releaseMenu();document.documentElement.classList.remove('zok-filter-keyboard-active');
  }
  function usableViewport(v){
   let top=v.top,bottom=v.top+v.height;
@@ -45,16 +47,43 @@
   const input=focused,v=viewport();
   if(!input||document.activeElement!==input||!input.isConnected||!input.getClientRects().length){clearFocus();return;}
   // Do not mistake zooming or closing/reopening a collapsed panel for a keyboard.
-  if(!touchDevice()||Math.abs(v.scale-1)>.02||fullHeight-v.height<100){releaseMenu();document.documentElement.classList.remove('zok-filter-keyboard-active');return;}
+  if(!touchDevice()||Math.abs(v.scale-1)>.02||fullHeight-v.height<100){releaseFavoriteSpace();releaseMenu();document.documentElement.classList.remove('zok-filter-keyboard-active');return;}
   document.documentElement.classList.add('zok-filter-keyboard-active');
   const bounds=usableViewport(v);
   if(bounds.bottom-bounds.top<70){releaseMenu();return;}
+  if(favorites){
+   // A nested favorites accordion is an independent scrolling area. First
+   // make the text field visible within each scrollable ancestor (including
+   // the sticky group title), then center it in the keyboard-visible page.
+   favorites.style.setProperty('--zok-fav-keyboard-space',Math.ceil(fullHeight-v.height)+'px');
+   for(let p=input.parentElement;p&&p!==main;p=p.parentElement){
+    if(!/(auto|scroll)/.test(getComputedStyle(p).overflowY)||p.scrollHeight<=p.clientHeight+1)continue;
+    const box=p.getBoundingClientRect(),r=input.getBoundingClientRect();
+    const sticky=p.matches('.zok-foldable')?p.querySelector(':scope > h2')?.getBoundingClientRect():null;
+    const top=Math.max(box.top+7,sticky?sticky.bottom+7:box.top+7),bottom=box.bottom-7;
+    if(r.top<top)p.scrollTop+=r.top-top;
+    else if(r.bottom>bottom)p.scrollTop+=r.bottom-bottom;
+   }
+  }
   const r=input.getBoundingClientRect();
   const delta=r.top+r.height/2-(bounds.top+bounds.bottom)/2;
   // Let the browser settle first; one non-animated scroll only when needed.
   // Normal document bounds clamp the movement when a field is already at the top.
   if(Math.abs(delta)>10)window.scrollBy({top:Math.round(delta),behavior:'instant'});
-  requestAnimationFrame(()=>{if(input===focused&&document.activeElement===input)clampSuggestions(input,usableViewport(viewport()).bottom);});
+  requestAnimationFrame(()=>{
+   if(input!==focused||document.activeElement!==input)return;
+   if(favorites){
+    const b=usableViewport(viewport()),r=input.getBoundingClientRect();
+    const left=r.top+r.height/2-(b.top+b.bottom)/2;
+    const group=input.closest('.zok-foldable');
+    // If document scroll hit its limit, use the group's own scroll range
+    // as a fallback without disturbing focus or typed text.
+    if(group&&Math.abs(left)>10&&group.scrollHeight>group.clientHeight+1){
+     const old=group.scrollTop;group.scrollTop=Math.max(0,Math.min(group.scrollHeight-group.clientHeight,old+left));
+    }
+   }
+   clampSuggestions(input,usableViewport(viewport()).bottom);
+  });
  }
  function scheduleCenter(){
   clearTimeout(settleTimer);settleTimer=setTimeout(centerFilter,110);

@@ -7,8 +7,8 @@
   <meta name="description" content="Tria els clubs, equips, categories i competicions que vols tenir a mà a ZonaOK.">
   <title>Favorits · ZonaOK</title>
   <link rel="stylesheet" href="style.css?v=20261222-capcaleres-40-30-18">
-  <link rel="stylesheet" href="favorits.css?v=20261130-favorits-3botons1">
-  <script>window.ZonaOKPlayersLazy=true;window.ZonaOKDeferFavoritesPlayers=true;</script><script defer data-zok-catalog-only src="zonaok-amistosos.js?v=20261224-equips-majuscules"></script><script defer src="favorits.js?v=20261222-capcaleres-benvinguda-focus"></script>
+  <link rel="stylesheet" href="favorits.css?v=20261224-favorits-nets1">
+  <script>window.ZonaOKPlayersLazy=true;window.ZonaOKDeferFavoritesPlayers=true;</script><script defer data-zok-catalog-only src="zonaok-amistosos.js?v=20261224-equips-majuscules"></script><script defer src="favorits.js?v=20261224-favorits-nets1"></script>
   <link rel="stylesheet" href="jugadors.css?v=20261125-selector1">
   <script defer src="jugadors-dades-prova.js?v=20261125-cerca-nav2"></script>
   <script defer src="jugadors-data.js?v=20261221-favorits-cataleg2"></script>
@@ -36,6 +36,12 @@
     .zok-favorites-app .zok-favorites-controls{margin-top:6px}
     .zok-favorites-app .zok-favorites-search-head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
     .zok-favorites-app .zok-favorites-search-head #favorites-count{font-size:11px;color:#adc6dc;white-space:nowrap}
+    .zok-favorites-app .zok-fav-sr-only{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+    .zok-favorites-app .zok-favorite-prompt{grid-column:1/-1;margin:0!important;padding:0!important;color:#fbc252!important;font:800 24px/1.2 system-ui,sans-serif!important;text-transform:none!important}
+    html body main.app.zok-favorites-app .zok-fav-news-tip,html body main.app.zok-favorites-app .zok-fav-news-tip strong{font-size:16px!important;line-height:1.35!important}
+    #favorites-groups{padding-bottom:calc(var(--zok-fav-align-space,0px) + var(--zok-fav-keyboard-space,0px))}
+    .zok-favorites-app .zok-favorite-group.zok-foldable:not(.zok-folded){max-height:var(--zok-fav-open-height,calc(100dvh - var(--zok-ui-header-height,64px) - var(--zok-ui-bottom-height,66px) - 14px))!important}
+
   </style>
   <style id="zok-favorites-accordion">
     /* Blocs de Favorits: capçalera sempre accessible, alçada disponible entre les barres. */
@@ -99,6 +105,31 @@
   if(!root)return;
   const open=new Set();
   const positions=new Map();
+  let activeKey='',alignUntil=0,alignFrame=0,alignTimer=0;
+  const mast=document.querySelector('main.app>.mast');
+  function alignOpen(section,key){
+    if(!section?.isConnected||!open.has(key)||activeKey!==key)return;
+    if(document.documentElement.classList.contains('zok-filter-keyboard-active')&&section.contains(document.activeElement))return;
+    const top=(mast?.getBoundingClientRect().bottom||0)+7;
+    const dock=document.querySelector('.zok-bottom-nav:not([hidden])');
+    const bottom=Math.min(window.innerHeight,dock?.getBoundingClientRect().top||window.innerHeight)-7;
+    if(bottom-top>90)root.style.setProperty('--zok-fav-open-height',Math.floor(bottom-top)+'px');
+    // Reserve room only when the last, shorter section could not otherwise
+    // reach the mast. The next open or close releases this temporary space.
+    root.style.removeProperty('--zok-fav-align-space');
+    const scroller=document.scrollingElement;
+    const target=Math.max(0,window.scrollY+section.getBoundingClientRect().top-top);
+    const shortage=Math.max(0,target-(scroller.scrollHeight-scroller.clientHeight));
+    if(shortage>0)root.style.setProperty('--zok-fav-align-space',Math.ceil(shortage+16)+'px');
+    window.scrollTo({top:Math.round(target),behavior:'instant'});
+  }
+  function snapOpen(section,key){
+    cancelAnimationFrame(alignFrame);
+    alignFrame=requestAnimationFrame(()=>alignOpen(section,key));
+    clearTimeout(alignTimer);
+    // Layout and catalog rendering can finish a frame later in WebKit.
+    alignTimer=setTimeout(()=>alignOpen(section,key),180);
+  }
   function enhance(){
     for(const section of root.children){
       if(!section.classList.contains('zok-favorite-group')||section.classList.contains('zok-foldable'))continue;
@@ -123,24 +154,26 @@
       }
       section.classList.add('zok-foldable');apply();
       if(open.has(key))section.scrollTop=positions.get(key)||0;
+      if(open.has(key)&&key===activeKey&&performance.now()<alignUntil)snapOpen(section,key);
       section.addEventListener('scroll',()=>{if(open.has(key))positions.set(key,section.scrollTop)},{passive:true});
       button.addEventListener('click',()=>{
-        if(open.has(key)){open.delete(key);positions.delete(key);section.scrollTop=0;}
-        else{open.add(key);}
+        if(open.has(key)){open.delete(key);positions.delete(key);section.scrollTop=0;if(activeKey===key){activeKey='';alignUntil=0;root.style.removeProperty('--zok-fav-align-space');cancelAnimationFrame(alignFrame);clearTimeout(alignTimer);}}
+        else{open.add(key);activeKey=key;alignUntil=performance.now()+700;positions.delete(key);section.scrollTop=0;}
         apply();
-        if(open.has(key))section.scrollIntoView({block:'start',behavior:'auto'});
+        if(open.has(key))snapOpen(section,key);
       });
     }
   }
   window.addEventListener('pageshow',event=>{
     if(!event.persisted)return;
-    open.clear();positions.clear();
+    open.clear();positions.clear();activeKey='';alignUntil=0;root.style.removeProperty('--zok-fav-align-space');cancelAnimationFrame(alignFrame);clearTimeout(alignTimer);
     for(const section of root.querySelectorAll('.zok-foldable')){
       section.classList.add('zok-folded');
       section.scrollTop=0;
       section.querySelector('.zok-fold-toggle')?.setAttribute('aria-expanded','false');
     }
   });
+  for(const event of ['touchstart','wheel'])root.addEventListener(event,()=>{clearTimeout(alignTimer);alignUntil=0;},{passive:true});
   new MutationObserver(enhance).observe(root,{childList:true});
   enhance();
 },{once:true});
@@ -171,19 +204,19 @@
     </div>
   </header>
   <section class="section zok-page-heading">
-    <div class="zok-secondary-heading"><div><div class="overline">EL TEU ESPAI</div>
+    <div class="zok-secondary-heading"><div>
     <h1>Favorits</h1></div></div>
-    <p>Tria els clubs, equips, jugadors, competicions, torneigs o entrenaments que vols seguir.</p>
   </section>
-  <section class="keyline zok-favorites-status-line" aria-live="polite"><span id="favorites-status">Carregant dades de ZonaOK…</span></section>
+  <section class="keyline zok-favorites-status-line zok-fav-sr-only" aria-live="polite"><span id="favorites-status">Carregant dades de ZonaOK…</span></section>
   <section class="section zok-favorites-controls">
-    <div class="zok-favorites-search-head" style="justify-content:flex-end"><span id="favorites-count" aria-live="polite">0 seleccionats</span></div>
+    <h2 class="zok-favorite-prompt">A qui vols seguir?</h2>
+    <div class="zok-favorites-search-head zok-fav-sr-only"><span id="favorites-count" aria-live="polite">0 seleccionats</span></div>
     <div class="zok-favorites-actions zok-favorites-three-actions">
       <button id="favorites-scope-all" type="button" class="secondary" aria-pressed="true">Totes les opcions</button>
       <button id="favorites-scope-toggle" type="button" class="secondary" aria-pressed="false">Clubs marcats</button>
       <button id="favorites-clear" type="button" class="secondary">Esborra les seleccions</button>
     </div>
-    <p id="favorites-scope-note" class="zok-favorites-scope-note" role="status" aria-live="polite"></p>
+    <p id="favorites-scope-note" class="zok-favorites-scope-note zok-fav-sr-only" role="status" aria-live="polite"></p>
   </section>
   <div id="favorites-groups" class="zok-favorites-groups" aria-live="polite">
     <section class="zok-favorite-group"><h2>Clubs</h2></section>
@@ -194,10 +227,9 @@
     <section class="zok-favorite-group"><h2>Entrenaments</h2></section>
 
   </div>
-  <p class="footer">Les seleccions es desen en aquest navegador. No cal crear cap compte.</p>
 </main>
 <script defer src="zonaok-promocions.js?v=20261222-capcaleres-benvinguda-focus"></script>
 <script defer src="zonaok-team-name-fit.js?v=20261223-lectura12"></script>
-<script defer src="zonaok-filter-keyboard.js?v=20261223-focus1"></script>
+<script defer src="zonaok-filter-keyboard.js?v=20261224-favorits-focus1"></script>
 </body>
 </html>

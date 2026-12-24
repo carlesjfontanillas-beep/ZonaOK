@@ -70,3 +70,10 @@
 .zok-favorites-app .zok-favorites-three-actions button{min-width:0;width:100%;min-height:42px;padding:8px 4px;line-height:1.2;font-size:clamp(10px,2.9vw,13px);white-space:normal}
 .zok-favorites-app .zok-favorites-three-actions button[aria-pressed="true"]{background:#ffc454!important;color:#102b43!important;border-color:#ffc454!important;box-shadow:none!important}
 .zok-favorites-app .zok-favorites-three-actions button:disabled{opacity:.55;cursor:default}
+
+/* Match the existing Favorite checkbox on tournament and training choices. */
+.zok-favorites-app :is(.zok-favorite-program-options,.zok-favorite-option,#zok-training-favorites) input[type="checkbox"]{
+ appearance:auto!important;-webkit-appearance:checkbox!important;box-sizing:border-box!important;
+ width:18px!important;height:18px!important;min-height:18px!important;flex:0 0 18px!important;
+ padding:0!important;accent-color:#ffbb79!important;
+}

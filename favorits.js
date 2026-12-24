@@ -501,9 +501,6 @@
       empty.textContent=programCatalog===null&&!programCatalogFailed?'Carregant programes públics…':programCatalogFailed?'Ara no es poden consultar els programes públics. Les seleccions desades es conserven.':'No hi ha programes públics disponibles.';
       list.append(empty);if(missingFavorites.size){const note=document.createElement('p');note.className='zok-favorite-empty';note.textContent='Les seleccions de torneigs desades es conserven.';list.append(note);}return section;
     }
-    const info=document.createElement('p');info.className='zok-favorite-empty';
-    info.textContent='Tria tot el torneig, una categoria o només els equips que vols seguir.';
-    list.append(info);
     if(missingFavorites.size){const note=document.createElement('p');note.className='zok-favorite-empty';note.textContent='Alguns torneigs desats no estan disponibles ara. Les seleccions es conserven.';list.append(note);}
     for(const p of available){
       const picks=marked.filter(x=>x.programId===p.id),whole=picks.some(x=>x.categoryId===null);
