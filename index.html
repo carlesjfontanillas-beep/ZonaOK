@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261224-centre-partits-entrenaments2">
+  <meta name="zonaok-app-shell" content="20261224-centre8">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261223-represa2"></script>
   
@@ -1821,21 +1821,52 @@ body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-training-home .zo
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-training-home .zok-training-drill.zok-training-has-photo{
  display:none!important;
 }
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams{
- align-items:center!important;align-content:center!important;
- grid-template-columns:repeat(4,minmax(0,1fr))!important;
- grid-template-areas:none!important;grid-template-rows:auto auto!important;column-gap:2px!important;row-gap:2px!important;
+/* Friendly and tournament cards have a 5px coloured left edge. Keep
+   the content centre aligned to the whole card, not the inner box. */
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official.zok-friendly-card{
+ padding-inline-start:2.5px!important;padding-inline-end:7.5px!important;
 }
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams>.middle{
+/* Equal halves, independent of status (final, live, scheduled) and pager
+   density. Explicit grid placement prevents legacy three-column rules
+   from introducing an implicit fourth column and moving the score. */
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-areas:none!important;grid-template-rows:auto auto!important;
+ align-items:center!important;align-content:center!important;justify-content:center!important;
+ column-gap:4px!important;row-gap:3px!important;
+ flex:1 1 0%!important;min-height:0!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.middle{
  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
- height:auto!important;align-self:center!important;gap:2px!important;
- grid-area:auto!important;grid-row:1!important;grid-column:2/4!important;
+ height:auto!important;width:max-content!important;max-width:50%!important;min-width:0!important;
+ align-self:center!important;justify-self:center!important;gap:2px!important;
+ grid-area:auto!important;grid-row:1!important;grid-column:1/-1!important;
 }
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams>.side{display:contents!important;grid-area:auto!important;}
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams>.side:first-child>.crest{grid-row:1!important;grid-column:1!important;justify-self:center;align-self:center;}
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams>.side:last-child>.crest{grid-row:1!important;grid-column:4!important;justify-self:center;align-self:center;}
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams>.side:first-child>strong{grid-row:2!important;grid-column:1/3!important;justify-self:stretch;}
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams>.side:last-child>strong{grid-row:2!important;grid-column:3/5!important;justify-self:stretch;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.side{display:contents!important;grid-area:auto!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.side>.crest{
+ width:clamp(17px,5.3vw,30px)!important;height:clamp(17px,5.3vw,30px)!important;
+ justify-self:center!important;align-self:center!important;margin:0!important;transform:none!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.side:first-child>.crest{grid-row:1!important;grid-column:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.side:last-child>.crest{grid-row:1!important;grid-column:2!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.side>strong{
+ grid-row:2!important;justify-self:stretch!important;align-self:center!important;
+ width:100%!important;max-width:100%!important;text-align:center!important;margin:0!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.side:first-child>strong{grid-column:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official>.teams>.side:last-child>strong{grid-column:2!important;}
+/* Pending knockout matches show only their original centred bracket
+   summary, never a fake scoreboard or a placeholder crest. */
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official.zok-bracket-pending{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;
+ justify-items:stretch!important;align-content:stretch!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official.zok-bracket-pending>.teams{display:none!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official.zok-bracket-pending>.match-top{grid-row:1!important;grid-column:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official.zok-bracket-pending>.match-date{grid-row:2!important;grid-column:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>article.match.zok-home-official.zok-bracket-pending>.zok-bracket-slot{
+ grid-row:3!important;grid-column:1!important;align-self:stretch!important;align-content:center!important;justify-items:center!important;text-align:center!important;
+}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official>.teams .score{
  font-size:clamp(15px,4.9vw,28px)!important;
 }
