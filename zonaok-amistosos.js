@@ -2991,18 +2991,22 @@ async function openTraining(record=null,duplicate=false){
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
    const type=entryPicker('Tipus d’entrenament',trainingTypeChoices(),record?.type,'Tria el tipus…','Cerca un tipus…');
-   const noteField=make('label','zok-friendly-field zok-training-personal-field','Nota personal (opcional)');
+   type.box.querySelector('.zok-training-label')?.remove();
+   const noteField=make('label','zok-friendly-field zok-training-personal-field');
    const noteInput=make('textarea');noteInput.rows=2;noteInput.maxLength=TRAINING_NOTE_MAX;
-   noteInput.placeholder='Escriu una nota sobre aquest entrenament…';
+   noteInput.placeholder='Nota personal…';noteInput.setAttribute('aria-label','Nota personal (opcional, només en aquest dispositiu)');
    noteInput.value=!duplicate&&record?deviceTrainingNote(record.id):'';
-   const noteHelp=make('small','','Només en aquest dispositiu, encara que l’entrenament sigui públic.');
-   noteHelp.id='zok-training-note-help';noteInput.setAttribute('aria-describedby',noteHelp.id);
-   noteField.append(noteInput,noteHelp);
+   noteField.append(noteInput);
    const persistNote=(id,value)=>{try{writeTrainingNote(root.localStorage,id,value);return true;}catch{return false;}};
    let oldPicture=null,initialPicture=null,photoEditor=null,photoPacket=null,photoUnavailable=false,publishedDuringSave=false,currentPhotoVisibility=false,fileSelection=null;
    const photoField=make('div','zok-training-photo-field');
-   const photoHeading=make('strong','','Foto (opcional)');
-   photoField.append(photoHeading);
+   const placeholder=button('','zok-training-photo-placeholder');
+   placeholder.title='Afegeix una foto';placeholder.setAttribute('aria-label','Afegeix una foto de l’entrenament');
+   placeholder.style.cssText='display:grid;place-items:center;width:min(112px,100%);aspect-ratio:1;max-width:100%;padding:12px;border:1px solid #6b95b6;border-radius:12px;background:#173d59;color:#fbc252;box-sizing:border-box;margin:0 auto 7px;cursor:pointer';
+   placeholder.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="72%" height="72%" aria-hidden="true"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';
+   placeholder.onclick=()=>photoEditor?.element.querySelector('input[type=file]')?.click();
+   const syncPlaceholder=()=>{const has=!!photoEditor?.value;placeholder.hidden=has;placeholder.style.display=has?'none':'grid';};
+   photoField.append(placeholder);
    if(root.ZonaOKPhotoEditor&&root.indexedDB){
      try{
        oldPicture=!duplicate&&record?await loadTrainingPicture(record.id):null;
@@ -3013,7 +3017,7 @@ async function openTraining(record=null,duplicate=false){
        if(token!==openingId||!d.open)return;
        initialPicture=localFormPicture(photoPacket?.photo)||oldPicture;
        photoEditor=root.ZonaOKPhotoEditor.create({value:initialPicture?.value||'',state:initialPicture?.state,compact:true,onChange:()=>{
-         if(!photoEditor||photoEditor.pending||!fileSelection)return;
+         syncPlaceholder();if(!photoEditor||photoEditor.pending||!fileSelection)return;
          const chosen=fileSelection;fileSelection=null;
          // A new successfully decoded file chosen while the entry is PUBLIC
          // is an explicit new photo; choose the public option by default.
@@ -3027,15 +3031,15 @@ async function openTraining(record=null,duplicate=false){
        },true);
        // Keep only reset/delete; the crop itself handles the two-finger gesture.
        for(const control of photoEditor.element.querySelectorAll('button'))if(['+ Apropa','− Allunya'].includes(control.getAttribute('aria-label')))control.remove();
-       photoEditor.element.style.justifyItems='start';
+       photoEditor.element.style.justifyItems='center';
        const preview=photoEditor.element.querySelector('canvas'),upload=[...photoEditor.element.querySelectorAll('button')].find(x=>x.textContent==='Puja o ajusta la foto');
        if(preview){preview.style.width='min(190px,100%)';preview.setAttribute('aria-label','Vista prèvia del retall. Pessiga amb dos dits per ajustar la foto.');}
        if(upload){upload.style.setProperty('max-width','100%','important');upload.style.setProperty('font-size','12px','important');upload.style.setProperty('padding','6px 8px','important');upload.style.setProperty('white-space','normal','important');}
-       photoField.append(photoEditor.element);
-       const help=make('small','zok-training-photo-privacy','La foto només es desa en aquest dispositiu.');
+       photoField.append(photoEditor.element);syncPlaceholder();
+       const help=make('small','zok-training-photo-privacy');help.hidden=true;
        photoField.append(help);
-     }catch{photoField.append(make('small','','No s’ha pogut obrir el magatzem de fotos d’aquest dispositiu.'));}
-   }else photoField.append(make('small','','El selector de fotos no està disponible.'));
+     }catch{placeholder.disabled=true;photoField.append(make('small','','No s’ha pogut obrir el magatzem de fotos d’aquest dispositiu.'));}
+   }else{placeholder.disabled=true;photoField.append(make('small','','El selector de fotos no està disponible.'));}
    const persistDevices=async(id,photoValue,photoState)=>{
      const errors=[];
      if(!persistNote(id,noteInput.value))errors.push('la nota personal');
@@ -3048,6 +3052,7 @@ async function openTraining(record=null,duplicate=false){
 
    const venueKey=norm(record?.venue),venue=entryPicker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,'Tria el club o la pista…','Cerca per club o pista…');
    const category=entryPicker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),'Sense categoria','Cerca una categoria…',true);
+   for(const choice of [venue,category])choice.box.querySelector('.zok-training-label')?.remove();
    const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record,'training');
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
@@ -3062,9 +3067,8 @@ async function openTraining(record=null,duplicate=false){
      photoPublishWrap.hidden=!isPublic||!photoEditor;photoPublishWrap.style.display=photoPublishWrap.hidden?'none':'flex';
      photoPublish.disabled=photoUnavailable;
      if(!isPublic||photoUnavailable)photoPublish.checked=false;
-     if(help)help.textContent=!isPublic?'La foto només es desa en aquest dispositiu.':photoUnavailable?'No es pot comprovar ara la foto pública. Torna a obrir l’editor per publicar-la.':
-       photoPublish.checked?'La foto serà pública i visible per a tothom. Si la treus i marques aquesta opció, també s’eliminarà del web.':
-       photoPacket?.photo?'La foto pública es manté. Marca «Publica la foto» per canviar-la o eliminar-la.':'La foto es desa només aquí, tret que marquis «Publica la foto».';
+     if(help){help.hidden=!isPublic||!photoUnavailable;help.textContent=help.hidden?'':'No es pot comprovar ara la foto pública. Torna a obrir l’editor per publicar-la.';}
+     photoPublishWrap.title='Si marques aquesta opció, els canvis a la foto seran visibles per a tothom, també si la treus.';
    };
    const visibility=visibilityField(record?.visibility==='public',isPublic=>{status.textContent='';syncPhotoVisibility(isPublic);});
    photoPublish.addEventListener('change',()=>syncPhotoVisibility(visibility.isPublic));
