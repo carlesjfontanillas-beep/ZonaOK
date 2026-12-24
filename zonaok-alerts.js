@@ -223,9 +223,9 @@ html body .zok-alerts-dialog .za-card button.za-player-name{padding:0;border:0;b
 .za-card .za-card-count[data-color=red] .za-icon{background:#f26464}
 .za-card .za-compact-match{display:flex;align-items:center;min-width:0;gap:5px;font-size:14px;line-height:1.25;color:#edf6ff}
 .za-compact-date{font-weight:750;white-space:nowrap;flex:none;color:#fbc252}
-.za-compact-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;flex:1;min-width:0}
-.za-compact-teams>span:not(.za-team-divider){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.za-compact-teams>span:first-child{text-align:right}
+.za-compact-teams{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex:1;min-width:0;white-space:nowrap;text-align:left;overflow:hidden}
+.za-compact-teams>span:not(.za-team-divider){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left}
+.za-compact-teams>.za-team-divider{flex:none}
 .za-compact-pending{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .za-compact-category{flex:1;min-width:0;font-size:14px;line-height:1.25;color:#c5dbe8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .za-compact-actions{display:flex;align-items:center;gap:6px;flex:none}
@@ -241,7 +241,7 @@ html body .zok-alerts-dialog .za-card{-webkit-text-size-adjust:100%;text-size-ad
 html body .zok-alerts-dialog .za-card .za-player-name-text{font-size:16px!important}
 html body .zok-alerts-dialog .za-card :is(.za-compact-match,.za-compact-match span,.za-compact-category,.za-card-detail .za-match,.za-card-detail .za-category,.za-card-detail .za-next){font-size:14px!important}
 html body .zok-alerts-dialog .za-card-detail :is(p,span,a,h4,div){font-size:14px!important;line-height:1.35}
-.za-card[data-expanded=true] .za-compact-teams>span:not(.za-team-divider),.za-card[data-expanded=true] .za-compact-category,.za-card[data-expanded=true] .za-compact-pending{white-space:normal;overflow-wrap:anywhere;overflow:visible}
+.za-card[data-expanded=true] .za-compact-category,.za-card[data-expanded=true] .za-compact-pending{white-space:normal;overflow-wrap:anywhere;overflow:visible}
 .za-card .za-detail-presence{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin:3px 0}
 .za-history-row{display:flex;align-items:baseline;gap:7px;min-width:0;margin:3px 0}
 .za-history-row span{min-width:0;flex:1;overflow-wrap:anywhere}
@@ -341,10 +341,10 @@ function card(a){
  const extraReason=a.kind==='near'?'A 1 blava de sanció':a.kind==='triple'?'Possible sanció per acumulació en un partit':a.kind==='red_review'?'Vermella · pendent de confirmar':a.kind==='red'?'Possible sanció per vermella':'Possible sanció per acumulació';
  detail.append(make('p',extraReason,'za-title'));
  if(a.expired)detail.append(make('p','Fase final tancada · no es trasllada a la lliga'));
- const check=nextActaPresence(a),href=n?.final?actLink(n,a.fed):'';
+ const check=nextActaPresence(a),href=n?.final?actLink(n,a.fed):'',actLinks=new Set();
  if(check||href){const line=make('div',null,'za-detail-presence');
   if(check)line.append(make('span',check.label));
-  if(href){const l=make('a','Acta');l.href=href;l.title='Acta del partit següent';l.setAttribute('aria-label','Acta del partit següent');l.target='_blank';l.rel='noopener noreferrer';line.append(l)}detail.append(line);}
+  if(href){actLinks.add(href);const l=make('a','Acta següent');l.href=href;l.title='Acta del partit següent';l.setAttribute('aria-label','Acta del partit següent');l.target='_blank';l.rel='noopener noreferrer';line.append(l)}detail.append(line);}
  if(a.kind==='general')detail.append(make('p','Revisa tota la jornada i categories.'));
  if(a.fed==='HC'&&a.kind==='red')detail.append(make('p','Jornada actual i següent · CCDE.'));
  if(a.match.phase==='short')detail.append(make('p','Fase final curta · protocol específic.'));
@@ -353,7 +353,7 @@ function card(a){
  for(const e of a.history){
   const row=make('div',null,'za-history-row'),cards=[e.b?e.b+' '+(e.b===1?'blava':'blaves'):'',e.r?e.r+' '+(e.r===1?'vermella':'vermelles'):''].filter(Boolean).join(' · ');
   const info=fmt(e.m.date)+(multiple?' · '+compactTeamName(team(e.m,e.s))+' · '+e.m.competition:'')+(cards?' · '+cards:'');row.append(make('span',info));
-  const link=actLink(e.m,a.fed);if(link){const l=make('a','Acta');l.href=link;l.target='_blank';l.rel='noopener noreferrer';row.append(l)}detail.append(row);
+  const link=actLink(e.m,a.fed);if(link&&!actLinks.has(link)){actLinks.add(link);const l=make('a','Acta');l.href=link;l.setAttribute('aria-label','Acta del '+fmt(e.m.date));l.target='_blank';l.rel='noopener noreferrer';row.append(l)}detail.append(row);
  }
  return c;
 }
