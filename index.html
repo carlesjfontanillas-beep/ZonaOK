@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261224-entrenaments2">
+  <meta name="zonaok-app-shell" content="20261224-amic4">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261223-represa2"></script>
   
@@ -1459,6 +1459,18 @@ body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official>.ma
 body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official>.match-date>strong{grid-column:1;grid-row:1;justify-self:start;margin:0!important;font-size:clamp(16.1px,5.405vw,20.7px)!important;line-height:1!important}
 body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official>.match-date>small:not(.zok-home-event-duration){grid-column:3;grid-row:1;justify-self:end;white-space:nowrap!important;font-size:clamp(10.35px,3.22vw,13.8px)!important;line-height:1!important}
 body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official>.match-date>.zok-home-event-duration{grid-column:2;grid-row:1;white-space:nowrap!important;font-size:8px!important}
+/* Four-card home: align training and friendly kickoff/date with ordinary fixtures. */
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-training-home>.zok-training-when{grid-template-columns:minmax(0,1fr) max-content;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-training-home .zok-training-clock{grid-column:1;justify-self:start;text-align:left!important;font-size:17.1925px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-training-home .zok-training-day{grid-column:2;grid-row:1;justify-self:end;text-align:right!important;font-size:13.225px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-friendly-card:not(.zok-tournament-card){position:relative!important;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-friendly-card:not(.zok-tournament-card)>.match-date{position:static!important;grid-template-columns:minmax(0,1fr) max-content;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-friendly-card:not(.zok-tournament-card)>.match-date>strong{font-size:clamp(18.515px,6.21575vw,23.805px)!important;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-friendly-card:not(.zok-tournament-card)>.match-date>small:not(.zok-home-event-duration){grid-column:2;text-align:right!important;font-size:clamp(11.9025px,3.703vw,15.87px)!important;white-space:nowrap!important;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-friendly-card.zok-visor-tight:not(.zok-tournament-card)>.match-date>:is(strong,small:not(.zok-home-event-duration)){font-size:15.87px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-friendly-card:not(.zok-tournament-card)>.match-date>.zok-home-event-duration{position:absolute!important;grid-column:auto!important;grid-row:auto!important;inset:auto!important;top:13px!important;left:calc(50% - 2px)!important;transform:translate(-50%,-50%)!important;width:max-content!important;max-width:29%;font-size:9px!important;line-height:1!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;margin:0!important;}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-friendly-card.zok-visor-tight:not(.zok-tournament-card)>.match-date>.zok-home-event-duration{top:12px!important;}
+
 body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official>.teams{grid-row:3;align-content:center!important;align-content:safe center!important;margin:0!important;min-height:0!important;padding:0!important}
 body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official>.teams .side .crest{width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;flex:0 0 24px!important}
 body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official>.teams .side strong{font-size:clamp(9px,2.7vw,12px)!important;line-height:1.04!important;}
