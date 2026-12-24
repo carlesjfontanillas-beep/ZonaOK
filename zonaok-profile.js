@@ -91,11 +91,16 @@
    const label=source.querySelector('strong')?.textContent?.trim()||source.title||source.getAttribute('aria-label');
    if(!label)continue;
    const orderId=source.dataset.navOrderId,tab=source.dataset.tab;
-   const b=tile(label,cloneIcon(source,()=>make('span','zok-profile-symbol','☆')),()=>{
+   // Named player shortcuts show just the given name; the full identity
+   // remains available to assistive technology and the original action.
+   const namedPlayer=!!source.querySelector('.nav-person')&&source.querySelector('small')?.textContent.trim()==='Temporada';
+   const first=namedPlayer?label.trim().split(/\s+/)[0]:label;
+   const displayed=namedPlayer&&first===first.toLocaleUpperCase('ca')?first.charAt(0).toLocaleUpperCase('ca')+first.slice(1).toLocaleLowerCase('ca'):first;
+   const b=tile(displayed,cloneIcon(source,()=>make('span','zok-profile-symbol','☆')),()=>{
     const current=favoriteSources().find(x=>orderId?x.dataset.navOrderId===orderId:x.dataset.tab===tab);
     if(current)current.click();
    },source);
-   b.dataset.zokProfileFavorite='1';favoritesGrid.append(b);
+   b.title=label;b.setAttribute('aria-label',label);b.dataset.zokProfileFavorite='1';favoritesGrid.append(b);
   }
  }
  function build(){
@@ -112,7 +117,12 @@
   const consult=group('Consultes');consultGrid=consult.grid;content.append(consult.section);
   const fav=group('Els meus favorits');favoritesGrid=fav.grid;preferredLink=original(favorite,labels[0]);content.append(fav.section);
   const agenda=group('Agenda i planificació');
-  agenda.grid.append(shortcut('amistos','Partit amistós'),shortcut('entrenament','Entrenament'),shortcut('torneigs','Torneigs'),shortcut('itinerari','Itinerari'),shortcut('invitacio','Importa invitació'),pref?original(pref,labels[5]):shortcut('preferencies',labels[5]));
+  agenda.grid.append(shortcut('amistos','Amistós'),shortcut('entrenament','Entrenament'),shortcut('torneigs','Torneigs'),shortcut('itinerari','Itinerari'),shortcut('invitacio','Invitació'),pref?original(pref,labels[5]):shortcut('preferencies',labels[5]));
+  for(const [key,caption] of [['amistos','Partit amistós'],['invitacio','Importa una invitació']]){
+   const b=agenda.grid.querySelector('[data-zok-shortcut="'+key+'"]');if(b){b.title=caption;b.setAttribute('aria-label',caption)}
+  }
+  const prefTile=agenda.grid.querySelector('#zok-planning-prefs,[data-zok-shortcut="preferencies"]');
+  if(prefTile){prefTile.title=labels[5];prefTile.setAttribute('aria-label',labels[5]);prefTile.querySelector('.zok-profile-label').textContent='Preferències';}
   content.append(agenda.section);
   const info=group('Informació i ajuda');
   for(const b of [original(notifications,labels[1]),original(circ,labels[2]),original(about,labels[3]),original(guide,labels[4]),shortcut('ajuda','Ajuda')])if(b)info.grid.append(b);
@@ -126,10 +136,13 @@
  }
  function measure(){
   if(!active)return;
-  const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom'),r=nav?.getBoundingClientRect(),top=mast.getBoundingClientRect().bottom;
   const vh=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
-  const bottom=r&&r.width>0&&r.height>0&&r.top>top?Math.min(vh,r.top):vh;
-  panel.style.setProperty('--zok-profile-height',Math.max(0,Math.floor(bottom-top))+'px');
+  panel.style.setProperty('--zok-profile-height',Math.floor(vh)+'px');
+  // Fit the menu in one screen whenever its shortcut count permits.
+  // Very large favorite collections remain scrollable instead of hiding entries.
+  panel.classList.remove('zok-profile-condensed','zok-profile-dense');
+  if(panel.scrollHeight>panel.clientHeight+1)panel.classList.add('zok-profile-condensed');
+  if(panel.scrollHeight>panel.clientHeight+1)panel.classList.add('zok-profile-dense');
  }
  function open(){
   if(active)return;build();rebuildNav();active=true;
@@ -140,7 +153,7 @@
   if(typeof ResizeObserver==='function'){observer=new ResizeObserver(measure);observer.observe(mast);const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');if(nav)observer.observe(nav)}
   const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');
   if(nav&&typeof MutationObserver==='function'){
-   navObserver=new MutationObserver(()=>{if(!active||navFrame)return;navFrame=requestAnimationFrame(()=>{navFrame=0;if(active)rebuildNav()})});
+   navObserver=new MutationObserver(()=>{if(!active||navFrame)return;navFrame=requestAnimationFrame(()=>{navFrame=0;if(active){rebuildNav();measure()}})});
    navObserver.observe(nav,{childList:true,subtree:true});
   }
   window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
