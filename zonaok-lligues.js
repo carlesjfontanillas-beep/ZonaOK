@@ -20,7 +20,7 @@
  const weekendTitle=key=>{
   if(!key)return 'DATA PENDENT';
   const sat=new Date(key+'T12:00:00Z'),sun=new Date(sat);sun.setUTCDate(sun.getUTCDate()+1);
-  const fmt=d=>d.toLocaleDateString('ca-ES',{day:'numeric',month:'short',timeZone:'UTC'});
+  const fmt=d=>d.toLocaleDateString('ca-ES',{day:'numeric',month:'long',timeZone:'UTC'});
   const dates=sat.getUTCMonth()===sun.getUTCMonth()?sat.getUTCDate()+'–'+fmt(sun):fmt(sat)+' – '+fmt(sun);
   return 'JORNADA · '+dates.toLocaleUpperCase('ca');
  };
@@ -405,7 +405,7 @@
    const key=weekendStart(row.iso);
    if(key!==previous){container=make('section','zok-lligues-round');container.dataset.weekend=key||'pending';container.append(make('h3','zok-lligues-round-title',weekendTitle(key)));list.append(container);previous=key;previousDay=''}
    const day=key?String(row.iso):'pending';
-   if(day!==previousDay){if(key){const text=new Date(day+'T12:00:00Z').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'});container.append(make('h4','zok-lligues-day',text))}previousDay=day}
+   if(day!==previousDay){if(key){const text=new Date(day+'T12:00:00Z').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});container.append(make('h4','zok-lligues-day',text))}previousDay=day}
    const card=window.ZonaOKCreateLeagueMatchCard?.(row);if(card){card.dataset.leagueMatchId=String(row.officialMatchId||row.matchId||row.id||'');card.dataset.matchDate=key?row.iso:'';if(row.scheduleConfirmed===false)card.dataset.schedulePending='1';container.append(card)}
   }
   if(!rows.length)list.append(make('p','zok-lligues-notice','No hi ha partits importats per a aquest grup.'));
