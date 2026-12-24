@@ -1,0 +1,215 @@
+(() => {
+ 'use strict';
+ const doc=document,body=doc.body,F=()=>window.ZonaOKFederacions;
+ const make=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+ const btn=(text,action,cls)=>{const b=make('button',cls,text);b.type='button';b.onclick=action;return b};
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').replace(/\bFASE\s*(\d+)\b/g,'FASE $1').trim();
+ const shortId=id=>String(id||'').replace(/^(HC|HE|WS):/,'').split(':')[0];
+ const fedCode=r=>F()?.federationCode(r)||r.federation||'HC';
+ const modes={Totes:'all',HC:'cat',HE:'esp',WS:'ws'},codes={all:'Totes',cat:'HC',esp:'HE',ws:'WS'},labels={HC:'HOQUEI CATALÀ',HE:'HOQUEI ESTATAL',WS:'WORLD SKATE EUROPE'};
+ const dateOrder=r=>String(r.iso||'9999')+'T'+String(r.time||'99:99');
+ const roundText=r=>String(r.round||'').trim();
+ const roundNumber=r=>{const x=roundText(r).match(/^(?:(?:JORNADA|ROUND|FASE)\s*)?(\d+)$/i);return x?Number(x[1]):Infinity};
+ const roundKey=r=>roundNumber(r)!==Infinity?'n:'+roundNumber(r):roundText(r)?'s:'+norm(roundText(r)):'unknown';
+ const roundLabel=r=>roundNumber(r)!==Infinity?'JORNADA '+roundNumber(r):roundText(r)?roundText(r).toLocaleUpperCase('ca'):'JORNADA NO INFORMADA';
+ const age=s=>{const n=norm(s);
+  if(/\b(ESCOLETA|INICIACIO|PB INICIACIO|PREBENJAMI|MINIFEM)\b/.test(n))return 0;
+  if(/\bBENJAMI\b/.test(n))return 1;
+  if(/\b(ALEVI|FEM 11|U 11|U11|SUB 11)\b/.test(n))return 2;
+  if(/\b(INFANTIL|FEM 13|U 13|U13|SUB 13)\b/.test(n))return 3;
+  if(/\b(JUVENIL|FEM 15|U 15|U15|SUB 15|FEM 17|U 17|U17|SUB 17)\b/.test(n))return 4;
+  if(/\b(JUNIOR|FEM 19|U 19|U19|SUB 19|U 23|U23|SUB 23)\b/.test(n))return 5;
+  if(/\b(VETERANS?|LCV|MASTERS?|MASTER)\b/.test(n))return 8;
+  return 7;
+ };
+ const compare=(a,b)=>age(a.name)-age(b.name)||a.name.localeCompare(b.name,'ca',{numeric:true,sensitivity:'base'})||a.id.localeCompare(b.id,'ca',{numeric:true});
+ const active=()=>body.classList.contains('zok-lligues-mode');
+ let page,heading,back,filters,list,groups=[],rowsById=new Map(),loaded=false,pending,failures=[],mode='all',state='list',selected=null,listScroll=0,standingReturn=null,request=0,groupCacheAt=0,internalNav=false;
+ function arrow(b){b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';b.title='Torna enrere';b.setAttribute('aria-label','Torna enrere');return b}
+ function top(){list?.scrollTo({top:0,behavior:'instant'});window.scrollTo({top:0,behavior:'instant'})}
+ function measure(){
+  if(!active()||!page)return;
+  const mast=doc.querySelector('main.app>.mast'),nav=doc.querySelector('.zok-bottom-nav'),main=doc.querySelector('main.app');
+  const r=mast?.getBoundingClientRect(),dock=nav?.getBoundingClientRect(),style=getComputedStyle(main);
+  const height=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
+  const width=Math.max(0,Math.floor(main.clientWidth-parseFloat(style.paddingLeft||0)-parseFloat(style.paddingRight||0)));
+  page.style.setProperty('--zok-lligues-top',Math.max(0,r?.bottom||64)+'px');
+  page.style.setProperty('--zok-lligues-bottom',Math.max(0,dock?.height?height-dock.top:0)+'px');
+  page.style.setProperty('--zok-lligues-width',width+'px');
+ }
+ function ensurePage(){
+  if(page)return;
+  page=make('section','zok-lligues-page');page.id='zok-lligues-page';page.hidden=true;
+  const header=make('header','zok-secondary-heading zok-lligues-header');heading=make('h2','','LLIGUES');heading.tabIndex=-1;
+  back=arrow(btn('',backAction,'zok-lligues-back'));header.append(heading,back);
+  filters=make('div','zok-lligues-filters');filters.setAttribute('role','group');filters.setAttribute('aria-label','Federació');
+  for(const [label,value] of Object.entries(modes)){const b=btn(label,()=>setMode(value),'zok-lligues-filter');b.dataset.mode=value;filters.append(b)}
+  list=make('div','zok-lligues-list');list.setAttribute('aria-live','polite');page.append(header,filters,list);doc.querySelector('main.app').append(page);
+ }
+ function setMode(value){
+  if(mode===value)return;mode=value;
+  const f=doc.querySelector('.zok-fed-switch [data-federation="'+value+'"]');
+  if(f&&F()?.mode!==value)f.click();
+  state='list';selected=null;listScroll=0;renderList();top();
+ }
+ function updateFilters(){for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
+ function backAction(){
+  if(state!=='list'){state='list';selected=null;renderList();requestAnimationFrame(()=>list.scrollTo({top:listScroll,behavior:'instant'}));return}
+  leave();doc.querySelector('.zok-profile>summary')?.click();
+ }
+ function mountBack(){
+  const h=doc.querySelector('#results-section>.section-head');
+  if(!h)return;
+  if(!standingReturn){h.querySelector('.zok-lligues-standing-back')?.remove();body.classList.remove('zok-lligues-standing');return}
+  body.classList.add('zok-lligues-standing');
+  if(!h.querySelector('.zok-lligues-standing-back')){
+   const b=arrow(btn('',()=>{const info=standingReturn;clearReturn();open({restore:true,mode:info.mode,scroll:info.scroll})},'zok-lligues-back zok-lligues-standing-back'));h.append(b);
+  }
+ }
+ function clearReturn(){standingReturn=null;mountBack()}
+ function leave(){body.classList.remove('zok-lligues-mode');if(page)page.hidden=true;request++;state='list';selected=null}
+ function open({restore=false,mode:keepMode,scroll=0}={}){
+  if(!doc.getElementById('home-cards')){const u=new URL('index.html',location.href);u.searchParams.set('tab','lligues');location.href=u.href;return}
+  clearReturn();ensurePage();body.classList.remove('zok-eq-mode','zok-recent-mode');body.classList.add('zok-lligues-mode');page.hidden=false;
+  measure();
+  doc.querySelectorAll('.navbtn.active').forEach(x=>x.classList.remove('active'));
+  mode=keepMode||F()?.mode||'all';state='list';selected=null;listScroll=scroll;
+  updateFilters();if(loaded){renderList();if(restore)requestAnimationFrame(()=>list.scrollTo({top:scroll,behavior:'instant'}));else top()}
+  else{heading.textContent='LLIGUES';filters.hidden=false;list.replaceChildren(make('p','zok-lligues-notice','Carregant les competicions oficials…'));top()}
+  if(!loaded||Date.now()-groupCacheAt>300000){const token=++request;load().then(()=>{if(active()&&request===token&&state==='list'){renderList();if(restore)requestAnimationFrame(()=>list.scrollTo({top:scroll,behavior:'instant'}))}}).catch(()=>{if(active()&&request===token)list.replaceChildren(make('p','zok-lligues-notice','No s’han pogut carregar les competicions. Torna-ho a provar.'),btn('Torna-ho a provar',()=>open(),'zok-lligues-action'))})}
+ }
+ function matchKey(r){
+  const fed=fedCode(r),lid=shortId(r.leagueId||r.league),id=shortId(r.officialMatchId||r.matchId||r.id);
+  return id&&/^\d+$/.test(id)?fed+'|'+id:[fed,lid,norm(r.competition),roundKey(r),r.iso,r.time,norm(r.home),norm(r.away)].join('|');
+ }
+ function catalogize(standings,fixtures){
+  const all=[],names=new Map(),byId=new Map(),buckets=new Map();
+  function add(g){all.push(g);byId.set(g.id,g);const k=g.fed+'|'+norm(g.name);if(!names.has(k))names.set(k,[]);names.get(k).push(g);buckets.set(g.id,new Map());return g}
+  const catalog=Object.entries(standings||{}).filter(([id,g])=>g&&String(g.name||g.competition||'').trim()&&!F()?.hiddenCompetition(g));
+  const general=g=>/^CLASSIFICACIO GENERAL$|^CLASIFICACION GENERAL$|^OVERALL STANDINGS$/.test(norm(g.name||g.competition));
+  const knownNamed=new Set(catalog.filter(([,g])=>!general(g)).map(([id,g])=>fedCode({...g,id})+'|'+shortId(g.leagueId||id)));
+  for(const [id,g] of catalog){
+   const fed=fedCode({...g,id}),league=shortId(g.leagueId||id);
+   let name=String(g.name||g.competition||'').trim();
+   if(general(g)){
+    // FECAPA duplicates an overall table beside its named group(s); the
+    // named group is the real selectable competition, not the generic alias.
+    if(knownNamed.has(fed+'|'+league))continue;
+    const names=[...new Set(fixtures.filter(r=>fedCode(r)===fed&&shortId(r.leagueId||r.league)===league).map(r=>String(r.competition||'').trim()).filter(Boolean))];
+    name=names.length===1?names[0]:name+' · '+league;
+   }
+   add({id:String(id),standingId:String(id),fed,name,league,hasStanding:Array.isArray(g.standings)&&g.standings.length>0});
+  }
+  for(const row of fixtures){
+   if(!row?.home||!row?.away||!row.competition||F()?.hiddenCompetition(row))continue;
+   const fed=fedCode(row),name=String(row.competition).trim(),league=shortId(row.leagueId||row.league),k=fed+'|'+norm(name),peers=names.get(k)||[];
+   const exact=league?peers.filter(g=>g.league===league):peers;
+   // For HC, the agenda can use a group-specific FECAPA ID instead of the
+   // shared parent ID in standings (e.g. INFANTIL OR 1: 4917 vs 4786).
+   // An exact full published group label is sufficient only when unique
+   // within this federation; keep each fixture's original source ID.
+   let group=exact.length===1?exact[0]:peers.length===1?peers[0]:null;
+   if(!group){
+    const uniqueLabel=peers.length===0;
+    const id='fixtures:'+k+(uniqueLabel?'':'|'+league);
+    group=byId.get(id)||add({id,standingId:'',fed,name:uniqueLabel?name:name+' · '+(league||'grup pendent'),league,hasStanding:false});
+   }
+   const key=matchKey(row),bucket=buckets.get(group.id);
+   if(!bucket.has(key))bucket.set(key,row);
+  }
+  for(const g of all)g.count=buckets.get(g.id).size;
+  rowsById=new Map([...buckets].map(([id,value])=>[id,[...value.values()]]));
+  return all.sort((a,b)=>a.fed.localeCompare(b.fed)||compare(a,b));
+ }
+ // A canonical agenda excludes unconfirmed schedules by design. Lligues is
+ // a season-level fixture reader, so retain those real pairings in their
+ // official rounds without ever presenting provisional dates or scores.
+ async function pendingPacket(path,source){
+  const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);
+  const p=await r.json();if(p?.source!==source||!Array.isArray(p.rows))throw Error(path);
+  return p.rows.filter(r=>r?.scheduleConfirmed===false&&r.home&&r.away&&r.leagueId&&!F()?.hiddenCompetition(r));
+ }
+ function appendPending(fixtures,packets,catalog){
+  const key=r=>[fedCode(r),shortId(r.leagueId||r.league),roundKey(r),norm(r.home),norm(r.away)].join('|');
+  const existing=new Set(fixtures.filter(r=>roundText(r)).map(key));
+  const pending=[];
+  for(const [fed,packet] of packets)for(const r of packet||[]){
+   const lid=shortId(r.leagueId),id=shortId(r.matchId);
+   const name=fed==='HE'?r.competition:Object.values(catalog).find(g=>fedCode(g)==='WS'&&shortId(g.leagueId)===lid)?.name||fixtures.find(g=>fedCode(g)==='WS'&&shortId(g.leagueId)===lid)?.competition;
+   if(!name)continue;
+   const candidate={...r,competition:name,federation:fed,leagueId:fed+':'+lid,league:fed+':'+lid,officialMatchId:id,matchId:id?fed+':'+id:'',id:id?fed+':'+id:'',iso:r.dateProvisional!==true&&/^\d{4}-\d{2}-\d{2}$/.test(r.officialDate||'')?r.officialDate:'',time:r.timeProvisional!==true&&/^\d{2}:\d{2}$/.test(r.officialTime||'')?r.officialTime:'',homeScore:null,awayScore:null,status:'Horari pendent',actaUrl:'',scheduleConfirmed:false};
+   if(existing.has(key(candidate)))continue;
+   existing.add(key(candidate));pending.push(candidate);
+  }
+  return [...fixtures,...pending];
+ }
+ async function load(){
+  if(pending)return pending;
+  pending=(async()=>{
+   const f=F();if(!f)throw Error('Federacions no disponibles');
+   const jobs=[['HC agenda',window.ZonaOKReadAgendaPacket?.()],['HC classificacions',window.ZonaOKReloadClassificacions?.()],...['agenda','classificacions','resultats','directe','actes-parcials'].map(x=>['HE '+x,f.load(x)]),...['agenda','classificacions','resultats','directe','clubs','actes-parcials','actes'].map(x=>['WS '+x,f.loadWS(x)]),['HE horaris pendents',pendingPacket('esp/agenda.json','RFEP')],['WS horaris pendents',pendingPacket('ws/agenda.json','WSE')]];
+   const p=await Promise.allSettled(jobs.map(x=>x[1]));failures=p.flatMap((x,i)=>x.status==='rejected'?[jobs[i][0]]:[]);
+   const raw=p[0].status==='fulfilled'?p[0].value?.rows||[]:[];if(!raw.length&&!f.heRows().length&&!f.wsRows().length)throw Error('Agenda no disponible');
+   const catalog=window.ZonaOKLeagueStandings?.()||{};
+   const confirmed=f.agendaRows(raw,'all');const pendingHE=p.at(-2).status==='fulfilled'?p.at(-2).value:[],pendingWS=p.at(-1).status==='fulfilled'?p.at(-1).value:[];
+   groups=catalogize(catalog,appendPending(confirmed,[['HE',pendingHE],['WS',pendingWS]],catalog));loaded=true;groupCacheAt=Date.now();
+  })().finally(()=>pending=null);
+  return pending;
+ }
+ function renderList(){
+  if(!active()||!loaded)return;
+  heading.textContent='LLIGUES';state='list';filters.hidden=false;updateFilters();list.replaceChildren();
+  const wanted=codes[mode],available=groups.filter(g=>mode==='all'||g.fed===wanted);
+  for(const fed of ['HC','HE','WS']){
+   const items=available.filter(g=>g.fed===fed);if(!items.length)continue;
+   const group=make('section','zok-lligues-federation');const h=make('h3','zok-lligues-federation-title',labels[fed]);h.append(make('span','zok-lligues-count',String(items.length)));group.append(h);
+   for(const g of items){
+    const row=make('article','zok-lligues-group');row.dataset.groupId=g.id;row.dataset.fed=g.fed;
+    const title=make('h4','',g.name);row.append(title);
+    const actions=make('div','zok-lligues-actions');
+    const matches=btn('Partits',()=>openMatches(g),'zok-lligues-action'),standing=btn('Classificació',()=>openStanding(g),'zok-lligues-action');
+    matches.setAttribute('aria-label','Partits · '+g.name);standing.setAttribute('aria-label','Classificació · '+g.name);standing.replaceChildren(make('span','zok-lligues-label-full','Classificació'),make('span','zok-lligues-label-short','Classif.'));
+    actions.append(matches,standing);row.append(actions);group.append(row);
+   }
+   list.append(group);
+  }
+  if(!available.length)list.append(make('p','zok-lligues-notice','No hi ha competicions importades per a aquesta federació.'));
+  if(failures.length)list.append(make('p','zok-lligues-notice','Cobertura parcial de les fonts. Es mostren les dades disponibles.'));
+ }
+ function openMatches(g){
+  if(!active())return;listScroll=list.scrollTop;state='matches';selected=g;heading.textContent=g.name;filters.hidden=true;list.replaceChildren();
+  const meta=make('div','zok-lligues-subhead');meta.append(make('strong','','PARTITS'),make('span','',g.fed+' · '+g.count+' partits'));list.append(meta);
+  const rows=[...(rowsById.get(g.id)||[])].sort((a,b)=>roundNumber(a)-roundNumber(b)|| (roundKey(a)===roundKey(b)?0:roundText(a)&&roundText(b)?roundText(a).localeCompare(roundText(b),'ca',{numeric:true}):roundText(a)?-1:roundText(b)?1:0)||dateOrder(a).localeCompare(dateOrder(b)));
+  // Unknown rounds are not inferred from match IDs or dates.
+  let previous='',container=null;
+  for(const row of rows){
+   const key=roundKey(row);
+   if(key!==previous){container=make('section','zok-lligues-round');container.append(make('h3','zok-lligues-round-title',roundLabel(row)));list.append(container);previous=key}
+   const card=window.ZonaOKCreateLeagueMatchCard?.(row);if(card){card.dataset.leagueMatchId=String(row.officialMatchId||row.matchId||row.id||'');if(row.scheduleConfirmed===false){card.dataset.schedulePending='1';const tag=card.querySelector('.tag');if(tag)tag.textContent='HORARI PENDENT';const date=card.querySelector('.match-date');if(date&&!row.iso){const info=date.querySelector('small');if(info)info.textContent='Data pendent';}}container.append(card)}
+  }
+  if(!rows.length)list.append(make('p','zok-lligues-notice','No hi ha partits importats per a aquest grup.'));
+  top();heading.focus({preventScroll:true});
+ }
+ function openStanding(g){
+  if(!active())return;listScroll=list.scrollTop;
+  if(!g.hasStanding||!g.standingId){
+   state='standing-pending';selected=g;heading.textContent=g.name;filters.hidden=true;list.replaceChildren(make('p','zok-lligues-notice','Classificació oficial pendent d’importar.'));top();return;
+  }
+  standingReturn={mode,scroll:listScroll};internalNav=true;leave();
+  let ok=false;try{ok=window.ZonaOKOpenExactLeagueStanding?.(g.standingId,g.fed)===true}finally{internalNav=false}
+  if(!ok){clearReturn();open({restore:true,mode,scroll:listScroll});return}
+  mountBack();
+ }
+ doc.addEventListener('click',e=>{
+  if(internalNav)return;
+  const nav=e.target.closest?.('.navbtn,.zok-home-top,.zok-brand-home,#refresh-home,.zok-header-actions [data-tab="home"]');
+  if(nav){if(active())leave();if(standingReturn)clearReturn()}
+ },true);
+ window.addEventListener('zonaok:federacio-canvi',()=>{if(!active())return;mode=F()?.mode||'all';state='list';selected=null;renderList();top()});
+ window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
+ window.ZonaOKLeagues={open,close:leave};
+ if(new URLSearchParams(location.search).get('tab')==='lligues'){
+  const launch=()=>{const u=new URL(location.href);u.searchParams.delete('tab');history.replaceState(history.state,'',u.href);open()};
+  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
+ }
+})();

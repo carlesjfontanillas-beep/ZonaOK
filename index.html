@@ -621,7 +621,8 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
 .match .zok-shared-match-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px}
 </style>
 <link rel="stylesheet" href="zonaok-profile.css?v=20261224-menu-daurat1">
-<script src="zonaok-profile.js?v=20261224-menu-daurat1" defer></script>
+<script src="zonaok-profile.js?v=20261224-lligues1" defer></script>
+<script src="zonaok-lligues.js?v=20261224-lligues1" defer></script>
 <style id="zonaok-home-compact-300">
 /* Targetes d'inici: reducció vertical aproximada del 15%, sense retallar contingut. */
 body main.app #home-cards > .match{padding-block:5px!important;gap:0!important;min-height:0!important;height:auto!important}
@@ -1923,6 +1924,7 @@ body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-training-home>.zo
  height:18px!important;min-height:18px!important;min-width:0!important;line-height:1!important;
 }
 </style>
+<link rel="stylesheet" href="zonaok-lligues.css?v=20261224-lligues1">
 </head>
 <body class="zok-home-shell">
 <main class="app">
@@ -5531,6 +5533,37 @@ window.ZonaOKOpenFilteredStandings=(category,league='')=>{
     (!league||String(item.leagueId||id.split(':')[0])===String(league)));
   if(matches.length===1)standingDirectGroupId=String(matches[0][0]);
   renderSection('classificacions');
+};
+
+// Lligues: preferència exacta per ID de grup (no només l'ID de lliga compartit).
+window.ZonaOKLeagueStandings=()=>window.ZonaOKFederacions?.standings(load().classifications||{},'all')||load().classifications||{};
+window.ZonaOKOpenExactLeagueStanding=(groupId,federation)=>{
+  const fed=window.ZonaOKFederacions;
+  const catalog=fed?.standings(load().classifications||{})||load().classifications||{};
+  const group=catalog[String(groupId)];
+  if(!group||!Array.isArray(group.standings)||!group.standings.length)return false;
+  const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');
+  if(nav)nav.click();else selectSection('classificacions');
+  setStandingScope('all',true);
+  standingDirectGroupId=String(groupId);
+  standingSiblingFederation=String(federation||fed?.federationCode(group)||'HC');
+  document.getElementById('standing-category-filter').value=String(group.name||groupId);
+  renderSection('classificacions');
+  requestAnimationFrame(()=>{zonaokStandingPagerLayout();zonaokStandingPagerGoPage(document.getElementById('results-list'),0,false)});
+  return true;
+};
+window.ZonaOKCreateLeagueMatchCard=raw=>{
+  if(!raw?.home||!raw?.away)return null;
+  const hasTime=/^\d{2}:\d{2}$/.test(String(raw.time||''));
+  const hasDate=/^\d{4}-\d{2}-\d{2}$/.test(String(raw.iso||''));
+  if(!hasDate&&raw.scheduleConfirmed!==false)return null;
+  const row=parseRow({...raw,iso:hasDate?raw.iso:'2000-01-01',time:hasTime?raw.time:'00:00'});
+  if(!row)return null;
+  if(!hasDate)row.iso=''; // Validation-only placeholders, never displayed.
+  if(!hasTime)row.time='';
+  // Preserve source identity, federation and official fixture information.
+  const source={...raw,...row,federation:raw.federation||window.ZonaOKFederacions?.federationCode(raw)||'HC'};
+  return createCard(source,row.league||raw.leagueId||'live');
 };
 
 function escapeICS(v){return String(v||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}

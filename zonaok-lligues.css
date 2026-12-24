@@ -1,0 +1,28 @@
+/* Lligues comparteix la capçalera i la botonera estàndard de l'aplicació. */
+#zok-lligues-page[hidden]{display:none!important}
+body.zok-lligues-mode main.app>:not(.mast):not(#zok-lligues-page):not(.zok-bottom-nav){display:none!important}
+body.zok-lligues-mode #zok-lligues-page{display:flex!important;flex-direction:column;position:fixed;top:calc(var(--zok-lligues-top,64px) + 7px);bottom:var(--zok-lligues-bottom,57px);left:50%;transform:translateX(-50%);z-index:20;overflow:hidden;box-sizing:border-box;min-width:0;width:var(--zok-lligues-width,calc(100% - 30px));margin:0!important;padding:0 0 7px}
+html body #zok-lligues-page>.zok-lligues-header{display:flex!important;align-items:center;justify-content:space-between!important;gap:7px;position:relative!important;top:auto!important;flex:none;height:50px;min-height:50px;margin:0 0 7px!important;padding:0 7px!important;background:#102f49;border-bottom:1px solid #91b7d155;border-radius:10px;box-sizing:border-box}
+html body #zok-lligues-page>.zok-lligues-header h2{color:#fbc252;font-size:18px!important;line-height:1.15;font-weight:800;letter-spacing:0;margin:0!important;min-width:0;text-transform:uppercase;overflow-wrap:normal;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html body .zok-lligues-back{display:grid!important;place-items:center;flex:none;width:40px!important;height:40px!important;min-height:40px!important;min-width:40px!important;padding:0!important;margin:0 0 0 auto!important;color:#fbc252!important;background:#173b55!important;border:1px solid #fbc25288!important;border-radius:8px!important;cursor:pointer}
+.zok-lligues-back:focus-visible,.zok-lligues-action:focus-visible,.zok-lligues-filter:focus-visible{outline:2px solid #ffcc78!important;outline-offset:1px}
+.zok-lligues-filters{display:grid;flex:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 7px}
+.zok-lligues-filters[hidden]{display:none!important}
+html body .zok-lligues-filter,html body .zok-lligues-action{font-size:14px!important;font-weight:800;line-height:1.2;color:#edf6ff!important;background:#173b55!important;border:1px solid #7096af!important;border-radius:9px!important;min-height:40px!important;margin:0!important;padding:6px 5px!important;white-space:nowrap;cursor:pointer;min-width:0}
+html body .zok-lligues-filter[aria-pressed=true]{color:#10283c!important;background:#fbc252!important;border-color:#fbc252!important}
+.zok-lligues-list{min-width:0;min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+.zok-lligues-federation{margin:0 0 14px;min-width:0}
+.zok-lligues-federation-title,.zok-lligues-round-title{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px;margin:7px 0!important;border-bottom:1px solid #fbc2528c;color:#fbc252!important;font-size:16px!important;font-weight:800;line-height:1.2}
+.zok-lligues-count{color:#a7c7df;font-size:14px}
+.zok-lligues-group{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0;box-sizing:border-box;padding:7px;margin:7px 0;background:#13344b;border:1px solid #456b83;border-radius:9px}
+.zok-lligues-group h4{font-size:14px!important;font-weight:750;line-height:1.25;color:#edf6ff!important;margin:0!important;overflow-wrap:normal;word-break:normal;min-width:0}
+.zok-lligues-actions{display:flex;gap:7px}
+html body .zok-lligues-action{min-height:38px!important;color:#fbc252!important;border-color:#fbc25270!important}
+.zok-lligues-notice{margin:7px 0;color:#c3d5e0;font-size:14px;line-height:1.4;padding:9px;background:#13344b;border-radius:9px}
+.zok-lligues-subhead{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px;background:#173b55;border-radius:8px;color:#c5d8e6;font-size:14px}
+.zok-lligues-round>.match{width:100%;box-sizing:border-box;margin:7px 0!important;max-width:100%;min-width:0}
+.zok-lligues-round>.match .teams{min-width:0}
+body.zok-lligues-standing #results-section>.section-head>.zok-lligues-standing-back{margin-left:auto!important}
+.zok-lligues-label-short{display:none}
+@media(max-width:365px){.zok-lligues-label-short{display:inline}.zok-lligues-label-full{display:none}.zok-lligues-actions{gap:4px}.zok-lligues-group{gap:5px;padding:6px}.zok-lligues-action{padding:5px 4px!important}}
+

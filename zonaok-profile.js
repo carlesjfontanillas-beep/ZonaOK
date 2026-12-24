@@ -87,8 +87,11 @@
  function favoriteSources(){const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');return nav?[...nav.querySelectorAll('.zok-nav-scroll .navbtn')]:[]}
  function rebuildNav(){
   if(!built)return;
-  const leagues=tile('Lligues',icons.lligues(),()=>{});
-  leagues.disabled=true;leagues.title='Lligues · Properament';leagues.setAttribute('aria-label','Lligues, properament');leagues.dataset.zokPending='1';
+  const leagues=tile('Lligues',icons.lligues(),()=>{
+    if(window.ZonaOKLeagues?.open)window.ZonaOKLeagues.open();
+    else{const u=new URL('index.html',location.href);u.searchParams.set('tab','lligues');location.href=u.href;}
+  });
+  leagues.dataset.zokShortcut='lligues';
   consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),shortcut('torneigs','Torneig'));
   favoritesGrid.replaceChildren();
   for(const source of favoriteSources()){
