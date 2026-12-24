@@ -334,6 +334,23 @@ function mountGroups(host,s){
   host.append(b);
  }
  applyOrder(host);
+ // Inici occupies a spare slot only; it is not a sortable favorite.
+ // Count actual visible shortcuts after grouping, including leagues.
+ if(visibleButtons(host).length<4){
+  const b=el('button','zok-nav-favorite-group zok-nav-home-shortcut');b.type='button';
+  b.title='Inici';b.setAttribute('aria-label','Inici');b.dataset.zokDockHome='true';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9M9 21v-7h6v7"/>';
+  b.append(svg,el('span','','Inici'));
+  b.onclick=()=>{
+   closePicker();
+   const native=document.querySelector('.zok-header-actions .zok-home-top');
+   if(window.ZonaOKSelectSection&&native){native.click();return;}
+   location.href=new URL('index.html',location.href).href;
+  };
+  host.prepend(b);
+ }
  resizeGroupHost(host);requestAnimationFrame(()=>resizeGroupHost(host));
  if(picker?.host===host){if(activeKinds.has(picker.kind))paintPicker({restoreFocus:true});else closePicker()}
 }
