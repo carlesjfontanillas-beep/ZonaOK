@@ -277,3 +277,14 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-ad
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-add-favorite:is(:hover,:focus-visible){
  color:#fbc252!important;border-color:#fbc25280!important;background:#14344e!important;
 }
+
+/* No stretching: square tiles, flexible horizontal spacing and gold dividers. */
+.zok-profile-dashboard .zok-profile-grid,
+.zok-profile-dashboard .zok-profile-group:is(.zok-profile-consults,.zok-profile-favorites-row) .zok-profile-grid{
+ grid-template-columns:repeat(5,var(--zok-profile-tile-height))!important;
+ justify-content:space-between!important;column-gap:4px!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-content>.zok-profile-group:not(:last-child){
+ padding-bottom:var(--zok-profile-divider-gap,7px)!important;
+ margin-bottom:var(--zok-profile-divider-gap,7px)!important;
+}

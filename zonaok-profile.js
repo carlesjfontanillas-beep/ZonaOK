@@ -84,7 +84,7 @@
   const section=make('section','zok-profile-group '+cls),h=make('h2','zok-profile-group-title',title),grid=make('div','zok-profile-grid');
   grid.dataset.zokMenuGroup=cls||title;section.append(h,grid);return {section,grid};
  }
- function favoriteSources(){const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');return nav?[...nav.querySelectorAll('.zok-nav-scroll .navbtn')]:[]}
+ function favoriteSources(){const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');return nav?[...nav.querySelectorAll('.zok-nav-scroll .navbtn[data-nav-order-id]')]:[]}
  function openLeague(label=''){
   if(window.ZonaOKLeagues?.open){window.ZonaOKLeagues.open(label?{favorite:label,mode:'all'}:{});return}
   const u=new URL('index.html',location.href);u.searchParams.set('tab','lligues');if(label)u.searchParams.set('zokLeagueFavorite',label);location.href=u.href;
@@ -337,27 +337,31 @@
   const top=Math.max(0,Math.ceil(mast.getBoundingClientRect().bottom));
   panel.style.setProperty('--zok-profile-top',top+'px');
   panel.style.setProperty('--zok-profile-height',Math.max(0,Math.floor(vh-top))+'px');
-  // Fit all five-column rows to the available display, using the full app width.
-  // If the user has many favorites, keep a readable minimum and allow scrolling.
+  // Keep the five-column buttons square. Use available height for the gaps
+  // around the gold separators, not to stretch the cards or glyphs.
   panel.classList.remove('zok-profile-condensed','zok-profile-dense');
   const content=panel.querySelector('.zok-profile-content'),grids=[...panel.querySelectorAll('.zok-profile-grid')].filter(g=>g.getClientRects().length);
   const rows=grids.reduce((sum,g)=>sum+Math.ceil([...g.children].filter(b=>b.getClientRects().length).length/5),0);
   if(!content||!rows){fitLabels();return}
-  const min=64,baseline=76,width=grids[0]?.getBoundingClientRect().width||content.clientWidth,tileWidth=(width-16)/5;
-  const setSize=h=>{
-   const icon=Math.round(Math.max(24,Math.min(76,h*.48,tileWidth*.62)));
-   panel.style.setProperty('--zok-profile-tile-height',h+'px','important');
+  const width=content.clientWidth,wide=Math.max(1,Math.floor((width-16)/5)),min=Math.min(wide,64),baseline=Math.min(wide,76);
+  const setSize=size=>{
+   const label=Math.max(12,Math.min(18,Math.round(size*.20)));
+   const icon=Math.round(Math.max(18,Math.min(76,size*.48,size-Math.ceil(label*2.2)-13)));
+   panel.style.setProperty('--zok-profile-tile-height',size+'px','important');
    panel.style.setProperty('--zok-profile-icon',icon+'px','important');
-   panel.dataset.zokLabelSize=String(Math.max(13,Math.min(18,Math.round(tileWidth*.17),Math.floor(h*.24))));
+   panel.dataset.zokLabelSize=String(label);
   };
+  panel.style.setProperty('--zok-profile-divider-gap','7px');
   setSize(baseline);
   const css=getComputedStyle(panel),avail=panel.clientHeight-(parseFloat(css.paddingTop)||0)-(parseFloat(css.paddingBottom)||0);
   const fixed=content.getBoundingClientRect().height-rows*baseline;
-  let height=Math.max(min,Math.floor((avail-fixed)/rows));
-  setSize(height);
-  // Margins and browser pixel rounding can add a couple of pixels.
-  const excess=panel.scrollHeight-panel.clientHeight-1;
-  if(excess>0&&height>min){height=Math.max(min,height-Math.ceil(excess/rows));setSize(height)}
+  const size=Math.max(min,Math.min(wide,Math.floor((avail-fixed)/rows)));
+  setSize(size);
+  const separators=[...content.querySelectorAll(':scope>.zok-profile-group')].filter(e=>e.getClientRects().length).length-1;
+  if(separators>0){
+   const extra=Math.max(0,Math.floor((avail-content.getBoundingClientRect().height)/(2*separators)));
+   panel.style.setProperty('--zok-profile-divider-gap',(7+extra)+'px');
+  }
   fitLabels();
  }
  function open(){

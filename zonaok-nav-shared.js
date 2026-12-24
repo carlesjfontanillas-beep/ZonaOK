@@ -98,11 +98,144 @@ function bindOrder(host){
  const binding={cancel:()=>finish(false)};bindings.set(host,binding);return binding;
 }
 
+// More than eight saved favorites: keep every original route button in the
+// DOM, but surface two compact group controls and a transient picker.
+// No new saved preferences; order and routes still use ZonaOKSharedNav.
+const GROUP_LIMIT=8;
+let picker=null;
+function uniqueSaved(s){
+ const club=new Set((Array.isArray(s.clubs)?s.clubs:[]).filter(n=>typeof n==='string'&&n.trim()));
+ const team=new Set((Array.isArray(s.teams)?s.teams:[]).filter(id=>teamFromId(id,s)));
+ return club.size+team.size;
+}
+const el=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label!=null)n.textContent=label;return n};
+function groupIcon(kind){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+ svg.setAttribute('fill','none');svg.setAttribute('stroke','#fbc252');svg.setAttribute('stroke-width','2.7');
+ svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+ if(kind==='clubs')svg.innerHTML='<path d="M8 9h32v15q-2 12-16 20Q10 36 8 24Z"/><path d="M17 16l7 8 9-9M16 31h16" stroke="#b6d2e5"/><path d="M5 8v16q0 8 7 15M43 8v16q0 8-7 15" stroke="#fbc252" stroke-width="1.8"/>';
+ else svg.innerHTML='<circle cx="24" cy="12" r="6"/><path d="M12 38v-4q0-11 12-11t12 11v4Z" fill="#b6d2e533"/><circle cx="9" cy="17" r="4.5"/><path d="M2 36v-4q0-8 9-9M37 23q9 1 9 9v4"/><circle cx="39" cy="17" r="4.5"/>';
+ return svg;
+}
+function ensureGroupStyle(){
+ if(document.getElementById('zok-nav-favorite-groups-style'))return;
+ const style=el('style');style.id='zok-nav-favorite-groups-style';style.textContent="/* Individual buttons remain in the DOM for menu shortcuts, deep links,\n   active state and native routing; only their dock presentation changes. */\n.zok-nav-grouped>[data-nav-order-id]{display:none!important}\n.zok-nav-grouped{justify-content:flex-start!important;align-items:stretch!important;gap:4px!important;overflow:visible}\n.zok-nav-grouped>.zok-nav-favorite-group{\n display:flex!important;position:relative;align-items:center!important;justify-content:center!important;flex-direction:column;gap:1px;\n --zok-favorite-group-size:var(--zok-nav-group-size,44px);\n flex:0 0 var(--zok-favorite-group-size)!important;width:var(--zok-favorite-group-size)!important;min-width:0!important;\n height:var(--zok-favorite-group-size)!important;min-height:0;box-sizing:border-box;padding:2px!important;margin:0!important;border-radius:9px;\n border:1px solid #6b95b6;background:#173d59;color:#fbc252;cursor:pointer;line-height:1;\n}\n.zok-nav-favorite-group svg{display:block;width:27px;height:27px;max-width:100%;flex:none}\n.zok-nav-favorite-group>span{display:block;color:#fbc252;font-size:10px;font-weight:800;line-height:1;text-align:center;white-space:nowrap;max-width:100%}\n.zok-nav-grouped>.zok-nav-favorite-group[aria-expanded=true],\n.zok-nav-grouped:has(>[data-nav-order-id^=\"club:\"].active)>[data-zok-fav-group=\"clubs\"],\n.zok-nav-grouped:has(>[data-nav-order-id^=\"team:\"].active)>[data-zok-fav-group=\"teams\"]{border-color:#fbc252;background:#244f6b}\n.zok-nav-favorite-group[data-empty=true]{opacity:.64}\n.zok-nav-favorite-group:focus-visible,.zok-fav-picker-option:focus-visible,.zok-fav-picker-close:focus-visible{outline:2px solid #fbc252!important;outline-offset:1px}\n.zok-fav-picker{position:fixed;z-index:14000;display:flex;flex-direction:column;min-width:0;overflow:hidden;box-sizing:border-box;background:#102e47;color:#edf6ff;border:1px solid #fbc25299;border-radius:13px;box-shadow:0 7px 28px #021220ad;padding:7px;overscroll-behavior:contain}\n.zok-fav-picker-header{display:flex;align-items:center;justify-content:space-between;gap:7px;flex:none;padding:0 0 7px;border-bottom:1px solid #fbc25260;min-height:40px}\n.zok-fav-picker-title{margin:0!important;padding:0 3px;color:#fbc252!important;font:800 16px/1.2 system-ui,sans-serif;min-width:0}\n.zok-fav-picker-close{display:grid!important;place-items:center;flex:none;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin:0!important;border:1px solid #fbc25270!important;border-radius:8px!important;background:#173d59!important;color:#fbc252!important;cursor:pointer}\n.zok-fav-picker-list{display:flex;flex-direction:column;gap:7px;margin:7px 0 0;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}\nhtml body .zok-fav-picker-option{display:grid!important;grid-template-columns:42px minmax(0,1fr) 18px;align-items:center;gap:7px;width:100%!important;min-width:0;min-height:52px!important;box-sizing:border-box;text-align:left!important;padding:6px!important;margin:0!important;border:1px solid #527b9b!important;border-radius:9px!important;background:#173d59!important;color:#edf6ff!important;cursor:pointer}\n.zok-fav-picker-option[aria-current=page]{border-color:#fbc252!important}\n.zok-fav-picker-icon{display:grid;place-items:center;position:relative;width:38px;height:38px;color:#fbc252;font-size:26px}\n.zok-fav-picker-icon img,.zok-fav-picker-icon svg{display:block;width:34px!important;height:34px!important;max-width:100%;object-fit:contain}\n.zok-fav-picker-icon>.zok-fav-picker-initial{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font:800 13px/1 system-ui,sans-serif;color:#ffc17c;text-shadow:0 1px 2px #071e30}\n.zok-fav-picker-text{display:flex;flex-direction:column;min-width:0;gap:3px}\n.zok-fav-picker-text strong{font:750 14px/1.2 system-ui,sans-serif;color:#edf6ff;overflow-wrap:normal;word-break:normal;white-space:normal}\n.zok-fav-picker-text small{display:block!important;font:500 12px/1.3 system-ui,sans-serif;color:#b9d1e4;overflow-wrap:normal;white-space:normal}\n.zok-fav-picker-chevron{color:#fbc252;font-size:19px;line-height:1;text-align:right}\n.zok-fav-picker-empty{font:500 14px/1.4 system-ui,sans-serif;color:#c7dce9;margin:6px;padding:7px}\n";
+ document.head.append(style);
+}
+function pickerButtons(host,kind){
+ const prefix=kind==='clubs'?'club:':'team:';
+ return buttons(host).filter(b=>b.dataset.navOrderId?.startsWith(prefix));
+}
+function closePicker(restore=false){
+ if(!picker)return;
+ const p=picker;picker=null;
+ p.trigger?.setAttribute('aria-expanded','false');
+ p.panel.remove();
+ if(restore&&p.trigger?.isConnected)p.trigger.focus({preventScroll:true});
+}
+function pickerPosition(){
+ if(!picker)return;
+ const {host,trigger,panel}=picker;
+ if(!host.isConnected||!trigger.isConnected){closePicker();return}
+ const nav=host.closest('.zok-bottom-nav,.zok-jp-bottom')||host.parentElement;
+ const r=nav.getBoundingClientRect(),t=trigger.getBoundingClientRect();
+ const mast=document.querySelector('main.app>.mast,.mast'),m=mast?.getBoundingClientRect();
+ const width=Math.min(380,Math.floor(r.width-14),Math.max(1,innerWidth-14));
+ const left=Math.max(r.left+7,Math.min(t.left,r.right-width-7));
+ const topLimit=Math.max(7,(m?.bottom||0)+7,window.visualViewport?.offsetTop||0);
+ const maxHeight=Math.max(80,Math.floor(r.top-topLimit-7));
+ panel.style.width=width+'px';panel.style.left=left+'px';
+ panel.style.bottom=Math.max(0,innerHeight-r.top+7)+'px';panel.style.maxHeight=maxHeight+'px';
+}
+function pickerOption(source,host){
+ const key=source.dataset.navOrderId,b=el('button','zok-fav-picker-option');b.type='button';b.dataset.zokPickerOrderId=key;
+ const name=source.querySelector('strong')?.textContent?.trim()||source.title||key;
+ b.title=name;b.setAttribute('aria-label',name);
+ if(source.classList.contains('active')||source.getAttribute('aria-current')==='page')b.setAttribute('aria-current','page');
+ const icon=el('span','zok-fav-picker-icon');icon.setAttribute('aria-hidden','true');
+ const leaf=source.querySelector('img,svg');
+ if(leaf){const clone=leaf.cloneNode(true);clone.removeAttribute('id');clone.removeAttribute('style');clone.removeAttribute('width');clone.removeAttribute('height');clone.setAttribute('aria-hidden','true');if(clone.tagName.toLowerCase()==='img')clone.alt='';icon.append(clone)}
+ else icon.append(groupIcon('clubs'));
+ const initial=source.querySelector('.nav-player-initial');
+ if(initial)icon.append(el('b','zok-fav-picker-initial',initial.textContent));
+ const display=el('span','zok-fav-picker-text');display.append(el('strong','',name));
+ let detail;
+ if(key.startsWith('team:')){
+  const [scope,team,...cat]=key.slice(5).split('|'),category=cat.join('|');
+  detail=[team,category,scope].filter(Boolean).join(' · ');
+ }else detail=source.querySelector('small')?.textContent||'Setmana';
+ if(detail){display.append(el('small','',detail));b.setAttribute('aria-label',name+' · '+detail)}
+ b.append(icon,display,el('span','zok-fav-picker-chevron','›'));
+ b.onclick=()=>{
+  // Always re-resolve by immutable saved favorite ID; never use the
+  // position in the filtered/sorted picker as the route identity.
+  const actual=buttons(host).find(x=>x.dataset.navOrderId===key);
+  closePicker(false);if(actual&&!actual.disabled)actual.click();
+ };
+ return b;
+}
+function paintPicker({restoreFocus=false}={}){
+ if(!picker)return;
+ const {host,kind,panel,list,heading}=picker,focused=document.activeElement?.dataset?.zokPickerOrderId;
+ const scroll=list.scrollTop,items=pickerButtons(host,kind);
+ heading.textContent=(kind==='clubs'?'Clubs':'Equips')+' favorits · '+items.length;
+ if(items.length)list.replaceChildren(...items.map(b=>pickerOption(b,host)));
+ else list.replaceChildren(el('p','zok-fav-picker-empty','No hi ha '+(kind==='clubs'?'clubs':'equips')+' favorits per a la federació seleccionada.'));
+ list.scrollTop=scroll;pickerPosition();
+ if(restoreFocus){const option=[...list.querySelectorAll('.zok-fav-picker-option')].find(x=>x.dataset.zokPickerOrderId===focused)||list.querySelector('.zok-fav-picker-option');(option||panel.querySelector('.zok-fav-picker-close'))?.focus({preventScroll:true})}
+}
+function openPicker(host,kind,trigger){
+ if(picker?.host===host&&picker.kind===kind){closePicker(true);return}
+ closePicker();ensureGroupStyle();
+ const panel=el('section','zok-fav-picker');panel.id='zok-fav-picker';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-labelledby','zok-fav-picker-title');
+ const header=el('header','zok-fav-picker-header'),heading=el('h2','zok-fav-picker-title');heading.id='zok-fav-picker-title';
+ const close=el('button','zok-fav-picker-close');close.type='button';close.title='Tanca';close.setAttribute('aria-label','Tanca');close.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';close.onclick=()=>closePicker(true);
+ const list=el('div','zok-fav-picker-list');header.append(heading,close);panel.append(header,list);document.body.append(panel);
+ picker={host,kind,trigger,panel,list,heading};trigger.setAttribute('aria-expanded','true');paintPicker({restoreFocus:true});
+}
+function resizeGroupHost(host){
+ if(!host?.classList.contains('zok-nav-grouped'))return;
+ const h=host.getBoundingClientRect().height;
+ if(h>0)host.style.setProperty('--zok-nav-group-size',Math.max(32,Math.min(56,Math.floor(h)))+'px');
+}
+function resizeGroupHosts(){for(const h of document.querySelectorAll('.zok-nav-grouped'))resizeGroupHost(h)}
+function mountGroups(host,s){
+ const grouped=uniqueSaved(s)>GROUP_LIMIT;
+ host.classList.toggle('zok-nav-grouped',grouped);
+ if(!grouped){host.style.removeProperty('--zok-nav-group-size');if(picker?.host===host)closePicker();return}
+ ensureGroupStyle();
+ for(const [kind,label] of [['clubs','Clubs'],['teams','Equips']]){
+  const b=el('button','zok-nav-favorite-group');b.type='button';b.dataset.zokFavGroup=kind;
+  const count=pickerButtons(host,kind).length;b.dataset.empty=String(!count);
+  b.title=label+' favorits · '+count;b.setAttribute('aria-label',b.title);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','zok-fav-picker');
+  const current=picker?.host===host&&picker.kind===kind;b.setAttribute('aria-expanded',String(current));
+  b.append(groupIcon(kind),el('span','',label));b.onclick=()=>openPicker(host,kind,b);host.append(b);
+  if(current)picker.trigger=b;
+ }
+ resizeGroupHost(host);requestAnimationFrame(()=>resizeGroupHost(host));
+ if(picker?.host===host)paintPicker({restoreFocus:true});
+}
+document.addEventListener('pointerdown',e=>{
+ if(picker&&!picker.panel.contains(e.target)&&!e.target.closest?.('[data-zok-fav-group]'))closePicker();
+},true);
+document.addEventListener('click',e=>{
+ if(picker&&!picker.panel.contains(e.target)&&!e.target.closest?.('[data-zok-fav-group]'))closePicker();
+},true);
+document.addEventListener('keydown',e=>{if(picker&&e.key==='Escape'){e.preventDefault();e.stopPropagation();closePicker(true)}},true);
+window.addEventListener('resize',()=>{resizeGroupHosts();pickerPosition()});
+window.visualViewport?.addEventListener('resize',()=>{resizeGroupHosts();pickerPosition()});
+window.visualViewport?.addEventListener('scroll',pickerPosition);
+window.addEventListener('pagehide',()=>closePicker());
+window.addEventListener('storage',e=>{if(e.key==='ZONAOK_NAV_ORDER_V1'&&picker)requestAnimationFrame(()=>paintPicker())});
+
 function render(host,s=state()){
  if(!host)return;
  bindOrder(host).cancel();
  host.replaceChildren();
+ const used=new Set();
  const add=(tab,label,sub,logo,player=false,initial='',color='',orderId='')=>{
+  if(used.has(orderId))return;used.add(orderId);
   const b=document.createElement('button');b.type='button';b.className='navbtn';b.dataset.tab=tab;b.dataset.navOrderId=orderId;b.title=label;b.setAttribute('aria-keyshortcuts','Alt+ArrowLeft Alt+ArrowRight');b.setAttribute('aria-label',label);
   const icon=document.createElement('span');
   if(logo){icon.className='club-icon';const img=document.createElement('img');img.src=logo;img.alt='';img.loading='lazy';img.decoding='async';icon.append(img)}
@@ -113,9 +246,10 @@ function render(host,s=state()){
   b.append(icon,strong,small);host.append(b);
  };
  const F=window.ZonaOKFederacions,scope=F?.mode||'all',raw=window.ZonaOKClubScopeRows||window.ZonaOKFullAgendaRows||rows;
- (s.clubs||[]).forEach((name,i)=>{if(F?.clubAllowed(name,scope,raw)===false)return;add('favclub'+(i+1),name,'Setmana',logoFor(name)||'',false,'','','club:'+name)});
- (s.teams||[]).forEach((id,i)=>{const f=teamFromId(id,s);if(!f||F?.teamAllowed(id,scope)===false)return;const child=String(s.teamNames?.[id]||'').trim(),playerName=child||String(f.name||f.team).trim(),initial=Array.from(playerName)[0]?.toLocaleUpperCase('ca')||'';add('favteam'+(i+1),playerName||((f.name||f.team)+' · '+f.category),child?'Temporada':f.category,'',true,initial,s.teamColors?.[id]||'','team:'+id)});
+ (Array.isArray(s.clubs)?s.clubs:[]).forEach((name,i)=>{if(typeof name!=='string'||!name.trim()||F?.clubAllowed(name,scope,raw)===false)return;add('favclub'+(i+1),name,'Setmana',logoFor(name)||'',false,'','','club:'+name)});
+ (Array.isArray(s.teams)?s.teams:[]).forEach((id,i)=>{const f=teamFromId(id,s);if(!f||F?.teamAllowed(id,scope)===false)return;const child=String(s.teamNames?.[id]||'').trim(),playerName=child||String(f.name||f.team).trim(),initial=Array.from(playerName)[0]?.toLocaleUpperCase('ca')||'';add('favteam'+(i+1),playerName||((f.name||f.team)+' · '+f.category),child?'Temporada':f.category,'',true,initial,s.teamColors?.[id]||'','team:'+id)});
  applyOrder(host);
+ mountGroups(host,s);
 
 }
 async function loadLogos(light=false){try{const r=await fetch(light?'zonaok-agenda-setmanes.json':'zonaok-tots-partits.json',{cache:light?'default':'no-store'});if(!r.ok)return;const d=await r.json();if(d?.schema!=='zonaok-partits-total-v1'||!Array.isArray(d.matches))return;logos=d.clubLogos||{};rows=d.matches}catch{}}
