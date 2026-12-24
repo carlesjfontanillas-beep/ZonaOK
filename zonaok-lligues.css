@@ -56,3 +56,25 @@ html body #zok-lligues-page .zok-lligues-actions .zok-lligues-action{display:gri
  html body #zok-lligues-page .zok-lligues-star{width:30px!important;min-width:30px!important}
  .zok-lligues-actions{gap:4px}
 }
+
+.zok-lligues-family>.zok-lligues-group[hidden]{display:none!important}
+html body #zok-lligues-page .zok-lligues-fold{display:flex!important;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0;min-height:38px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:4px;color:#edf6ff;text-align:left;cursor:pointer}
+.zok-lligues-fold>.zok-lligues-league-name{font-weight:850!important;flex:1}
+.zok-lligues-fold-arrow{font-size:23px;line-height:1;color:#fbc252;flex:none}
+.zok-lligues-fold:focus-visible{outline:2px solid #fbc252}
+.zok-lligues-family:not(.zok-lligues-expanded)>.zok-lligues-category{border-bottom:0}
+html body #zok-lligues-page .zok-lligues-favorites-title{background:#fbc252!important;color:#10283c!important;border:0;border-radius:8px;padding:9px 10px!important;font-size:16px!important;text-transform:uppercase}
+.zok-lligues-favorites>.zok-lligues-federation{margin-bottom:7px}
+
+.zok-lligues-day{font-size:14px!important;font-weight:750;color:#c5ddec;margin:7px 0 0!important;padding:5px 7px;background:#1a3b54;border-radius:6px 6px 0 0}
+.zok-lligues-match-row{display:grid;grid-template-columns:43px minmax(0,1fr) max-content 84px;gap:6px;align-items:center;padding:6px 5px;border-bottom:1px solid #456b8355;background:#13344b70;min-width:0;box-sizing:border-box;cursor:default}
+.zok-lligues-match-row:has(.zok-acta-action){cursor:pointer}
+.zok-lligues-match-time{font-size:14px;font-weight:750;color:#c5ddec;white-space:nowrap}
+.zok-lligues-match-teams{display:flex;flex-direction:column;gap:2px;min-width:0}
+.zok-lligues-match-team{font-size:14px;line-height:1.18;color:#edf6ff;font-weight:500;overflow-wrap:normal;word-break:normal}
+.zok-lligues-match-followed{font-weight:850}
+.zok-lligues-match-score{font-size:18px!important;color:#fbc252;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zok-lligues-match-actions{display:flex;gap:4px;justify-content:flex-end;align-items:center}
+html body #zok-lligues-page .zok-lligues-match-link{display:grid!important;place-items:center;min-height:30px!important;width:40px!important;padding:0!important;margin:0!important;flex:none;font-size:12px!important;font-weight:800;line-height:1;background:#173b55!important;color:#fbc252!important;border:1px solid #fbc25288!important;border-radius:6px;text-decoration:none}
+@media(min-width:660px){.zok-lligues-match-row{grid-template-columns:58px minmax(0,1fr) max-content 84px}.zok-lligues-match-teams{flex-direction:row;gap:14px}.zok-lligues-match-team{flex:1}.zok-lligues-match-team+.zok-lligues-match-team{border-left:1px solid #456b83;padding-left:14px}}
+@media(max-width:350px){.zok-lligues-match-row{grid-template-columns:37px minmax(0,1fr) max-content 70px;gap:4px;padding-inline:4px}.zok-lligues-match-time{font-size:13px}.zok-lligues-match-team{font-size:13px}html body #zok-lligues-page .zok-lligues-match-link{width:33px!important;font-size:11px!important}.zok-lligues-match-score{font-size:16px!important}}

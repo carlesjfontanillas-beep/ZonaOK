@@ -46,7 +46,7 @@
   const launch=()=>{let remaining=30;const attempt=()=>{const source=target(pending);if(source&&!source.disabled){const u=new URL(location.href);u.searchParams.delete('zokProfileShortcut');history.replaceState(history.state,'',u.href);activate(pending)}else if(--remaining>0)setTimeout(attempt,100)};setTimeout(attempt,0)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
  }
- let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,clubGrid,teamGrid,consultGrid,heading;
+ let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,clubGrid,teamGrid,leagueGrid,consultGrid,heading;
  panel.classList.add('zok-profile-dashboard');panel.setAttribute('role','region');panel.id=panel.id||'zok-profile-dashboard';panel.setAttribute('aria-labelledby','zok-profile-title');
  summary.setAttribute('aria-controls',panel.id);
  const labels=['Favorits','Notificacions','Circulars','Què és ZonaOK?','Guia ràpida','Preferències de planificació','Actualitzar'];
@@ -85,15 +85,24 @@
   grid.dataset.zokMenuGroup=cls||title;section.append(h,grid);return {section,grid};
  }
  function favoriteSources(){const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');return nav?[...nav.querySelectorAll('.zok-nav-scroll .navbtn')]:[]}
+ function openLeague(label=''){
+  if(window.ZonaOKLeagues?.open){window.ZonaOKLeagues.open(label?{favorite:label,mode:'all'}:{});return}
+  const u=new URL('index.html',location.href);u.searchParams.set('tab','lligues');if(label)u.searchParams.set('zokLeagueFavorite',label);location.href=u.href;
+ }
+ function favoriteLeagues(){
+  const p=readJSON('ZONAOK_FAVORITS_V1',{}),unique=new Map();
+  for(const key of ['competitions','categories'])for(const v of (Array.isArray(p?.[key])?p[key]:[])){
+   if(typeof v!=='string'||!v.trim())continue;const label=v.trim(),id=label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toUpperCase();
+   if(id&&!unique.has(id))unique.set(id,label);
+  }
+  return [...unique].sort((a,b)=>a[1].localeCompare(b[1],'ca',{numeric:true,sensitivity:'base'}));
+ }
  function rebuildNav(){
   if(!built)return;
-  const leagues=tile('Lligues',icons.lligues(),()=>{
-    if(window.ZonaOKLeagues?.open)window.ZonaOKLeagues.open();
-    else{const u=new URL('index.html',location.href);u.searchParams.set('tab','lligues');location.href=u.href;}
-  });
+  const leagues=tile('Lligues',icons.lligues(),()=>openLeague());
   leagues.dataset.zokShortcut='lligues';
   consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),shortcut('torneigs','Torneig'));
-  clubGrid.replaceChildren();teamGrid.replaceChildren();
+  clubGrid.replaceChildren();teamGrid.replaceChildren();leagueGrid.replaceChildren();
   for(const source of favoriteSources()){
    const label=source.querySelector('strong')?.textContent?.trim()||source.title||source.getAttribute('aria-label');
    if(!label)continue;
@@ -109,10 +118,16 @@
    },source);
    b.title=label;b.setAttribute('aria-label',label);b.dataset.zokProfileFavorite='1';b.dataset.zokNavOrderId=orderId||tab;const kind=String(orderId||tab).startsWith('club:')||String(tab).startsWith('favclub')?'clubs':'teams';b.dataset.zokFavoriteKind=kind;(kind==='clubs'?clubGrid:teamGrid).append(b);
   }
-  for(const [grid,kind,label] of [[clubGrid,'clubs','Afegir club'],[teamGrid,'teams','Afegir equip']]){
+  for(const [grid,kind,label] of [[clubGrid,'clubs','Club'],[teamGrid,'teams','Equip']]){
    const add=tile(label,icons.amistos(),()=>quickPick(kind));add.dataset.zokAddFavorite=kind;
    add.classList.add('zok-profile-add-favorite');grid.append(add);
   }
+  for(const [id,label] of favoriteLeagues()){
+   const caption=label.charAt(0).toLocaleUpperCase('ca')+label.slice(1).toLocaleLowerCase('ca');
+   const b=tile(caption,icons.lligues(),()=>openLeague(label));b.title=label;b.setAttribute('aria-label',label);
+   b.dataset.zokLeagueFavorite=id;leagueGrid.append(b);
+  }
+  const addLeague=tile('Lliga',icons.amistos(),()=>openLeague());addLeague.dataset.zokAddFavorite='leagues';addLeague.classList.add('zok-profile-add-favorite');leagueGrid.append(addLeague);
   applyAllOrders();
   window.ZonaOKMenuNews?.render?.(panel);
  }
@@ -138,9 +153,9 @@
   for(const b of [favLink,shortcut('inici','Inici'),original(notifications,labels[1]),shortcut('itinerari','Itinerari')])if(b)main.grid.append(b);
   content.append(main.section);
   const consult=group('Consultes','zok-profile-consults');consultGrid=consult.grid;content.append(consult.section);
-  const fav=group('Clubs i equips favorits','zok-profile-favorites-row');
+  const fav=group('Clubs, equips i lligues favorites','zok-profile-favorites-row');
   clubGrid=fav.grid;clubGrid.dataset.zokMenuGroup='clubs';clubGrid.setAttribute('aria-label','Clubs favorits');
-  teamGrid=make('div','zok-profile-grid zok-profile-team-grid');teamGrid.dataset.zokMenuGroup='teams';teamGrid.setAttribute('aria-label','Equips favorits');fav.section.append(teamGrid);content.append(fav.section);
+  teamGrid=make('div','zok-profile-grid zok-profile-team-grid');teamGrid.dataset.zokMenuGroup='teams';teamGrid.setAttribute('aria-label','Equips favorits');fav.section.append(teamGrid);leagueGrid=make('div','zok-profile-grid zok-profile-league-grid');leagueGrid.dataset.zokMenuGroup='leagues';leagueGrid.setAttribute('aria-label','Lligues favorites');fav.section.append(leagueGrid);content.append(fav.section);
   const agenda=group('Circulars i agenda','zok-profile-agenda');
   const friendly=shortcut('amistos','Partit amistós');
   for(const b of [original(circ,labels[2]),friendly,shortcut('entrenament','Entrenament')])if(b)agenda.grid.append(b);
@@ -161,6 +176,7 @@
  const visibleButtons=grid=>orderedButtons(grid).filter(b=>b.getClientRects().length&&!b.disabled);
  function orderKey(b){
   if(b.dataset.zokNavOrderId)return 'favorite:'+b.dataset.zokNavOrderId;
+  if(b.dataset.zokLeagueFavorite)return 'league:'+b.dataset.zokLeagueFavorite;
   if(b.dataset.zokShortcut)return 'shortcut:'+b.dataset.zokShortcut;
   if(b.id)return 'id:'+b.id;
   return 'link:'+(b.getAttribute('href')||b.getAttribute('aria-label')||b.title||'').split('?')[0];

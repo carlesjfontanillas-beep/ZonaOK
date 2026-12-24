@@ -620,11 +620,11 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
 .match .zok-shared-match-live.is-pending-result::before{background:#d99a25}
 .match .zok-shared-match-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px}
 </style>
-<link rel="stylesheet" href="zonaok-profile.css?v=20261224-menu-ordre3">
+<link rel="stylesheet" href="zonaok-profile.css?v=20261224-menu-ordre4">
 <link rel="stylesheet" href="zonaok-menu-news.css?v=20261224-news1">
 <script defer src="zonaok-menu-news.js?v=20261224-news1"></script>
-<script src="zonaok-profile.js?v=20261224-menu-ordre3" defer></script>
-<script src="zonaok-lligues.js?v=20261224-lligues-categories1" defer></script>
+<script src="zonaok-profile.js?v=20261224-menu-ordre4" defer></script>
+<script src="zonaok-lligues.js?v=20261224-lligues-categories3" defer></script>
 <style id="zonaok-home-compact-300">
 /* Targetes d'inici: reducció vertical aproximada del 15%, sense retallar contingut. */
 body main.app #home-cards > .match{padding-block:5px!important;gap:0!important;min-height:0!important;height:auto!important}
@@ -1929,7 +1929,7 @@ body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-training-home>.zo
  height:18px!important;min-height:18px!important;min-width:0!important;line-height:1!important;
 }
 </style>
-<link rel="stylesheet" href="zonaok-lligues.css?v=20261224-lligues-categories1">
+<link rel="stylesheet" href="zonaok-lligues.css?v=20261224-lligues-categories3">
 </head>
 <body class="zok-home-shell">
 <main class="app">
@@ -5568,7 +5568,30 @@ window.ZonaOKCreateLeagueMatchCard=raw=>{
   if(!hasTime)row.time='';
   // Preserve source identity, federation and official fixture information.
   const source={...raw,...row,federation:raw.federation||window.ZonaOKFederacions?.federationCode(raw)||'HC'};
-  return createCard(source,row.league||raw.leagueId||'live');
+  const r=window.ZonaOKLiveIncidents?.overlayScore(source)||source,id=row.league||raw.leagueId||'live';
+  const he=r.federation==='HE',ws=r.federation==='WS',heLive=heLiveCard(r),prediction=!ws&&!heLive&&window.ZonaOKPrediction?.pending(r);
+  const actaUrl=he?'':prediction?'':savedActaLink(r,id);
+  const hasActa=ws?!!window.ZonaOKFederacions?.hasActa(r):he?(heLive||window.ZonaOKFederacions?.hasActa(r)):!!actaUrl;
+  const c=mk('article','zok-lligues-match-row');
+  const clock=mk('time','zok-lligues-match-time',hasTime?r.time:'—');if(hasDate&&hasTime)clock.dateTime=r.iso+'T'+r.time;
+  if(!hasTime)clock.title='Hora pendent';if(raw.scheduleConfirmed===false)clock.title='Horari pendent de confirmació';
+  const teams=mk('div','zok-lligues-match-teams');
+  for(const side of ['home','away']){
+    const label=mk('span','zok-lligues-match-team',r[side]);label.title=r[side];
+    if(window.ZonaOKCompactFavoriteSide?.(r,side))label.classList.add('zok-lligues-match-followed');
+    teams.append(label);
+  }
+  const score=mk('strong','zok-lligues-match-score',r.homeScore!=null&&r.awayScore!=null?r.homeScore+'–'+r.awayScore:'—');
+  const actions=mk('div','zok-lligues-match-actions');
+  if(hasActa){
+    const acta=mk('button','zok-lligues-match-link zok-acta-action','Acta');acta.type='button';acta.title='Obrir acta';acta.setAttribute('aria-label','Obrir acta de '+r.home+' contra '+r.away);
+    acta.onclick=()=>openActaDialog(r,id);actions.append(acta);
+    c.tabIndex=0;c.setAttribute('role','group');c.setAttribute('aria-label',r.home+' contra '+r.away);
+    c.addEventListener('click',e=>{if(!e.target.closest('button,a'))openActaDialog(r,id)});
+    c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openActaDialog(r,id)}});
+  }
+  const video=zokVideoLink(r);if(video){video.removeAttribute('style');video.classList.add('zok-lligues-match-link');video.textContent='Vídeo';actions.append(video)}
+  c.append(clock,teams,score,actions);return c;
 };
 
 function escapeICS(v){return String(v||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}

@@ -121,19 +121,36 @@
   const text=make(parent?'h4':'span','zok-lligues-league-name',g.name);
   row.append(star(family,parent?null:g,keys),text,groupActions(g));return row;
  }
+ const expandedFamilies=new Set();
  function familySection(family,items,keys){
   const section=make('section','zok-lligues-family');section.dataset.familyKey=family.key;section.dataset.fed=family.fed;
   const parent=items.find(g=>norm(g.name)===family.key);
-  if(parent)section.append(leagueRow(family,parent,keys,true));
+  let header;
+  if(parent)header=leagueRow(family,parent,keys,true);
   else{
-   const heading=make('div','zok-lligues-category zok-lligues-family-heading');
-   heading.append(star(family,null,keys),make('h4','zok-lligues-league-name',family.label));section.append(heading);
+   header=make('div','zok-lligues-category zok-lligues-family-heading');
+   header.append(star(family,null,keys),make('h4','zok-lligues-league-name',family.label));
   }
-  for(const g of items)if(g!==parent)section.append(leagueRow(family,g,keys,false));
+  section.append(header);
+  const children=items.filter(g=>g!==parent).map(g=>leagueRow(family,g,keys,false));
+  if(children.length){
+   const label=header.querySelector('.zok-lligues-league-name');
+   const toggle=btn('',()=>{},'zok-lligues-fold');
+   const title=make('span','zok-lligues-league-name',label.textContent),arrow=make('span','zok-lligues-fold-arrow','⌄');arrow.setAttribute('aria-hidden','true');
+   toggle.append(title,arrow);label.replaceWith(toggle);
+   const id=family.id;
+   const paint=()=>{
+    const opened=expandedFamilies.has(id);toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label',(opened?'Tanca ':'Obre ')+title.textContent);arrow.textContent=opened?'⌃':'⌄';
+    for(const child of children)child.hidden=!opened;
+    section.classList.toggle('zok-lligues-expanded',opened);
+   };
+   toggle.onclick=()=>{if(expandedFamilies.has(id))expandedFamilies.delete(id);else expandedFamilies.add(id);paint()};
+   section.append(...children);paint();
+  }
   return section;
  }
  const active=()=>body.classList.contains('zok-lligues-mode');
- let page,heading,back,filters,list,groups=[],rowsById=new Map(),loaded=false,pending,failures=[],mode='all',state='list',selected=null,listScroll=0,standingReturn=null,request=0,groupCacheAt=0,internalNav=false;
+ let page,heading,back,filters,list,groups=[],rowsById=new Map(),loaded=false,pending,failures=[],mode='all',focusFavorite='',state='list',selected=null,listScroll=0,standingReturn=null,request=0,groupCacheAt=0,internalNav=false;
  function arrow(b){b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';b.title='Torna enrere';b.setAttribute('aria-label','Torna enrere');return b}
  function top(){list?.scrollTo({top:0,behavior:'instant'});window.scrollTo({top:0,behavior:'instant'})}
  function measure(){
@@ -156,7 +173,7 @@
   list=make('div','zok-lligues-list');list.setAttribute('aria-live','polite');page.append(header,filters,list);doc.querySelector('main.app').append(page);
  }
  function setMode(value){
-  if(mode===value)return;mode=value;
+  if(mode===value&&!focusFavorite)return;focusFavorite='';expandedFamilies.clear();mode=value;
   const f=doc.querySelector('.zok-fed-switch [data-federation="'+value+'"]');
   if(f&&F()?.mode!==value)f.click();
   state='list';selected=null;listScroll=0;renderList();top();
@@ -172,17 +189,17 @@
   if(!standingReturn){h.querySelector('.zok-lligues-standing-back')?.remove();body.classList.remove('zok-lligues-standing');return}
   body.classList.add('zok-lligues-standing');
   if(!h.querySelector('.zok-lligues-standing-back')){
-   const b=arrow(btn('',()=>{const info=standingReturn;clearReturn();open({restore:true,mode:info.mode,scroll:info.scroll})},'zok-lligues-back zok-lligues-standing-back'));h.append(b);
+   const b=arrow(btn('',()=>{const info=standingReturn;clearReturn();open({restore:true,mode:info.mode,scroll:info.scroll,favorite:info.favorite})},'zok-lligues-back zok-lligues-standing-back'));h.append(b);
   }
  }
  function clearReturn(){standingReturn=null;mountBack()}
  function leave(){body.classList.remove('zok-lligues-mode');if(page)page.hidden=true;request++;state='list';selected=null}
- function open({restore=false,mode:keepMode,scroll=0}={}){
-  if(!doc.getElementById('home-cards')){const u=new URL('index.html',location.href);u.searchParams.set('tab','lligues');location.href=u.href;return}
+ function open({restore=false,mode:keepMode,scroll=0,favorite=''}={}){
+  if(!doc.getElementById('home-cards')){const u=new URL('index.html',location.href);u.searchParams.set('tab','lligues');if(favorite)u.searchParams.set('zokLeagueFavorite',favorite);location.href=u.href;return}
   clearReturn();ensurePage();body.classList.remove('zok-eq-mode','zok-recent-mode');body.classList.add('zok-lligues-mode');page.hidden=false;
   measure();
   doc.querySelectorAll('.navbtn.active').forEach(x=>x.classList.remove('active'));
-  mode=keepMode||F()?.mode||'all';state='list';selected=null;listScroll=scroll;
+  if(!restore)expandedFamilies.clear();focusFavorite=clean(favorite);mode=keepMode||F()?.mode||'all';state='list';selected=null;listScroll=scroll;
   updateFilters();if(loaded){renderList();if(restore)requestAnimationFrame(()=>list.scrollTo({top:scroll,behavior:'instant'}));else top()}
   else{heading.textContent='LLIGUES';filters.hidden=false;list.replaceChildren(make('p','zok-lligues-notice','Carregant les competicions oficials…'));top()}
   if(!loaded||Date.now()-groupCacheAt>300000){const token=++request;load().then(()=>{if(active()&&request===token&&state==='list'){renderList();if(restore)requestAnimationFrame(()=>list.scrollTo({top:scroll,behavior:'instant'}))}}).catch(()=>{if(active()&&request===token)list.replaceChildren(make('p','zok-lligues-notice','No s’han pogut carregar les competicions. Torna-ho a provar.'),btn('Torna-ho a provar',()=>open(),'zok-lligues-action'))})}
@@ -267,21 +284,22 @@
  }
  function renderList(){
   if(!active()||!loaded)return;
-  heading.textContent='LLIGUES';state='list';filters.hidden=false;updateFilters();list.replaceChildren();
-  const wanted=codes[mode],available=groups.filter(g=>mode==='all'||g.fed===wanted),keys=markedKeys(selectedPrefs());
+  heading.textContent=focusFavorite?focusFavorite.toLocaleUpperCase('ca'):'LLIGUES';state='list';filters.hidden=false;updateFilters();list.replaceChildren();
+  const wanted=codes[mode],key=norm(focusFavorite),available=groups.filter(g=>(mode==='all'||g.fed===wanted)&&(!key||norm(g.name)===key||norm(familyName(g.name))===key||norm(g.name).startsWith(key+' '))),keys=markedKeys(selectedPrefs());
   const allFamilies=groupFamilies(available);
+  if(focusFavorite&&!expandedFamilies.size)for(const family of allFamilies)expandedFamilies.add(family.id);
   const favorite=(family,g)=>keys.has(family.key)||keys.has(norm(g.name));
   const favoriteCount=allFamilies.reduce((n,f)=>n+f.groups.filter(g=>favorite(f,g)).length,0);
   for(const picked of [true,false]){
    if(picked&&!favoriteCount)continue;
    const block=make('section',picked?'zok-lligues-favorites':'zok-lligues-regular');
    block.dataset.leagueSection=picked?'favorites':'regular';
-   if(picked){const h=make('h3','zok-lligues-favorites-title','FAVORITS');h.append(make('span','zok-lligues-count',String(favoriteCount)));block.append(h)}
+   if(picked)block.append(make('h3','zok-lligues-favorites-title','FAVORITES'));
    for(const fed of ['HC','HE','WS']){
     const families=allFamilies.filter(f=>f.fed===fed).map(f=>[f,f.groups.filter(g=>favorite(f,g)===picked)]).filter(([,items])=>items.length);
     if(!families.length)continue;
-    const group=make('div','zok-lligues-federation'),h=make(picked?'h4':'h3','zok-lligues-federation-title',labels[fed]);
-    h.append(make('span','zok-lligues-count',String(families.reduce((n,[,items])=>n+items.length,0))));group.append(h);
+    const group=make('div','zok-lligues-federation');group.setAttribute('aria-label',labels[fed]);
+    if(!picked)group.append(make('h3','zok-lligues-federation-title',labels[fed]));
     for(const [family,items] of families)group.append(familySection(family,items,keys));
     block.append(group);
    }
@@ -292,14 +310,15 @@
  }
  function openMatches(g){
   if(!active())return;listScroll=list.scrollTop;state='matches';selected=g;heading.textContent=g.name;filters.hidden=true;list.replaceChildren();
-  const meta=make('div','zok-lligues-subhead');meta.append(make('strong','','PARTITS'),make('span','',g.fed+' · '+g.count+' partits'));list.append(meta);
   const rows=[...(rowsById.get(g.id)||[])].sort((a,b)=>roundNumber(a)-roundNumber(b)|| (roundKey(a)===roundKey(b)?0:roundText(a)&&roundText(b)?roundText(a).localeCompare(roundText(b),'ca',{numeric:true}):roundText(a)?-1:roundText(b)?1:0)||dateOrder(a).localeCompare(dateOrder(b)));
   // Unknown rounds are not inferred from match IDs or dates.
-  let previous='',container=null;
+  let previous='',previousDay='',container=null;
   for(const row of rows){
    const key=roundKey(row);
-   if(key!==previous){container=make('section','zok-lligues-round');container.append(make('h3','zok-lligues-round-title',roundLabel(row)));list.append(container);previous=key}
-   const card=window.ZonaOKCreateLeagueMatchCard?.(row);if(card){card.dataset.leagueMatchId=String(row.officialMatchId||row.matchId||row.id||'');if(row.scheduleConfirmed===false){card.dataset.schedulePending='1';const tag=card.querySelector('.tag');if(tag)tag.textContent='HORARI PENDENT';const date=card.querySelector('.match-date');if(date&&!row.iso){const info=date.querySelector('small');if(info)info.textContent='Data pendent';}}container.append(card)}
+   if(key!==previous){container=make('section','zok-lligues-round');container.append(make('h3','zok-lligues-round-title',roundLabel(row)));list.append(container);previous=key;previousDay=''}
+   const day=String(row.iso||'')||'pending';
+   if(day!==previousDay){const text=/^\d{4}-\d{2}-\d{2}$/.test(day)?new Date(day+'T12:00:00').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'short'}):'Data pendent';container.append(make('h4','zok-lligues-day',text));previousDay=day}
+   const card=window.ZonaOKCreateLeagueMatchCard?.(row);if(card){card.dataset.leagueMatchId=String(row.officialMatchId||row.matchId||row.id||'');if(row.scheduleConfirmed===false)card.dataset.schedulePending='1';container.append(card)}
   }
   if(!rows.length)list.append(make('p','zok-lligues-notice','No hi ha partits importats per a aquest grup.'));
   top();heading.focus({preventScroll:true});
@@ -309,9 +328,9 @@
   if(!g.hasStanding||!g.standingId){
    state='standing-pending';selected=g;heading.textContent=g.name;filters.hidden=true;list.replaceChildren(make('p','zok-lligues-notice','Classificació oficial pendent d’importar.'));top();return;
   }
-  standingReturn={mode,scroll:listScroll};internalNav=true;leave();
+  standingReturn={mode,scroll:listScroll,favorite:focusFavorite};internalNav=true;leave();
   let ok=false;try{ok=window.ZonaOKOpenExactLeagueStanding?.(g.standingId,g.fed)===true}finally{internalNav=false}
-  if(!ok){clearReturn();open({restore:true,mode,scroll:listScroll});return}
+  if(!ok){clearReturn();open({restore:true,mode,scroll:listScroll,favorite:focusFavorite});return}
   mountBack();
  }
  doc.addEventListener('click',e=>{
@@ -319,7 +338,7 @@
   const nav=e.target.closest?.('.navbtn,.zok-home-top,.zok-brand-home,#refresh-home,.zok-header-actions [data-tab="home"]');
   if(nav){if(active())leave();if(standingReturn)clearReturn()}
  },true);
- window.addEventListener('zonaok:federacio-canvi',()=>{if(!active())return;mode=F()?.mode||'all';state='list';selected=null;renderList();top()});
+ window.addEventListener('zonaok:federacio-canvi',()=>{if(!active())return;focusFavorite='';expandedFamilies.clear();mode=F()?.mode||'all';state='list';selected=null;renderList();top()});
  function syncFavorites(){
   if(!active()||state!=='list'||!loaded)return;
   const position=list.scrollTop;renderList();list.scrollTop=position;
@@ -330,7 +349,7 @@
  window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
  window.ZonaOKLeagues={open,close:leave};
  if(new URLSearchParams(location.search).get('tab')==='lligues'){
-  const launch=()=>{const u=new URL(location.href);u.searchParams.delete('tab');history.replaceState(history.state,'',u.href);open()};
+  const launch=()=>{const u=new URL(location.href);const favorite=u.searchParams.get('zokLeagueFavorite')||'';u.searchParams.delete('zokLeagueFavorite');u.searchParams.delete('tab');history.replaceState(history.state,'',u.href);open(favorite?{favorite,mode:'all'}:{})};
   if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
  }
 })();
