@@ -894,6 +894,6 @@
   paintReadStates();
  }
  for(const field of [fed,area,category,search])field.addEventListener(field===search?'input':'change',()=>{if(field===fed||field===category){const u=new URL(location.href);if(fed.value==='all')u.searchParams.delete('federacio');else u.searchParams.set('federacio',fed.value);if(category.value==='all')u.searchParams.delete('categoria');else u.searchParams.set('categoria',category.value);history.replaceState(null,'',u)}render()});
- for(const [f,file] of Object.entries(files))load(file).then(d=>all.set(f,d)).catch(()=>failed.add(f)).finally(()=>{loading.delete(f);render()});
+ for(const [f,file] of Object.entries(files))load(file).then(d=>{all.set(f,d);for(const [id,sec] of Object.entries(d.sections||{}))for(const z of Array.isArray(sec.docs)?sec.docs:[]){const url=docLink(z.url);if(url&&z.historical===true)historical.add((f==='fecapa'&&id==='calendari'?'arc':f)+'|'+url)}}).catch(()=>failed.add(f)).finally(()=>{loading.delete(f);render()});
  render();
 })();
