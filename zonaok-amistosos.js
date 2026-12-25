@@ -31,13 +31,26 @@ function trainingCategories(row){
  return found.length?found:/\b(femen[ia]|fem)\b/.test(label)?['fem']:['unspecified'];
 }
 const trainingCategoryKey=(type,id)=>type+'|'+id;
+// Territorial preferences are independent of age. Missing official territory
+// is a separate choice, never inferred from the rink or a group number.
+const TRAIN_TERRITORIES=[['barcelona-nord','Barcelona Nord'],['barcelona-sud','Barcelona Sud'],['girona','Girona'],['lleida','Lleida'],['lleida-nord','Lleida Nord'],['tarragona','Tarragona'],['unspecified','No indicada']];
+const trainingTerritoryChoices=type=>['Selecció territorial','Tecnificació'].includes(type)?TRAIN_TERRITORIES.map(([id,label])=>({id,label})):[];
+const trainingTerritoryKey=(type,id)=>type+'|territory-exclude:'+id;
+function trainingTerritory(row){
+ const area=norm(trainingOfficialMeta(row)?.area||'').replace(/^arc /,'');
+ return TRAIN_TERRITORIES.find(([id,label])=>id!=='unspecified'&&norm(label)===area)?.[0]||'unspecified';
+}
 function trainingFavoriteTypes(state){
  const selected=new Set(Array.isArray(state?.trainingTypes)?state.trainingTypes:[]);
- return TRAIN_TYPES.flatMap(type=>selected.has(type)?[type]:trainingCategoryChoices().map(c=>trainingCategoryKey(type,c.id)).filter(k=>selected.has(k)));
+ return TRAIN_TYPES.flatMap(type=>[
+  ...(selected.has(type)?[type]:trainingCategoryChoices().map(c=>trainingCategoryKey(type,c.id)).filter(k=>selected.has(k))),
+  ...trainingTerritoryChoices(type).map(c=>trainingTerritoryKey(type,c.id)).filter(k=>selected.has(k))
+ ]);
 }
 function trainingIsFollowed(row,selected){
  const picked=Array.isArray(selected)?selected:trainingFavoriteTypes(selected);
- return picked.includes(row.type)||trainingCategories(row).some(c=>picked.includes(trainingCategoryKey(row.type,c)));
+ const category=picked.includes(row.type)||trainingCategories(row).some(c=>picked.includes(trainingCategoryKey(row.type,c)));
+ return category&&!picked.includes(trainingTerritoryKey(row.type,trainingTerritory(row)));
 }
 // Favorites are a display preference, not a permission grant. The public catalogue
 // stays intact and private/invited records never depend on these preferences.
@@ -1023,7 +1036,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
@@ -1848,7 +1861,7 @@ async function publicPrograms(){
   categories:p.categories.filter(c=>typeof c?.id==='string'&&typeof c.label==='string').map(c=>({id:c.id,label:c.label,teams:tournamentCategoryTeams(c)}))
  }));
 }
-if(catalogOnly){root.ZonaOKFriendlies={publicPrograms,trainingTypeChoices,trainingCategoryChoices,trainingFavoriteTypes};return;}
+if(catalogOnly){root.ZonaOKFriendlies={publicPrograms,trainingTypeChoices,trainingCategoryChoices,trainingTerritoryChoices,trainingFavoriteTypes};return;}
 async function refreshPublic(){
  if(publicRead)return publicRead;
  async function fetchPacket(url,decoder,shared=false){
@@ -3560,7 +3573,7 @@ function friendlyKeeperLog(rows,members,scope,id,name,now){
  return entries;
 }
 root.ZonaOKFriendlies={
- publicPrograms,trainingTypeChoices,trainingCategoryChoices,trainingFavoriteTypes,openTrainingDirectory,
+ publicPrograms,trainingTypeChoices,trainingCategoryChoices,trainingTerritoryChoices,trainingFavoriteTypes,openTrainingDirectory,
  openDraftMatch:(record,save)=>openFriendlyLive(record,null,false,save),
  async keeperLog(members,scope,id,name){await refreshPublic();return friendlyKeeperLog(allMatchEntries(read().rows).filter(r=>r.tournament||!removedFriendly.has(r.id)),members,scope,id,name,localNow());},
  renderWeek(w,calendar,matchFilter=null){week=w;saveICS=calendar;homeMatchFilter=typeof matchFilter==='function'?matchFilter:null;paint();},

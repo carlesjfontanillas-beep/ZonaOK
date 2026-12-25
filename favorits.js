@@ -592,15 +592,22 @@
     list.append(allCheck.row);
     const key=(type,id)=>type+'|'+id;
     const groupKeys=type=>categories.map(c=>key(type,c.id));
+    const territories=type=>window.ZonaOKFriendlies?.trainingTerritoryChoices?.(type)||[];
+    const regionKey=(type,id)=>type+'|territory-exclude:'+id;
+    const regionKeys=type=>territories(type).map(c=>regionKey(type,c.id));
     const resetType=type=>{marked.delete(type);for(const k of groupKeys(type))marked.delete(k);};
     const sync=()=>{
       let any=0,whole=0;
-      for(const [type,{input,children,status}] of checks){
+      for(const [type,{input,children,status,regionChecks,regionAll}] of checks){
         const full=marked.has(type),num=groupKeys(type).filter(k=>marked.has(k)).length;
-        if(full||num)any++;if(full)whole++;
-        input.checked=full;input.indeterminate=!full&&num>0;
-        status.textContent=full?'Totes':num?num+'/'+categories.length:'';
+        const excluded=regionKeys(type).filter(k=>marked.has(k)).length,regionCount=regionChecks.size-excluded;
+        const enabled=full||num>0,allRegions=excluded===0;
+        if(enabled)any++;if(full&&allRegions)whole++;
+        input.checked=full&&allRegions;input.indeterminate=enabled&&!input.checked;
+        status.textContent=enabled?(full?(allRegions?'Totes':regionCount+'/'+regionChecks.size+' terr.'):num+'/'+categories.length+(allRegions?'':' · '+regionCount+'/'+regionChecks.size)):'';
         for(const [id,child] of children)child.checked=full||marked.has(key(type,id));
+        for(const [id,child] of regionChecks)child.checked=!marked.has(regionKey(type,id));
+        if(regionAll){regionAll.checked=allRegions;regionAll.indeterminate=!allRegions&&regionCount>0;}
       }
       count.textContent=any+' / '+choices.length;all.checked=choices.length>0&&whole===choices.length;
       all.indeterminate=any>0&&!all.checked;all.disabled=!choices.length;
@@ -614,7 +621,24 @@
       const caret=document.createElement('span');caret.setAttribute('aria-hidden','true');expand.append(status,caret);
       const display=()=>{const open=openTrainingTypes.has(type);body.hidden=!open;expand.setAttribute('aria-expanded',String(open));caret.textContent=open?'⌃':'⌄';};
       expand.addEventListener('click',()=>{if(openTrainingTypes.has(type))openTrainingTypes.delete(type);else openTrainingTypes.add(type);display();});
-      parent.input.addEventListener('change',()=>{resetType(type);if(parent.input.checked)marked.add(type);commit();});
+      parent.input.addEventListener('change',()=>{resetType(type);for(const k of regionKeys(type))marked.delete(k);if(parent.input.checked)marked.add(type);commit();});
+      const regionChecks=new Map();let regionAll=null;
+      if(territories(type).length){
+        const block=document.createElement('div'),title=document.createElement('strong'),grid=document.createElement('div');
+        block.className='zok-training-territory-block';title.textContent='Territorials';title.className='zok-training-territory-heading';
+        grid.className='zok-training-territory-grid';
+        const master=makeCheck('Totes les territorials',type+'|territory-all');regionAll=master.input;
+        regionAll.setAttribute('aria-label',choice.label+' · Totes les territorials');
+        regionAll.addEventListener('change',()=>{for(const k of regionKeys(type)){if(regionAll.checked)marked.delete(k);else marked.add(k);}commit();});
+        for(const t of territories(type)){
+          const child=makeCheck(t.label,regionKey(type,t.id));regionChecks.set(t.id,child.input);
+          child.input.setAttribute('aria-label',choice.label+' · Territorial '+t.label);
+          child.input.addEventListener('change',()=>{const k=regionKey(type,t.id);if(child.input.checked){marked.delete(k);if(!marked.has(type)&&!groupKeys(type).some(x=>marked.has(x)))marked.add(type);}else marked.add(k);commit();});
+          grid.append(child.row);
+        }
+        block.append(title,master.row,grid);body.append(block);
+        const categoryTitle=document.createElement('strong');categoryTitle.className='zok-training-territory-heading';categoryTitle.textContent='Categories';body.append(categoryTitle);
+      }
       for(const c of categories){
         const child=makeCheck(c.label,key(type,c.id));children.set(c.id,child.input);
         child.input.setAttribute('aria-label',choice.label+' · '+c.label);
@@ -625,7 +649,7 @@
           commit();
         });body.append(child.row);
       }
-      checks.set(type,{input:parent.input,children,status});
+      checks.set(type,{input:parent.input,children,status,regionChecks,regionAll});
       line.append(parent.row,expand);wrap.append(line,body);list.append(wrap);display();
     }
     sync();section.append(heading,list);return section;
