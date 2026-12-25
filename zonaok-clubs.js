@@ -126,6 +126,25 @@ function appendFederationLogo(parent,fed){
  const conf=CLUB_FED_LINKS[fed];if(!conf)return;
  const e=make('a','clubs-icon-action clubs-federation-logo'),im=make('img');e.href=conf.url;e.target='_blank';e.rel='noopener noreferrer';e.title=conf.label;e.setAttribute('aria-label',conf.label);im.src=conf.logo;im.alt='';im.decoding='async';im.addEventListener('error',()=>{e.replaceChildren(make('span','clubs-federation-fallback',conf.short))},{once:true});e.append(im);parent.append(e)
 }
+
+function renderClubTeamBox(c){
+ const box=make('details','zok-club-teams'),summary=make('summary','zok-club-teams-head','EQUIPS DEL CLUB'),host=make('div','zok-club-teams-list');
+ box.append(summary,host);
+ let loaded=false;
+ const loadTeams=async()=>{
+  if(loaded)return;loaded=true;host.textContent='Carregant equips…';
+  try{await import('./zonaok-equips.js?v=20261225-clubteams1');if(!window.ZonaOKClubTeams?.render)throw Error('catalog unavailable');if(host.isConnected&&!await window.ZonaOKClubTeams.render(host,c))loaded=false}
+  catch(e){loaded=false;if(host.isConnected)host.textContent='No s’han pogut carregar els equips. Tanca i torna a obrir l’apartat.'}
+ };
+ box.addEventListener('toggle',()=>{
+  if(!box.isConnected||selected!==c)return;
+  const u=new URL(location.href);
+  if(box.open){u.searchParams.set('teams','1');void loadTeams()}else u.searchParams.delete('teams');
+  history.replaceState(history.state,'',u);
+ });
+ detail.append(box);
+ if(new URL(location.href).searchParams.get('teams')==='1'){box.open=true;void loadTeams();requestAnimationFrame(()=>box.scrollIntoView({block:'start',behavior:'auto'}))}
+}
 function renderDetail(c){
  detail.replaceChildren();
  const top=make('div','clubs-detail-top'),identity=make('div'),h2=make('h2','',c.name);
@@ -156,6 +175,7 @@ function renderDetail(c){
  }
  if(!count)venues.append(make('p','clubs-muted','Encara no tenim cap pista identificada.'));
  detail.append(venues);
+ renderClubTeamBox(c);
  const sourcesPanel=make('section','clubs-sources-panel');sourcesPanel.hidden=true;sourcesPanel.id='clubs-sources';
  const sources=new Map();
  for(const {field,r} of values.values()){
@@ -183,7 +203,7 @@ function renderDetail(c){
 }
 function setQueryClub(c,replace=false){
  const u=new URL(location.href);
- if(c){u.searchParams.set('club',c.id);u.searchParams.delete('fed')}else{u.searchParams.delete('club');u.searchParams.delete('fed')}
+ if(c){u.searchParams.set('club',c.id);u.searchParams.delete('fed');u.searchParams.delete('teams')}else{u.searchParams.delete('club');u.searchParams.delete('fed');u.searchParams.delete('teams')}
  history[replace?'replaceState':'pushState']({...history.state,zokClubDetail:c?.id||null},'',u);
 }
 function openClub(c,fromHistory=false){

@@ -104,7 +104,7 @@
   if(!built)return;
   const leagues=tile('Lligues',icons.lligues(),()=>openLeague());
   leagues.dataset.zokShortcut='lligues';
-  const clubsTile=tile('Clubs',icons.clubs(),()=>{location.href=new URL('clubs.html?v=20261225-clubs6',location.href).href});clubsTile.dataset.zokShortcut='clubs';
+  const clubsTile=tile('Clubs',icons.clubs(),()=>{location.href=new URL('clubs.html?v=20261225-clubs7',location.href).href});clubsTile.dataset.zokShortcut='clubs';
   consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),clubsTile);
   clubGrid.replaceChildren();teamGrid.replaceChildren();leagueGrid.replaceChildren();
   for(const source of favoriteSources()){
