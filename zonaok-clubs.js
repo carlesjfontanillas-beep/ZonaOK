@@ -133,7 +133,7 @@ function renderClubTeamBox(c){
  let loaded=false;
  const loadTeams=async()=>{
   if(loaded)return;loaded=true;host.textContent='Carregant equips…';
-  try{await import('./zonaok-equips.js?v=20261226-clubteams2');if(!window.ZonaOKClubTeams?.render)throw Error('catalog unavailable');if(host.isConnected&&!await window.ZonaOKClubTeams.render(host,c))loaded=false}
+  try{await import('./zonaok-equips.js?v=20261226-clubteams3');if(!window.ZonaOKClubTeams?.render)throw Error('catalog unavailable');if(host.isConnected&&!await window.ZonaOKClubTeams.render(host,c))loaded=false}
   catch(e){loaded=false;if(host.isConnected)host.textContent='No s’han pogut carregar els equips. Tanca i torna a obrir l’apartat.'}
  };
  box.addEventListener('toggle',()=>{
@@ -216,6 +216,10 @@ function closeClub(){
   // safe Home fallback instead of leaving ZonaOK.
   try{const from=new URL(document.referrer);const here=new URL(location.href);if(history.length>1&&from.origin===here.origin&&from.pathname.startsWith(here.pathname.slice(0,here.pathname.lastIndexOf('/')+1))&&!from.pathname.endsWith('/clubs.html')){history.back();return}}catch{}
   location.href=new URL('index.html',location.href).href;return;
+ }
+ const returnTeam=new URL(location.href).searchParams.get('returnTeam');
+ if(returnTeam&&returnTeam.length<=250&&/^(HC|HE|WS)\|[^|]+\|[^|]+$/.test(returnTeam)){
+  const u=new URL('index.html',location.href);u.searchParams.set('tab','equips');u.searchParams.set('zokTeamKey',returnTeam);location.href=u.href;return;
  }
  if(openedFromList&&history.state?.zokClubDetail===selected.id){history.back();return}
  setQueryClub(null,true);showOverview();

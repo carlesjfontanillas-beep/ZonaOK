@@ -104,7 +104,7 @@
   if(!built)return;
   const leagues=tile('Lligues',icons.lligues(),()=>openLeague());
   leagues.dataset.zokShortcut='lligues';
-  const clubsTile=tile('Clubs',icons.clubs(),()=>{location.href=new URL('clubs.html?v=20261225-clubs7',location.href).href});clubsTile.dataset.zokShortcut='clubs';
+  const clubsTile=tile('Clubs',icons.clubs(),()=>{location.href=new URL('clubs.html?v=20261226-clubs10',location.href).href});clubsTile.dataset.zokShortcut='clubs';
   consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),clubsTile);
   clubGrid.replaceChildren();teamGrid.replaceChildren();leagueGrid.replaceChildren();
   for(const source of favoriteSources()){
@@ -196,6 +196,33 @@
  const readJSON=(key,otherwise)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??otherwise}catch{return otherwise}};
  const orderedButtons=grid=>[...grid.children].filter(b=>b.dataset.zokMenuOrder&&!b.dataset.zokAddFavorite);
  const visibleButtons=grid=>orderedButtons(grid).filter(b=>b.getClientRects().length&&!b.disabled);
+ const SLOT_COLS=5,slotKey=group=>'slots:'+group,ADD_SLOT='@add';
+ const emptySlot=n=>n.classList.contains('zok-profile-empty-slot');
+ const layoutVisible=n=>!n.hidden&&getComputedStyle(n).display!=='none';
+ const dragSlots=grid=>[...grid.children].filter(n=>n.getClientRects().length&&(emptySlot(n)||(n.dataset.zokMenuOrder&&!n.disabled))&&!n.dataset.zokAddFavorite);
+ function newEmptySlot(){const n=make('span','zok-profile-empty-slot');n.setAttribute('aria-hidden','true');return n}
+ // Physical slots are stored separately from the legacy compact order. Nulls
+ // are intentional blanks; the existing order remains compatible with the dock.
+ function slotLayout(nodes,saved){
+  const key=n=>n.dataset.zokAddFavorite?ADD_SLOT:n.dataset.zokMenuOrder;
+  const byKey=new Map(nodes.map(n=>[key(n),n]));
+  const slots=Array.isArray(saved)?saved.slice(0,120).map(k=>{const n=byKey.get(k)||null;if(n)byKey.delete(k);return n}):[];
+  for(const n of nodes){if(!byKey.has(key(n)))continue;const hole=slots.indexOf(null);if(hole<0)slots.push(n);else slots[hole]=n;byKey.delete(key(n))}
+  while(slots.length&&slots.at(-1)===null)slots.pop();
+  while(slots.length%SLOT_COLS)slots.push(null);
+  return slots;
+ }
+ function layoutGrid(grid,saved){
+  for(const n of [...grid.children])if(emptySlot(n))n.remove();
+  const nodes=[...grid.children].filter(n=>layoutVisible(n)&&(n.dataset.zokMenuOrder||n.dataset.zokAddFavorite));
+  for(const n of slotLayout(nodes,saved))grid.append(n||newEmptySlot());
+ }
+ function readSlots(grid){return [...grid.children].filter(layoutVisible).filter(n=>emptySlot(n)||n.dataset.zokMenuOrder||n.dataset.zokAddFavorite).map(n=>emptySlot(n)?null:n.dataset.zokAddFavorite?ADD_SLOT:n.dataset.zokMenuOrder);}
+ function moveSlot(order,from,to){
+  if(from<0||to<0||from===to||to>=order.length)return;
+  if(emptySlot(order[to]))[order[from],order[to]]=[order[to],order[from]];
+  else{const [node]=order.splice(from,1);order.splice(to,0,node)}
+ }
  function orderKey(b){
   if(b.dataset.zokNavOrderId)return 'favorite:'+b.dataset.zokNavOrderId;
   if(b.dataset.zokLeagueFavorite)return 'league:'+b.dataset.zokLeagueFavorite;
@@ -206,6 +233,7 @@
  function applyAllOrders(){
   const prefs=readJSON(MENU_ORDER,{}),nav=readJSON(NAV_ORDER,[]);
   for(const grid of panel.querySelectorAll('.zok-profile-grid')){
+   for(const n of [...grid.children])if(emptySlot(n))n.remove();
    for(const b of grid.querySelectorAll(':scope > .zok-profile-tile:not([data-zok-add-favorite])')){
     b.dataset.zokMenuOrder=orderKey(b);b.setAttribute('aria-keyshortcuts','Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown');
    }
@@ -231,6 +259,7 @@
     if(contact&&help){sorted.splice(sorted.indexOf(contact),1);sorted.splice(sorted.indexOf(help)+1,0,contact);}
    }
    if(sorted.some((b,i)=>b!==rows[i])){const add=grid.querySelector('[data-zok-add-favorite]');for(const b of sorted)grid.insertBefore(b,add||null)}
+   layoutGrid(grid,prefs[slotKey(group)]);
   }
  }
  function replaceVisible(old,next){
@@ -241,13 +270,14 @@
   const actual=['clubs','teams'].includes(grid.dataset.zokMenuGroup),rows=orderedButtons(grid);
   const next=rows.map(b=>actual?b.dataset.zokNavOrderId:b.dataset.zokMenuOrder).filter(Boolean);
   try{
+   const prefs=readJSON(MENU_ORDER,{}),group=grid.dataset.zokMenuGroup;
+   prefs[slotKey(group)]=readSlots(grid);
+   if(!actual)prefs[group]=replaceVisible(prefs[group],next);
+   localStorage.setItem(MENU_ORDER,JSON.stringify(prefs));
    if(actual){
     localStorage.setItem(NAV_ORDER,JSON.stringify(replaceVisible(readJSON(NAV_ORDER,[]),next)));
     const host=document.getElementById('zok-nav-favorites')||document.querySelector('.zok-bottom-nav .zok-nav-scroll,.zok-jp-bottom .zok-nav-scroll');
     if(host&&window.ZonaOKSharedNav?.render)window.ZonaOKSharedNav.render(host);
-   }else{
-    const prefs=readJSON(MENU_ORDER,{});prefs[grid.dataset.zokMenuGroup]=replaceVisible(prefs[grid.dataset.zokMenuGroup],next);
-    localStorage.setItem(MENU_ORDER,JSON.stringify(prefs));
    }
   }catch{}
  }
@@ -256,7 +286,7 @@
  function startDrag(b,x,y,kind,id){
   endDrag(false);suppressUntil=0;
   if(!active||!b||b.disabled)return;
-  const grid=b.parentElement;if(!grid?.classList.contains('zok-profile-grid')||visibleButtons(grid).length<2)return;
+  const grid=b.parentElement;if(!grid?.classList.contains('zok-profile-grid')||dragSlots(grid).length<2)return;
   drag={b,grid,x,y,sx:x,sy:y,kind,id,on:false,original:[...grid.children],ghost:null};
   // Touch waits for a deliberate press; a desktop mouse can start moving immediately.
   dragTimer=setTimeout(()=>beginDrag(),kind==='touch'?420:500);
@@ -265,7 +295,7 @@
   const d=drag;if(!d||d.on||!d.b.isConnected)return;
   clearTimeout(dragTimer);
   const {b,grid}=d,r=b.getBoundingClientRect(),gr=grid.getBoundingClientRect();
-  d.visible=visibleButtons(grid);d.order=d.visible.slice();
+  d.visible=dragSlots(grid);d.order=d.visible.slice();
   d.slots=d.visible.map(n=>{const q=n.getBoundingClientRect();return {x:q.left-gr.left+q.width/2,y:q.top-gr.top+q.height/2}});
   d.oldOrders=new Map(d.original.map(n=>[n,{value:n.style.getPropertyValue('order'),priority:n.style.getPropertyPriority('order')}]));
   d.offsetX=d.sx-r.left;d.offsetY=d.sy-r.top;d.on=true;
@@ -291,7 +321,7 @@
   const px=x-gr.left,py=y-gr.top;let best=-1,dist=Infinity;
   for(let i=0;i<d.slots.length;i++){const slot=d.slots[i],v=(px-slot.x)**2+(py-slot.y)**2;if(v<dist){dist=v;best=i}}
   const j=d.order.indexOf(d.b);if(best<0||j===best)return;
-  d.order.splice(j,1);d.order.splice(best,0,d.b);
+  moveSlot(d.order,j,best);
   arrangedNodes(d).forEach((node,i)=>node.style.setProperty('order',String(i),'important'));
  }
  function dragEdge(){
@@ -320,7 +350,7 @@
    for(const node of arrangedNodes(d))d.grid.append(node);
   }
   for(const [node,old] of d.oldOrders){if(old.value)node.style.setProperty('order',old.value,old.priority);else node.style.removeProperty('order')}
-  if(commit){persistGrid(d.grid);status.textContent=d.b.title+', posició '+(visibleButtons(d.grid).indexOf(d.b)+1)}
+  if(commit){persistGrid(d.grid);status.textContent=d.b.title+', posició '+([...d.grid.children].filter(layoutVisible).indexOf(d.b)+1)}
   suppressUntil=Date.now()+850;
   if(dirtyNav&&active){dirtyNav=false;requestAnimationFrame(()=>{if(active&&!drag){rebuildNav();measure()}})}
  }
@@ -337,10 +367,13 @@
  panel.addEventListener('dragstart',e=>{if(targetTile(e))e.preventDefault()});
  panel.addEventListener('keydown',e=>{
   const b=targetTile(e);if(!b||!e.altKey||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
-  e.preventDefault();e.stopPropagation();const grid=b.parentElement,list=visibleButtons(grid),i=list.indexOf(b);
-  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key],j=Math.max(0,Math.min(list.length-1,i+step)),other=list[j];
-  if(j===i||!other)return;
-  grid.insertBefore(b,j<i?other:other.nextElementSibling);persistGrid(grid);b.focus({preventScroll:true});status.textContent=b.title+', posició '+(j+1);
+  e.preventDefault();e.stopPropagation();const grid=b.parentElement,original=[...grid.children],list=dragSlots(grid),i=list.indexOf(b);
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-SLOT_COLS,ArrowDown:SLOT_COLS}[e.key];
+  const cells=original.filter(layoutVisible),target=cells[cells.indexOf(b)+step],j=list.indexOf(target);
+  if(i<0||j<0||i===j)return;
+  const visible=new Set(list);moveSlot(list,i,j);let at=0;
+  for(const node of original.map(n=>visible.has(n)?list[at++]:n))grid.append(node);
+  persistGrid(grid);b.focus({preventScroll:true});status.textContent=b.title+', posició '+(cells.indexOf(target)+1);
  });
  function fitLabels(){
   const short={'Classificacions':'Classif.','Partit amistós':'Amistós','Notificacions':'Notific.','Entrenament':'Entren.','Preferències':'Prefer.','Què és ZonaOK?':'Què és Z.','Guia ràpida':'Guia ràp.','Sant celoni':'Sant cel.'};
