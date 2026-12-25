@@ -575,10 +575,23 @@
     return team;
   }
 
+  function heVideoPlatform(url){
+  if(/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(url))return 'OK Liga TV';
+  if(/^https:\/\/www\.youtube\.com\/(?:watch\?v=|live\/)[A-Za-z0-9_-]{11}$/.test(url))return 'YouTube';
+  if(/^https:\/\/www\.siroko\.com\/tv\/es\/video\/[a-z0-9-]+$/.test(url))return 'Siroko';
+  if(/^https:\/\/tiivii\.tv\/(?:videodetail|player)\/\d+(?:\/[A-Za-z0-9_%.-]+)?$/.test(url))return 'Tiivii';
+  if(/^https:\/\/laxarxames\.cat\/movie-details\/\d+$/.test(url))return 'La Xarxa+';
+  if(/^https:\/\/www\.esportplus\.tv\/stream\/\d+$/.test(url))return 'EsportPlus';
+  if(/^https:\/\/sites\.google\.com\/view\/chp-tv\/player\/[^/?#\\]+$/.test(url)){
+    try{const slug=decodeURIComponent(url.substring(url.lastIndexOf('/')+1));if(/^[\p{L}\p{N} _.-]+$/u.test(slug)&&slug.trim()&&slug!=='.'&&slug!=='..')return 'CHP TV'}catch{}
+  }
+  return '';
+}
   function videoLink(row){
-    const url=String(row.videoUrl||'');
-    const ws=row.federation==='WS',he=row.federation==='HE',youtube=/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(url),okliga=/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(url);if(ws?!youtube:!(okliga||(he&&youtube)))return null;
-    const link=make('a','zok-video-link');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','currentColor');camera.setAttribute('aria-hidden','true');camera.innerHTML='<rect x="2" y="5" width="14" height="14" rx="3"/><path d="M17 9l5-3v12l-5-3z"/>';link.append(camera,document.createTextNode('Vídeo'));link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title=ws?'Veure el partit a WSE Rink Hockey TV':youtube?'Veure el partit a YouTube':'Veure el partit a OK Liga TV';link.setAttribute('aria-label',link.title);
+    const url=String(row.videoUrl||''),ws=row.federation==='WS',he=row.federation==='HE';
+    const platform=ws?(/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(url)?'WSE Rink Hockey TV':''):he?heVideoPlatform(url):(/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(url)?'OK Liga TV':'');
+    if(!platform)return null;
+    const link=make('a','zok-video-link');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','currentColor');camera.setAttribute('aria-hidden','true');camera.innerHTML='<rect x="2" y="5" width="14" height="14" rx="3"/><path d="M17 9l5-3v12l-5-3z"/>';link.append(camera,document.createTextNode('Vídeo'));link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title='Veure el partit a '+platform;link.setAttribute('aria-label',link.title);
     return link;
   }
   function buildCard(row, friendlyBadge, friendlyMore, friendlyActions) {

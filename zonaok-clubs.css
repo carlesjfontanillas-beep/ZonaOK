@@ -65,3 +65,15 @@
 @media(min-width:650px){.zok-clubs .clubs-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.zok-clubs .clubs-card{padding:12px 8px}.zok-clubs .clubs-crest{width:75px;height:75px}}
 @media(max-width:350px){.zok-clubs .clubs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.zok-clubs .clubs-view-switch button{min-width:48px;padding:5px}}
 .zok-clubs .clubs-popup-location{display:block;font-size:14px;font-weight:400;margin-top:3px;line-height:1.2;color:#42617a}
+/* One compact square card per real club; the full identity and pistes are in its detail. */
+.zok-clubs .clubs-card{aspect-ratio:1/1;justify-content:center;gap:4px;padding:6px;min-height:0}
+.zok-clubs .clubs-card .clubs-crest{width:48%;max-width:70px;height:auto;aspect-ratio:1;flex:0 0 auto}
+.zok-clubs .clubs-card .clubs-name{font-size:14px;line-height:1.13;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:normal;word-break:normal;hyphens:none}
+.zok-clubs .clubs-venues{display:grid;gap:7px;margin:12px 0}
+.zok-clubs .clubs-venues h3{margin:0;color:#ffcf73;font-size:18px!important;line-height:1.2}
+.zok-clubs .clubs-venue{border:1px solid #47708a;background:#12334d;border-radius:10px;padding:9px;display:grid;gap:5px}
+.zok-clubs .clubs-venue h4{margin:0;color:#fff;font-size:16px!important;font-weight:800;line-height:1.2}
+.zok-clubs .clubs-venue p{margin:0;color:#b9d1e2;font-size:14px;line-height:1.35}
+.zok-clubs .clubs-venue .clubs-actions{margin-top:2px}
+.zok-clubs .clubs-venue .clubs-action{min-height:39px;font-size:14px}
+@media(min-width:650px){.zok-clubs .clubs-card{padding:10px;gap:5px}.zok-clubs .clubs-card .clubs-name{font-size:15px}}

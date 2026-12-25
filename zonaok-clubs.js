@@ -22,12 +22,39 @@ function crestURL(v){
 }
 const hasCoords=c=>Number.isFinite(c?.lat)&&Number.isFinite(c?.lon)&&Math.abs(c.lat)<=90&&Math.abs(c.lon)<=180&&!(c.lat===0&&c.lon===0);
 const validRows=rows=>Array.isArray(rows)?rows.filter(c=>c&&str(c.id)&&str(c.name)&&FEDS.includes(c.federation)):[];
+function venueList(records){
+ const unique=new Map();
+ for(const r of records)for(const v of (Array.isArray(r.venues)?r.venues:[])){
+  if(!v||!str(v.name||v.venue))continue;
+  const name=str(v.name||v.venue);
+  // Only piste entries from the reviewed venue list. Never use club seat coordinates.
+  if(/seu social|oficina|oficina administrativa|sede social/i.test(str(v.locationType||v.kind)))continue;
+  const key=hasCoords(v)?'geo:'+v.lat.toFixed(5)+','+v.lon.toFixed(5):(str(v.id||v.venueId)||normalize(name)+'|'+normalize(v.location||v.venueLocation||v.address));
+  const old=unique.get(key),v2={...v,name};
+  if(!old||(!hasCoords(old)&&hasCoords(v2)))unique.set(key,v2);
+ }
+ return [...unique.values()].sort((a,b)=>Number(hasCoords(b))-Number(hasCoords(a))||collator.compare(a.name,b.name))
+}
+function aggregate(raw){
+ const groups=new Map();
+ for(const c of raw){const key=str(c.canonicalId)||c.federation+':'+c.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c)}
+ return [...groups].map(([id,records])=>{
+  records.sort((a,b)=>FEDS.indexOf(a.federation)-FEDS.indexOf(b.federation));
+  const first=records[0],name=str(records.find(r=>str(r.canonicalName))?.canonicalName)||first.name;
+  return {...first,id,name,records,federations:[...new Set(records.map(r=>r.federation))],
+    aliases:[...new Set(records.flatMap(r=>[r.name,r.registeredName,...(Array.isArray(r.aliases)?r.aliases:[])].filter(Boolean)))],
+    venues:venueList(records)};
+ }).sort((a,b)=>collator.compare(a.name,b.name))
+}
+const hasVenue=c=>c.venues.some(hasCoords);
+const activePoints=rows=>rows.flatMap(club=>club.venues.filter(hasCoords).map(venue=>({club,venue,lat:venue.lat,lon:venue.lon})));
+
 const getScope=()=>MODES[window.ZonaOKFederacions?.mode||document.documentElement.dataset.zokFederacio]||'';
 let clubs=[],selected=null,view='grid',mapFed=getScope()||'HC',map=null,markers=null,libraryPromise=null,mapVersion=0,gridScroll=0,openedFromList=false,loadError=false,fitSignature='',lastMapRows=[];
 function scopeRows(fed=getScope()){
  const query=normalize(search.value);
  const tokens=query.split(' ').filter(Boolean);
- return clubs.filter(c=>(!fed||c.federation===fed)&&tokens.every(token=>normalize([c.name,c.location,c.address,c.venue,...(Array.isArray(c.aliases)?c.aliases:[])].join(' ')).includes(token)));
+ return clubs.filter(c=>(!fed||c.federations.includes(fed))&&tokens.every(token=>normalize([c.name,c.location,c.registeredLocation,...c.venues.flatMap(v=>[v.name,v.location,v.address]),...c.aliases].join(' ')).includes(token)));
 }
 function shield(){
  const wrap=make('span','clubs-crest');
@@ -42,14 +69,13 @@ function logo(c,lazy=true){
 }
 function fedBadge(fed){const e=make('span','clubs-fed',fed);e.dataset.fed=fed;return e}
 function makeCard(c){
- const b=make('button','clubs-card');b.type='button';b.dataset.clubId=c.id;b.dataset.fed=c.federation;b.setAttribute('aria-label',c.name+' · '+c.federation);
- b.append(logo(c),make('strong','clubs-name',c.name),fedBadge(c.federation));
- if(str(c.location))b.append(make('span','clubs-place',c.location));
+ const b=make('button','clubs-card');b.type='button';b.dataset.clubId=c.id;b.title=c.name;b.setAttribute('aria-label',c.name);
+ b.append(logo(c),make('strong','clubs-name',c.name));
  b.addEventListener('click',()=>openClub(c));return b
 }
 function countText(n){return n===1?'1 club':n+' clubs'}
 function renderGrid(){
- const rows=scopeRows();status.textContent=loadError?'No s’ha pogut carregar el directori. Torna-ho a provar.':(getScope()?countText(rows.length):(rows.length===1?'1 fitxa de club':rows.length+' fitxes de clubs'));
+ const rows=scopeRows();status.textContent=loadError?'No s’ha pogut carregar el directori. Torna-ho a provar.':countText(rows.length);
  grid.replaceChildren(...rows.map(makeCard));if(!rows.length&&!loadError)grid.append(make('p','clubs-muted','No s’ha trobat cap club.'));
 }
 function setView(next){
@@ -74,52 +100,49 @@ function addField(dl,label,value,href){
 function renderDetail(c){
  detail.replaceChildren();
  const top=make('div','clubs-detail-top'),identity=make('div'),h2=make('h2','',c.name);
- identity.append(h2,fedBadge(c.federation));top.append(logo(c,false),identity);
- detail.append(top);
+ identity.append(h2);top.append(logo(c,false),identity);detail.append(top);
  const dl=make('dl','clubs-detail-info');
- addField(dl,c.registeredLocation?'Municipi del club':'Municipi / localitat',c.registeredLocation||c.location);
- const isVenue=Boolean(str(c.venue)||str(c.locationType)&&/pista|pavell|estadi|arena|venue|camp|home|hall|partit/i.test(c.locationType));
- const alternative=/alternativa/i.test(str(c.locationType));
- addField(dl,isVenue?'Pista habitual':'Ubicació',alternative?c.venue:(c.venueLabel||c.venue));
- if(alternative)addField(dl,'Pista alternativa al mapa',c.venueLabel);
- if(c.venueLocation&&normalize(c.venueLocation)!==normalize(c.registeredLocation||c.location))addField(dl,'Municipi de la pista al mapa',c.venueLocation);
- addField(dl,isVenue?(alternative?'Adreça de la pista alternativa':'Adreça de la pista'):'Adreça',c.venueAddress||c.address);
- addField(dl,'Adreça de contacte del club',c.contactAddress);
+ addField(dl,'Municipi del club',c.registeredLocation||c.location);
  addField(dl,'Nom inscrit del club',c.registeredName&&normalize(c.registeredName)!==normalize(c.name)?c.registeredName:'');
- if(str(c.phone)&&/^[+\d\s().-]{5,30}$/.test(c.phone))addField(dl,'Telèfon del club',c.phone,'tel:'+c.phone.replace(/[^+\d]/g,''));
- else addField(dl,'Telèfon del club',c.phone);
- if(str(c.email)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email))addField(dl,'Correu del club',c.email,'mailto:'+c.email);
- const website=httpURL(c.website);
- if(website)addField(dl,'Web del club',c.website,website);
- if(Array.isArray(c.venues)){
-  const unique=new Set([c.venue,c.address,c.locationType].filter(Boolean).map(normalize));
-  for(const v of c.venues){if(!v||typeof v!=='object')continue;const name=str(v.name||v.venue),place=[name,str(v.address)].filter(Boolean).join(' · ');
-   if(!place||unique.has(normalize(name)))continue;unique.add(normalize(name));addField(dl,'Altres instal·lacions',place,coordinateLink(v));}
+ const values=new Map();
+ for(const r of c.records)for(const [field,label] of [['phone','Telèfon del club'],['email','Correu del club'],['website','Web del club']]){
+  const value=str(r[field]);if(!value)continue;
+  const key=field+'|'+normalize(value);if(values.has(key))continue;
+  const href=field==='phone'&&/^[+\d\s().-]{5,30}$/.test(value)?'tel:'+value.replace(/[^+\d]/g,''):field==='email'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?'mailto:'+value:field==='website'?httpURL(value):null;
+  addField(dl,label,value,href);values.set(key,{field,r});
  }
  if(dl.children.length)detail.append(dl);
- if(!str(c.phone)&&!str(c.email)&&!website)detail.append(make('p','clubs-muted','Dades de contacte encara no verificades.'));
- if(!hasCoords(c))detail.append(make('p','clubs-muted','Ubicació exacta pendent de confirmar.'));
- const actions=make('div','clubs-actions');
- makeAction(actions,'Google Maps',coordinateLink(c));
- if(website)makeAction(actions,'Web del club',website,true);
- const source=httpURL(c.contactSource||c.source);
- const pinSource=httpURL(c.pinSource||c.coordinateSource||c.locationSource);
- if(source)makeAction(actions,c.contactSource?'Font del contacte':'Font de les dades',source,true);
- for(const [label,url] of [['Font del telèfon',c.phoneSource],['Font del correu',c.emailSource],['Font del web',c.websiteSource]]){const safe=httpURL(url);if(safe&&safe!==source&&safe!==website)makeAction(actions,label,safe,true);}
- if(pinSource&&pinSource!==source)makeAction(actions,'Font de la ubicació',pinSource,true);
- if(c.locationSource&&c.locationSource!==c.contactSource&&c.locationSource!==pinSource)makeAction(actions,'Registre del club',c.locationSource,true);
- if(c.federation==='HC')makeAction(actions,'Directori oficial FECAPA','https://www.fcpatinatge.cat/oac/directori-de-clubs/',true);
+ if(!values.size)detail.append(make('p','clubs-muted','Dades de contacte encara no verificades.'));
+ const venues=make('section','clubs-venues'),count=c.venues.length;
+ venues.append(make('h3','',count===1?'PISTA':count?'PISTES ('+count+')':'PISTES'));
+ for(const v of c.venues){
+  const card=make('article','clubs-venue');card.append(make('h4','',v.name));
+  const place=[str(v.venueAddress||v.address),str(v.venueLocation||v.location)].filter(Boolean);
+  if(place.length)card.append(make('p','',place.join(' · ')));
+  if(/puntual|alternativa/i.test(str(v.locationType)))card.append(make('p','',v.locationType));
+  if(!hasCoords(v))card.append(make('p','','Ubicació exacta pendent de confirmar.'));
+  const actions=make('div','clubs-actions');makeAction(actions,'Google Maps',coordinateLink(v));
+  makeAction(actions,'Font de la pista',v.pinSource||v.coordinateSource||v.source,true);
+  if(actions.children.length)card.append(actions);venues.append(card);
+ }
+ if(!count)venues.append(make('p','clubs-muted','Encara no tenim cap pista identificada.'));
+ detail.append(venues);
+ const actions=make('div','clubs-actions'),sources=new Map();
+ for(const {field,r} of values.values()){
+  const source=httpURL(r[field+'Source']||r.contactSource||r.source);
+  if(source&&!sources.has(source))sources.set(source,field==='phone'?'Font del telèfon':field==='email'?'Font del correu':'Font del web');
+ }
+ for(const [url,label] of sources)makeAction(actions,label,url,true);
+ if(c.locationSource)makeAction(actions,'Registre del club',c.locationSource,true);
+ if(c.federations.includes('HC'))makeAction(actions,'Directori oficial FECAPA','https://www.fcpatinatge.cat/oac/directori-de-clubs/',true);
  if(actions.children.length)detail.append(actions);
- const credit=[];
- if(c.contactSourceDate)credit.push('Contacte: '+(String(c.contactSource).includes('transparenciacatalunya.cat')?'Generalitat de Catalunya · Registre d’Entitats Esportives · ':'')+c.contactSourceDate);
- if(c.locationSourceDate&&String(c.locationSource).includes('transparenciacatalunya.cat'))credit.push('Registre d’Entitats Esportives · Generalitat de Catalunya · '+c.locationSourceDate);
- if(c.pinSourceDate)credit.push('Ubicació: '+(String(c.pinSource).includes('transparenciacatalunya.cat')?'Generalitat de Catalunya · Equipaments de Catalunya · ':'')+c.pinSourceDate);
- if([c.contactSource,c.locationSource,c.pinSource].some(v=>String(v).includes('transparenciacatalunya.cat'))){const license=externalLink('Llicència de dades obertes','https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies','clubs-muted');if(license)detail.append(license)}
- if(credit.length)detail.append(make('p','clubs-muted',credit.join(' · ')));
+ const hasGencat=c.records.some(r=>[r.contactSource,r.locationSource,r.pinSource,r.coordinateSource].some(v=>String(v).includes('transparenciacatalunya.cat')))||c.venues.some(v=>[v.pinSource,v.coordinateSource,v.source].some(x=>String(x).includes('transparenciacatalunya.cat')));
+ if(hasGencat){detail.append(make('p','clubs-muted','Fonts de dades obertes: Generalitat de Catalunya · Registre d’Entitats Esportives (25/12/2026) i Equipaments de Catalunya (17/12/2026), quan correspongui.'));const license=externalLink('Llicència de dades obertes','https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies','clubs-muted');if(license)detail.append(license)}
+ if(c.venues.some(v=>String(v.coordinateSource||v.pinSource||v.source).includes('openstreetmap.org'))){const license=externalLink('Dades cartogràfiques © OpenStreetMap contributors','https://www.openstreetmap.org/copyright','clubs-muted');if(license)detail.append(license)}
 }
 function setQueryClub(c,replace=false){
  const u=new URL(location.href);
- if(c){u.searchParams.set('club',c.id);u.searchParams.set('fed',c.federation)}else{u.searchParams.delete('club');u.searchParams.delete('fed')}
+ if(c){u.searchParams.set('club',c.id);u.searchParams.delete('fed')}else{u.searchParams.delete('club');u.searchParams.delete('fed')}
  history[replace?'replaceState':'pushState']({...history.state,zokClubDetail:c?.id||null},'',u);
 }
 function openClub(c,fromHistory=false){
@@ -141,7 +164,7 @@ function closeClub(){
 }
 function routeDetail(){
  const params=new URL(location.href).searchParams,id=params.get('club'),fed=params.get('fed');
- const c=clubs.find(x=>x.id===id&&(!fed||x.federation===fed));
+ const c=clubs.find(x=>x.id===id||x.records.some(r=>r.id===id&&(!fed||r.federation===fed)));
  if(c){openClub(c,true);return;}
  if(selected)showOverview();
 }
@@ -162,20 +185,20 @@ function loadLeaflet(){
 function destroyMap(){++mapVersion;if(map){map.remove();map=null;markers=null;}fitSignature='';}
 function fitMap(rows=lastMapRows){
  if(!map)return;
- const pairs=rows.filter(hasCoords).map(c=>[c.lat,c.lon]);
+ const pairs=activePoints(rows).map(c=>[c.lat,c.lon]);
  if(pairs.length===1){map.setView(pairs[0],13);return}
  if(pairs.length){map.fitBounds(pairs,{padding:[22,22],maxZoom:13,animate:false});return}
  map.setView(...CENTERS[mapFed])
 }
 function mapRowsList(rows){
  const elements=rows.map(c=>{
-  const b=make('button','clubs-map-row');b.type='button';b.append(logo(c),make('strong','clubs-name',c.name),make('span','clubs-place',hasCoords(c)?(c.location||'✓'):'Sense ubicació'));
+  const b=make('button','clubs-map-row');b.type='button';b.append(logo(c),make('strong','clubs-name',c.name),make('span','clubs-place',c.venues.filter(hasCoords).length?c.venues.filter(hasCoords).length+' '+(c.venues.filter(hasCoords).length===1?'pista':'pistes'):'Sense pista al mapa'));
   b.addEventListener('click',()=>openClub(c));return b});
  mapList.replaceChildren(...elements);
 }
 function markerPopup(entries){
  const pop=make('div','clubs-popup');
- for(const c of entries){const b=make('button','',c.name);b.type='button';const label=(c.venueLabel||c.venue||c.location);if(label){const p=make('span','clubs-popup-location',(/alternativa/i.test(str(c.locationType))?'Pista alternativa · ':'')+label);b.append(p)}b.addEventListener('click',()=>openClub(c));pop.append(b);}
+ for(const {club,venue} of entries){const b=make('button','',club.name);b.type='button';b.append(make('span','clubs-popup-location',venue.name));b.addEventListener('click',()=>openClub(club));pop.append(b);}
  return pop
 }
 async function renderMap(forceFit=false){
@@ -186,8 +209,8 @@ async function renderMap(forceFit=false){
   b.hidden=Boolean(selectedFed&&b.dataset.mapFed!==selectedFed);
  }
  const rows=scopeRows(mapFed);lastMapRows=rows;
- const points=rows.filter(hasCoords);mapRowsList(rows);
- mapStatus.textContent=countText(rows.length)+' · '+points.length+' al mapa'+(rows.length!==points.length?' · '+(rows.length-points.length)+' sense ubicació verificada':'');
+ const points=activePoints(rows),located=rows.filter(hasVenue).length;mapRowsList(rows);
+ mapStatus.textContent=countText(rows.length)+' · '+points.length+' pistes al mapa'+(rows.length!==located?' · '+(rows.length-located)+' clubs sense ubicació verificada':'');
  const signature=mapFed+'|'+normalize(search.value);
  const token=++mapVersion;
  try{
@@ -196,7 +219,7 @@ async function renderMap(forceFit=false){
    map=L.map('clubs-map',{zoomControl:true,scrollWheelZoom:true,touchZoom:true,dragging:true,preferCanvas:true,minZoom:2,maxZoom:19,attributionControl:true});
    const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',updateWhenIdle:true,updateWhenZooming:false,keepBuffer:1,referrerPolicy:'strict-origin-when-cross-origin'});
    let tileFailure=false;tiles.on('tileerror',()=>{if(!tileFailure&&map){tileFailure=true;mapStatus.textContent=countText(lastMapRows.length)+' · el mapa base no està disponible. Les xinxetes i fitxes continuen actives.';}});
-   tiles.on('tileload',()=>{if(tileFailure){tileFailure=false;const n=lastMapRows.filter(hasCoords).length;mapStatus.textContent=countText(lastMapRows.length)+' · '+n+' al mapa';}});
+   tiles.on('tileload',()=>{if(tileFailure){tileFailure=false;const n=activePoints(lastMapRows).length;mapStatus.textContent=countText(lastMapRows.length)+' · '+n+' pistes al mapa';}});
    map.setView(...CENTERS[mapFed]);tiles.addTo(map);markers=L.layerGroup().addTo(map);
   }
   markers.clearLayers();
@@ -206,8 +229,8 @@ async function renderMap(forceFit=false){
   for(const entries of groups.values()){
    const c=entries[0],pin=make('div','clubs-pin-body');pin.dataset.fed=mapFed;pin.append(make('span','',entries.length===1?'•':String(entries.length)));
    const icon=L.divIcon({className:'clubs-pin',html:pin,iconSize:[32,36],iconAnchor:[16,33],popupAnchor:[0,-30]});
-   const marker=L.marker([c.lat,c.lon],{icon,title:entries.map(x=>x.name).join(' / '),alt:entries.map(x=>x.name).join(' / '),keyboard:true});
-   marker.bindPopup(markerPopup(entries),{maxWidth:250,autoPanPadding:[15,15]});markers.addLayer(marker);const iconElement=marker.getElement?.();if(iconElement)iconElement.setAttribute('aria-label',entries.map(x=>x.name).join(' / '));
+   const label=[...new Set(entries.map(x=>x.club.name))].join(' / ');const marker=L.marker([c.lat,c.lon],{icon,title:label,alt:label,keyboard:true});
+   marker.bindPopup(markerPopup(entries),{maxWidth:250,autoPanPadding:[15,15]});markers.addLayer(marker);const iconElement=marker.getElement?.();if(iconElement)iconElement.setAttribute('aria-label',label);
   }
   map.invalidateSize({pan:false,animate:false});
   if(forceFit||fitSignature!==signature){fitMap(rows);fitSignature=signature}
@@ -218,14 +241,13 @@ root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>s
 root.querySelectorAll('[data-map-fed]').forEach(b=>b.addEventListener('click',()=>{mapFed=b.dataset.mapFed;renderMap(true)}));
 let inputTimer=0;
 search.addEventListener('input',()=>{clearTimeout(inputTimer);if(view==='grid')renderGrid();else inputTimer=setTimeout(()=>renderMap(true),180)});
-window.addEventListener('zonaok:federacio-canvi',()=>{const fed=getScope();if(fed)mapFed=fed;if(selected&&fed&&selected.federation!==fed){setQueryClub(null,true);showOverview();}else if(!selected)setView(view);});
+window.addEventListener('zonaok:federacio-canvi',()=>{const fed=getScope();if(fed)mapFed=fed;if(selected&&fed&&!selected.federations.includes(fed)){setQueryClub(null,true);showOverview();}else if(!selected)setView(view);});
 window.addEventListener('resize',()=>{if(map&&view==='map'&&!selected)map.invalidateSize({pan:false,animate:false})});
 async function load(){
  try{
-  const r=await fetch('zonaok-clubs.json?v=20261225-clubs1');if(!r.ok)throw new Error('HTTP '+r.status);
+  const r=await fetch('zonaok-clubs.json?v=20261225-clubs3');if(!r.ok)throw new Error('HTTP '+r.status);
   const packet=await r.json();if(packet.schema!=='zonaok-clubs-v1')throw new Error('Invalid club catalog');
-  clubs=validRows(packet.clubs).sort((a,b)=>collator.compare(a.name,b.name)||a.federation.localeCompare(b.federation));
-  const keys=new Set();clubs=clubs.filter(c=>{const key=c.federation+':'+c.id;if(keys.has(key))return false;keys.add(key);return true});
+  const keys=new Set();const raw=validRows(packet.clubs).filter(c=>{const key=c.federation+':'+c.id;if(keys.has(key))return false;keys.add(key);return true});clubs=aggregate(raw);
   renderGrid();routeDetail();
  }catch(e){loadError=true;renderGrid()}
 }

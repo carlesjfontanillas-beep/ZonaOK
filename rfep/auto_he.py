@@ -3,7 +3,7 @@
 import argparse,asyncio,json,os,re,sys,time,unicodedata
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
-from urllib.parse import urlparse,parse_qs
+from urllib.parse import urlparse,parse_qs,unquote
 from auto_he_plan import *
 
 ROOT=Path('esp')
@@ -82,8 +82,43 @@ def league_rows(d,n,lid):return [r for r in d[n]['rows'] if key(r['leagueId'])==
 def clubmap(d,lid):return {norm(r['team']):r for r in league_rows(d,'clubs',lid)}
 def competition(d,lid):return next(r['competition'] for r in d['agenda']['rows'] if key(r['leagueId'])==lid)
 def video_url(r):
+    """Allow only exact, match-specific RFEP video destinations."""
     value=r.get('videoUrl')
-    return value if isinstance(value,str) and re.fullmatch(r'https://www\.(?:okliga\.tv/player/\d+|youtube\.com/watch\?v=[A-Za-z0-9_-]{11})',value) else ''
+    if not isinstance(value,str) or not re.match(r'^https://',value,re.I) or re.search(r'[\s\\]',value):return ''
+    try:
+        u=urlparse(value)
+        if u.scheme!='https' or u.username or u.password or u.port is not None or u.fragment or u.params or not re.fullmatch(r'[A-Za-z0-9.-]+',u.netloc):return ''
+        h,p,q=u.hostname,u.path,u.query
+        if h in ('okliga.tv','www.okliga.tv') and re.fullmatch(r'/player/\d+',p) and not q:
+            return 'https://www.okliga.tv'+p
+        if h=='www.youtube.com' and ((p=='/watch' and re.fullmatch(r'v=[A-Za-z0-9_-]{11}',q)) or (re.fullmatch(r'/live/[A-Za-z0-9_-]{11}',p) and not q)):
+            return 'https://'+h+p+('?' + q if q else '')
+        if q:return ''
+        allowed=(
+            (h=='www.siroko.com' and re.fullmatch(r'/tv/es/video/[a-z0-9-]+',p)) or
+            (h=='tiivii.tv' and re.fullmatch(r'/(?:player/\d+|videodetail/\d+(?:/[a-z0-9-]+)?)',p)) or
+            (h=='laxarxames.cat' and re.fullmatch(r'/movie-details/\d+',p)) or
+            (h=='www.esportplus.tv' and re.fullmatch(r'/stream/\d+',p)) or
+            (h=='sites.google.com' and re.fullmatch(r'/view/chp-tv/player/[^/]+',p) and re.fullmatch(r'[^_\W]+(?:-[^_\W]+)*',unquote(p.rsplit('/',1)[1])))
+        )
+        return 'https://'+h+p if allowed else ''
+    except (ValueError,TypeError):
+        return ''
+
+def unique_new_video(d,r,fixture,incoming):
+    """Do not introduce a video URL reused by distinct fixtures.
+
+    Existing links are preserved, even if source later becomes ambiguous.
+    Compare normalized fixture identities, not names of video providers.
+    """
+    value=video_url(r)
+    if not value:return ''
+    if value==video_url(fixture):return value
+    if sum(video_url(x)==value for x in incoming)>1:return ''
+    fixture_pair=pair(fixture)
+    if any(video_url(x)==value and pair(x)!=fixture_pair
+           for n in ('agenda','resultats','directe') for x in d[n]['rows']):return ''
+    return value
 
 def final_record(r):
     return {**r,'status':'FINAL','scoreUpdatedAt':STAMP,'scoreSource':'RFEP'}
@@ -160,9 +195,10 @@ def merge_live(d,raw):
         if k in seen:raise ValueError('Duplicate live fixture')
         seen.add(k)
         x=team_fields(d,lid,{**f,'leagueId':lid,'competition':competition(d,lid),'iso':r['iso'],'time':r['time'],'matchId':mid or key(f.get('matchId')),'status':r.get('status') or '','homeScore':None,'awayScore':None,'capturedAt':STAMP})
-        if video_url(r):
-            x['videoUrl']=video_url(r)
-            f['videoUrl']=video_url(r)
+        new_video=unique_new_video(d,r,f,raw['rows'])
+        if new_video:
+            x['videoUrl']=new_video
+            f['videoUrl']=new_video
         if scores(r) and (FINAL.search(x['status']) or ACTIVE.search(x['status'])):x.update(homeScore=r['homeScore'],awayScore=r['awayScore'])
         prior=next((q for q in existing if q['leagueId']==lid and x['matchId'] and key(q.get('matchId'))==x['matchId']),None)
         if prior and not FINAL.search(x['status']):x={**x,'homeScore':prior['homeScore'],'awayScore':prior['awayScore'],'status':'FINAL'}
@@ -279,7 +315,8 @@ def merge_calendar(d,lid,raw,now):
         for field in ('iso','time','officialDate','officialTime','dateProvisional','timeProvisional','scheduleConfirmed','scheduleIssue'):
             if r.get('scheduleConfirmed') or not f.get('scheduleConfirmed'):
                 if field in r:x[field]=r[field]
-        if video_url(r):x['videoUrl']=video_url(r)
+        new_video=unique_new_video(d,r,f,incoming)
+        if new_video:x['videoUrl']=new_video
         if r.get('venue'):x['venue']=r['venue']
         if r.get('round'):x['round']=r['round']
         if r.get('status'):x['status']=r['status']

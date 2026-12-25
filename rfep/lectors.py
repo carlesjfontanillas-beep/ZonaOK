@@ -49,15 +49,40 @@ JS_CALENDAR = r"""(league) => {
     try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&
       /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}
   };
-  // Only an explicit, unique OK Liga TV player URL within this fixture.
+  // Match-specific public video links only; generic channels are not replays.
+  const allowedVideo=(raw,kind='')=>{
+    const v=C(raw);
+    if(kind==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(v))return 'https://www.youtube.com/watch?v='+v;
+    if(!/^https:\/\//i.test(v)||/[\s\\]/.test(v))return '';
+    try{
+      const u=new URL(v);
+      if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash||!/^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(v))return '';
+      const h=u.hostname,p=u.pathname,q=u.search;
+      // Exact observed providers and paths. No arbitrary redirects or channels.
+      if(/^(?:www\.)?okliga\.tv$/.test(h)&&/^\/player\/\d+$/.test(p)&&!q)return 'https://www.okliga.tv'+p;
+      if(h==='www.youtube.com'&&((p==='/watch'&&/^\?v=[A-Za-z0-9_-]{11}$/.test(q))||(/^\/live\/[A-Za-z0-9_-]{11}$/.test(p)&&!q)))return u.href;
+      if(q)return '';
+      if(h==='www.siroko.com'&&/^\/tv\/es\/video\/[a-z0-9-]+$/.test(p))return u.href;
+      if(h==='tiivii.tv'&&/^\/(?:player\/\d+|videodetail\/\d+(?:\/[a-z0-9-]+)?)$/.test(p))return u.href;
+      if(h==='laxarxames.cat'&&/^\/movie-details\/\d+$/.test(p))return u.href;
+      if(h==='www.esportplus.tv'&&/^\/stream\/\d+$/.test(p))return u.href;
+      if(h==='sites.google.com'&&/^\/view\/chp-tv\/player\/[^/]+$/.test(p)&&/^[\p{L}\p{N}-]+$/u.test(decodeURIComponent(p.split('/').pop())))return u.href;
+    }catch(_){}
+    return '';
+  };
   const videoFromFixture=el=>{
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
-      const videoId=C(node.getAttribute?.('data-video-url'));
-      if(C(node.getAttribute?.('data-video-type')).toLowerCase()==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(videoId))urls.add('https://www.youtube.com/watch?v='+videoId);
+      const raw=node.getAttribute?.('data-video-url'),kind=C(node.getAttribute?.('data-video-type')).toLowerCase();
+      if(raw&&['youtube','ott','enlace'].includes(kind)){
+        const url=allowedVideo(raw,kind);if(url)urls.add(url);
+      }
+      // Legacy explicit OTT links in fixture attributes remain supported.
       for(const attr of node.attributes||[]){
-        for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
-          try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
+        const v=allowedVideo(attr.value);
+        if(v&&v.startsWith('https://www.okliga.tv/player/'))urls.add(v);
+        for(const m of attr.value.matchAll(/(?:^|[\s"'(])(https:\/\/(?:www\.)?okliga\.tv\/player\/\d+)(?=$|[\s"')])/gi)){
+          const url=allowedVideo(m[1]);if(url)urls.add(url);
         }
       }
     }
@@ -186,15 +211,40 @@ JS_DIRECTE = r"""(territory) => {
   if(!root)return {rows:[],errors:['No apareix la secció En directe'],seasonText};
   if(!m||m[1]!=='2026'||m[2]!=='2027')return {rows:[],errors:['Temporada no verificada: '+seasonText],seasonText};
   const logo=side=>{const src=side?.querySelector('img[src]')?.getAttribute('src')||'';try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}};
-  // Only an explicit, unique OK Liga TV player URL within this fixture.
+  // Match-specific public video links only; generic channels are not replays.
+  const allowedVideo=(raw,kind='')=>{
+    const v=C(raw);
+    if(kind==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(v))return 'https://www.youtube.com/watch?v='+v;
+    if(!/^https:\/\//i.test(v)||/[\s\\]/.test(v))return '';
+    try{
+      const u=new URL(v);
+      if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash||!/^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(v))return '';
+      const h=u.hostname,p=u.pathname,q=u.search;
+      // Exact observed providers and paths. No arbitrary redirects or channels.
+      if(/^(?:www\.)?okliga\.tv$/.test(h)&&/^\/player\/\d+$/.test(p)&&!q)return 'https://www.okliga.tv'+p;
+      if(h==='www.youtube.com'&&((p==='/watch'&&/^\?v=[A-Za-z0-9_-]{11}$/.test(q))||(/^\/live\/[A-Za-z0-9_-]{11}$/.test(p)&&!q)))return u.href;
+      if(q)return '';
+      if(h==='www.siroko.com'&&/^\/tv\/es\/video\/[a-z0-9-]+$/.test(p))return u.href;
+      if(h==='tiivii.tv'&&/^\/(?:player\/\d+|videodetail\/\d+(?:\/[a-z0-9-]+)?)$/.test(p))return u.href;
+      if(h==='laxarxames.cat'&&/^\/movie-details\/\d+$/.test(p))return u.href;
+      if(h==='www.esportplus.tv'&&/^\/stream\/\d+$/.test(p))return u.href;
+      if(h==='sites.google.com'&&/^\/view\/chp-tv\/player\/[^/]+$/.test(p)&&/^[\p{L}\p{N}-]+$/u.test(decodeURIComponent(p.split('/').pop())))return u.href;
+    }catch(_){}
+    return '';
+  };
   const videoFromFixture=el=>{
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
-      const videoId=C(node.getAttribute?.('data-video-url'));
-      if(C(node.getAttribute?.('data-video-type')).toLowerCase()==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(videoId))urls.add('https://www.youtube.com/watch?v='+videoId);
+      const raw=node.getAttribute?.('data-video-url'),kind=C(node.getAttribute?.('data-video-type')).toLowerCase();
+      if(raw&&['youtube','ott','enlace'].includes(kind)){
+        const url=allowedVideo(raw,kind);if(url)urls.add(url);
+      }
+      // Legacy explicit OTT links in fixture attributes remain supported.
       for(const attr of node.attributes||[]){
-        for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
-          try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
+        const v=allowedVideo(attr.value);
+        if(v&&v.startsWith('https://www.okliga.tv/player/'))urls.add(v);
+        for(const m of attr.value.matchAll(/(?:^|[\s"'(])(https:\/\/(?:www\.)?okliga\.tv\/player\/\d+)(?=$|[\s"')])/gi)){
+          const url=allowedVideo(m[1]);if(url)urls.add(url);
         }
       }
     }
