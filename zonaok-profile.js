@@ -14,7 +14,7 @@
   partits:()=>svg('<rect x="8" y="6" width="48" height="52" rx="6" stroke="#fbc252" stroke-width="3"/><path d="M15 19l4 4 7-8M33 19h15" stroke="#9ab6cf" stroke-width="3"/><circle cx="20" cy="33" r="5" fill="#52cf85" stroke="none"/><path d="M33 33h15" stroke="#52cf85" stroke-width="3"/><circle cx="20" cy="47" r="5" stroke="#fbc252" stroke-width="2"/><path d="M20 43v4l3 2M33 47h15" stroke="#fbc252" stroke-width="2.5"/>','0 0 64 64'),
   jugadors:()=>svg('<circle cx="15" cy="12" r="7" stroke="#fbc252" stroke-width="2.5"/><path d="M3 36v-5q0-10 12-10t12 10v5" stroke="#fbc252" stroke-width="2.5"/><rect x="29" y="28" width="4" height="13" rx="1" fill="#9ab6cf" stroke="none"/><rect x="35" y="20" width="4" height="21" rx="1" fill="#9ab6cf" stroke="none"/><rect x="41" y="12" width="4" height="29" rx="1" fill="#fbc252" stroke="none"/>','0 0 48 48'),
   amistos:()=>svg('<path d="M12 5v14M5 12h14"/>'),
-  entrenament:()=>svg('<path d="M12 5v14M5 12h14"/>'),
+  entrenament:()=>svg('<path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/>'),
   torneigs:()=>svg('<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 4v5m-4 1h8"/>'),
   invitacio:()=>svg('<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>'),
   itinerari:()=>svg('<path d="M8 19 3 21V5l6-3 6 3 6-3v11M9 2v12M15 5v4"/><circle cx="10" cy="17" r="2"/><circle cx="20" cy="19" r="2"/><path d="M12 17h3a2 2 0 0 1 2 2h1"/>'),
@@ -32,7 +32,7 @@
   partits:'.zok-nav-fixed #zok-nav-resultats-7dies,.zok-nav-fixed [data-tab="resultats"]',
   jugadors:'.zok-nav-fixed #zok-nav-jugadors,.zok-nav-fixed [data-tab="players"]',
   amistos:'.zok-friendly-menu-actions [aria-label="Afegir partit amistós"]',
-  entrenament:'.zok-friendly-menu-actions [aria-label="Afegir entrenament"]',
+  entrenament:null,
   itinerari:'#zok-planning-open',
   preferencies:'#zok-planning-prefs',
   ajuda:'#zok-help-gallery-open'
@@ -42,10 +42,10 @@
   return select[key]?document.querySelector(select[key]):null;
  };
  const route=key=>{const u=new URL('index.html',location.href);u.searchParams.set('tab','home');u.searchParams.set('zokProfileShortcut',key);return u.href};
- const activate=key=>{const source=target(key);if(source&&!source.disabled){source.click();return true}return false};
+ const activate=key=>{if(key==='entrenament'){if(isHome()&&window.ZonaOKFriendlies?.openTrainingDirectory){window.ZonaOKFriendlies.openTrainingDirectory();return true}return false}const source=target(key);if(source&&!source.disabled){source.click();return true}return false};
  const pending=new URL(location.href).searchParams.get('zokProfileShortcut');
  if(isHome()&&Object.hasOwn(icons,pending||'')){
-  const launch=()=>{let remaining=30;const attempt=()=>{const source=target(pending);if(source&&!source.disabled){const u=new URL(location.href);u.searchParams.delete('zokProfileShortcut');history.replaceState(history.state,'',u.href);activate(pending)}else if(--remaining>0)setTimeout(attempt,100)};setTimeout(attempt,0)};
+  const launch=()=>{let remaining=30;const attempt=()=>{if(activate(pending)){const u=new URL(location.href);u.searchParams.delete('zokProfileShortcut');history.replaceState(history.state,'',u.href)}else if(--remaining>0)setTimeout(attempt,100)};setTimeout(attempt,0)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
  }
  let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,clubGrid,teamGrid,leagueGrid,consultGrid,heading;

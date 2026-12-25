@@ -83,10 +83,10 @@ function createEngine({storage,key=KEY,now=()=>Date.now()}={}){
   if(changed||needsSave)save();
   return changed;
  }
- function markSeen(k){
+ function markSeen(k,ids=null){
   if(!validScope(k))return false;read();
   const scope=state.scopes[k];if(!scope||!Object.keys(scope.pending||{}).length)return false;
-  scope.pending={};save();return true;
+  if(ids!==null){const wanted=new Set(ids);let changed=false;for(const id of Object.keys(scope.pending)){if(wanted.has(id)){delete scope.pending[id];changed=true}}if(!changed)return false;}else scope.pending={};save();return true;
  }
  function counts(){read();return Object.fromEntries(Object.entries(state.scopes).map(([k,v])=>[k,Object.keys(v.pending||{}).length]))}
  function total(){read();return new Set(Object.values(state.scopes).flatMap(x=>Object.keys(x.pending||{}))).size}
@@ -274,10 +274,13 @@ async function refresh(force=false){
  refreshRun=Promise.allSettled([hcRefresh(force),scoreRefresh('HE'),scoreRefresh('WS'),publicRefresh('amistos'),publicRefresh('entrenament'),tournamentsRefresh()]).finally(()=>{refreshRun=null;notify()});
  return refreshRun;
 }
-root.ZonaOKMenuNews={refresh,ingestHC,render,markSeen,counts:engine.counts,summaryCount:engine.total,setBaseCount};
+// The training badge is acknowledged by the actual rendered directory, not by navigation.
+function pendingTrainingIds(){return Object.keys(engine.read().scopes['shortcut:entrenament']?.pending||{}).filter(k=>k.startsWith('entrenament|')).map(k=>k.slice('entrenament|'.length))}
+function seeTrainings(ids){if(engine.markSeen('shortcut:entrenament',ids.map(id=>'entrenament|'+id)))notify()}
+root.ZonaOKMenuNews={refresh,ingestHC,render,markSeen,counts:engine.counts,summaryCount:engine.total,setBaseCount,pendingTrainingIds,seeTrainings};
 doc.addEventListener('click',e=>{
  const tile=e.target.closest?.('[data-zok-nav-order-id],[data-nav-order-id],[data-zok-shortcut],[data-zok-menu-order],[data-zok-menu-news-key]');
- if(tile&&!tile.disabled&&!e.defaultPrevented)markSeen(tile);
+ if(tile&&!tile.disabled&&!e.defaultPrevented&&elementKey(tile)!=='shortcut:entrenament')markSeen(tile);
  const summary=e.target.closest?.('.zok-profile>summary');if(summary)root.setTimeout(()=>{render();void refresh()},0);
 });
 root.addEventListener('storage',e=>{if(e.key===KEY||e.key===FAV){configure();notify()}});

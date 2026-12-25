@@ -1353,7 +1353,7 @@ async function eventMenu(kind,r,live=false,retry=false){
  if(kind==='friendly'&&!r.tournament?.pending&&rememberedPublisher()){
   void eventEditor(kind,r,live,true);return;
  }
- const token=++openingId,d=ensureDialog('',kind!=='training'), status=make('p','zok-friendly-status','Comprovant els permisos…');
+ const token=++openingId,d=ensureDialog('',kind!=='training'||!!trainingDirectory?.view.open), status=make('p','zok-friendly-status','Comprovant els permisos…');
  status.setAttribute('role','status');
  d.replaceChildren(titleBar(kind==='training'?'Opcions de l’entrenament':r.tournament?'Opcions del partit de torneig':'Opcions de l’amistós'),status);
  showEventDialog(d);
@@ -1656,7 +1656,7 @@ function trainingPhotoViewerStyle(){
  `;
  document.head.append(style);
 }
-function drawTraining(r,home=false){
+function drawTraining(r,home=false,directory=false){
  const shared=r.visibility==='public', card=make('article','zok-training-card');
  const meta=shared?publicTrainingMetadata.get(r.id):null, categoryLabel=meta?.categoryLabel||r.category;
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
@@ -1680,7 +1680,7 @@ function drawTraining(r,home=false){
  const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label',(r.invitation?'Opcions de la còpia: ':'Opcions de l’entrenament: ')+trainingLabel(r.type));edit.title='Opcions de l’entrenament';edit.onclick=()=>void eventMenu('training',r);
  top.append(edit);
  const row=make('div','zok-training-main'), info=make('div','zok-training-info');
- if(home){
+ if(home||directory){
   const icon=make('span','zok-training-drill');icon.setAttribute('aria-hidden','true');
   icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';info.append(icon);
   if(r.type==='Selecció espanyola'){
@@ -1700,7 +1700,7 @@ function drawTraining(r,home=false){
 
  }
  const typeLabel=make('strong','',trainingLabel(r.type));
- const personalNote=home?deviceTrainingNote(r.id):'';
+ const personalNote=home||directory?deviceTrainingNote(r.id):'';
  if(personalNote){
   const copy=make('div','zok-training-type-note');
   copy.append(typeLabel,make('p','zok-training-personal-note',personalNote));info.append(copy);
@@ -1905,6 +1905,7 @@ function paintPlayerMatches(host,v,rows,now){
 }
 let homeMatchFilter=null;
 function paint(){
+ renderTrainingDirectory();
  const state=read(),now=localNow(),w=week||range();
  const showOrganizer=showOrganizedEvents(root);
  let selected={};try{selected=JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')||{};}catch{}
@@ -2115,6 +2116,7 @@ function showEventDialog(d){
  if(d.open)return;
  const chrome=d.classList.contains('zok-inline-match-editor')&&tournamentChrome();
  if(!chrome){d.showModal();return;}
+ if(trainingDirectory?.view.open&&tournamentAppView?.view===trainingDirectory.view){tournamentAppView.showSubView(d);return;}
  if(tournamentMatchParent&&tournamentAppView?.view===tournamentMatchParent){tournamentAppView.showSubView(d);return;}
  tournamentAppView?.close(false);
  activateTournamentView(d,chrome);
@@ -2319,7 +2321,7 @@ function known(items,id,label,extra={}){
  return !id||items.some(x=>x.id===id)?items:[{id,label,...extra},...items];
 }
 function ensureDialog(mode='',inline=mode==='tournament'||mode==='friendly'){
- if(!dialog){dialog=make('dialog','zok-friendly-dialog');document.body.append(dialog);}
+ if(!dialog){dialog=make('dialog','zok-friendly-dialog');document.body.append(dialog);dialog.addEventListener('close',()=>requestAnimationFrame(()=>renderTrainingDirectory(true)));}
  if(dialog.open&&(dialog.classList.contains('zok-inline-match-editor')!==inline)&&tournamentChrome()){
   if(tournamentAppView?.view===dialog)tournamentAppView.close(false);
   else dialog.close();
@@ -3274,6 +3276,110 @@ async function openTraining(record=null,duplicate=false){
    d.replaceChildren(trainingTitle(),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’han pogut obrir les pistes.';}
 }
+
+// A real directory for the profile shortcut. Public browsing here is explicit;
+// agenda visibility still follows the saved training types. Private entries only
+// come from this device's existing private event store and accepted invitations.
+let trainingDirectory=null;
+function trainingDirectoryStyle(){
+ if(document.getElementById('zok-training-directory-css'))return;
+ const style=make('style');style.id='zok-training-directory-css';style.textContent=`
+ .zok-training-directory>.zok-friendly-title-bar{height:50px;min-height:50px;max-height:50px;padding:4px 7px;gap:7px;background:#163b55}
+ .zok-training-directory>.zok-friendly-title-bar>h2{font-size:18px;font-weight:800;flex:1}
+ .zok-training-directory .zok-directory-add,.zok-training-directory>.zok-friendly-title-bar>.zok-app-tournament-back{display:grid;place-items:center;box-sizing:border-box;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border:1px solid #d5ab59;border-radius:9px;color:#ffca66;background:#204969;font-size:26px;line-height:1}
+ .zok-training-directory>.zok-friendly-title-bar>.zok-app-tournament-back::before{display:none}
+ .zok-training-directory .zok-directory-add svg{width:24px;height:24px}
+ .zok-training-directory-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px;flex:none}
+ .zok-training-directory-filters select{box-sizing:border-box;width:100%;min-width:0;height:40px;font-size:14px!important;color:#edf6ff!important;background:#163b55!important;border:1px solid #668da9;border-radius:8px;padding:0 6px}.zok-training-directory-filters select option{background:#163b55;color:#edf6ff}
+ .zok-training-directory-list{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:0 7px 7px;display:flex;flex-direction:column;gap:7px}
+ .zok-training-directory-list h3,.zok-training-directory-list summary{margin:0;padding:7px;background:#163b55;border-radius:7px;color:#fbc252;font-size:16px;line-height:1.3;font-weight:800}
+ .zok-training-directory-list section,.zok-training-directory-list details[open]{display:flex;flex-direction:column;gap:7px;min-width:0}
+ .zok-training-directory-list details>article{margin-top:7px}
+ .zok-training-directory-list .zok-training-card{padding:9px;gap:7px;background:#d0f0e9;color:#12333d;min-width:0}
+ .zok-training-directory-list .zok-training-top{flex-wrap:wrap;gap:7px}
+ .zok-training-directory-list .zok-training-top time{flex:1 1 100%;order:3;white-space:normal;overflow:visible;font-size:14px}
+ .zok-training-directory-list :is(.zok-training-badge,.zok-training-scope,.zok-training-duration,.zok-training-info span,.zok-training-venue,.zok-training-venue strong,.zok-training-personal-note,.zok-training-actions a,.zok-training-actions button){font-size:14px!important}
+ .zok-training-directory-list .zok-training-edit{margin-left:auto;width:40px;height:40px;min-height:40px;font-size:20px}
+ .zok-training-directory-list .zok-training-info{align-items:center;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 7px;overflow-wrap:break-word}
+ .zok-training-directory-list .zok-training-info strong{font-size:16px!important;text-transform:uppercase;line-height:1.15}
+ .zok-training-directory-list .zok-training-info .zok-training-category-text{grid-column:2}
+ .zok-training-directory-list .zok-training-type-note p{margin:4px 0 0}
+ .zok-training-directory-list .zok-training-drill{grid-row:span 2;width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:8px}
+ .zok-training-directory-list .zok-training-drill svg,.zok-training-directory-list .zok-training-picture{width:100%;height:100%;max-width:44px;max-height:44px;object-fit:contain}
+ .zok-training-directory-list .zok-training-main{display:flex;flex-wrap:wrap;justify-content:space-between}
+ .zok-training-directory-list .zok-training-actions{display:flex;flex-wrap:wrap;gap:7px}
+ .zok-training-directory-list .zok-directory-new{border:2px solid #fbc252;box-shadow:0 0 0 1px #fbc25255}
+ .zok-training-directory-list .zok-directory-new-label{background:#fbc252;color:#182a36;border-radius:6px;padding:3px 6px;font-size:14px;font-weight:800}
+ .zok-training-directory-list .zok-directory-msg{font-size:14px;line-height:1.35;margin:7px 0;color:#e3edf8}
+ .zok-training-directory-list .zok-directory-more{font-size:14px;min-height:40px;border:1px solid #668da9;background:#163b55;color:#fbc252;border-radius:8px}
+ `;document.head.append(style);
+}
+function renderTrainingDirectory(force=false){
+ const state=trainingDirectory;if(!state?.view.open||state.view.inert)return;
+ const local=readTrainings(),news=root.ZonaOKMenuNews,pending=new Set(news?.pendingTrainingIds?.()||[]);
+ for(const id of pending)state.novel.add(id);
+ let selected={};try{selected=JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')||{}}catch{}
+ const ownRows=[...local.rows,...invitedRows('training')],publicRows=publicTrainings.filter(r=>!removedTraining.has(r.id));
+ let rows=withoutDuplicates(publicRows,ownRows,trainingKey).filter(r=>!removedTraining.has(r.id));
+ const mode=state.scope.value, type=state.type.value;
+ if(mode==='private')rows=rows.filter(r=>r.visibility!=='public');
+ else if(mode==='public')rows=rows.filter(r=>r.visibility==='public');
+ else if(mode==='favorites')rows=followedTrainingRows(publicRows,local.rows,invitedRows('training'),selected,removedTraining);
+ if(type)rows=rows.filter(r=>r.type===type);
+ const today=localNow().slice(0,10),novel=rows.filter(r=>r.visibility==='public'&&state.novel.has(r.id)).sort(order);
+ const next=rows.filter(r=>!novel.includes(r)&&r.date>=today).sort(order),past=rows.filter(r=>!novel.includes(r)&&r.date< today).sort((a,b)=>order(b,a));
+ const signature=JSON.stringify([rows,novel.map(r=>r.id),mode,type,local.error,state.loading,state.limits,state.pastOpen,today,rows.map(r=>publicTrainingMetadata.get(r.id)),rows.map(r=>deviceTrainingNote(r.id))]);
+ if(!force&&signature===state.signature)return;state.signature=signature;
+ const list=state.list,scroll=list.scrollTop,seen=[];
+ list.replaceChildren();
+ function cards(rows,host,key){
+   const cap=state.limits[key]||40;
+   for(const r of rows.slice(0,cap)){
+     const card=applyEntryColor(drawTraining(r,false,true),r);
+     if(key==='novel'){card.classList.add('zok-directory-new');card.querySelector('.zok-training-top').prepend(make('span','zok-directory-new-label','Nou'));if(pending.has(r.id))seen.push(r.id);}
+     host.append(card);
+   }
+   if(rows.length>cap){const more=button('Més entrenaments ('+(rows.length-cap)+')','zok-directory-more');more.onclick=()=>{state.limits[key]=cap+40;renderTrainingDirectory(true)};host.append(more);}
+ }
+ function section(rows,label,key){
+   if(!rows.length)return;
+   const box=make('section');box.append(make('h3','',label));cards(rows,box,key);list.append(box);
+ }
+ section(novel,'Novetats','novel');section(next,'Pròxims entrenaments','next');
+ if(past.length){const details=make('details');details.open=state.pastOpen;details.append(make('summary','','Passats ('+past.length+')'));if(details.open)cards(past,details,'past');details.addEventListener('toggle',()=>{if(!details.isConnected||state.pastOpen===details.open)return;state.pastOpen=details.open;renderTrainingDirectory(true)});list.append(details)}
+ if(local.error)list.append(make('p','zok-directory-msg',local.error));
+ if(state.loading)list.append(make('p','zok-directory-msg','Actualitzant els entrenaments públics…'));
+ else if(!rows.length)list.append(make('p','zok-directory-msg','No hi ha entrenaments en aquesta selecció.'));
+ list.scrollTop=scroll;
+ // Only acknowledge IDs that exist in the rendered public novelty section.
+ // Keep their gold highlight until this visit ends.
+ if(seen.length)news?.seeTrainings?.(seen);
+}
+function openTrainingDirectory(){
+ if(trainingDirectory?.view.open)return;
+ trainingDirectoryStyle();
+ const view=make('dialog','zok-app-tournament-panel zok-training-directory'),header=titleBar('ENTRENAMENTS',()=>view.close());
+ view.setAttribute('aria-label','Entrenaments');
+ const add=button('','zok-directory-add');add.title='Afegeix un entrenament';add.setAttribute('aria-label',add.title);
+ add.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+ add.onclick=()=>void openTraining();header.insertBefore(add,header.lastElementChild);
+ const filters=make('div','zok-training-directory-filters'),scope=make('select'),type=make('select');
+ scope.setAttribute('aria-label','Mostra entrenaments');type.setAttribute('aria-label','Tipus d’entrenament');
+ for(const [value,label] of [['all','Tots'],['favorites','Seguits'],['public','Públics'],['private','Privats']])scope.add(new Option(label,value));
+ type.add(new Option('Tots els tipus',''));for(const item of trainingTypeChoices())type.add(new Option(item.label,item.id));
+ for(const filter of [scope,type])filter.style.cssText='appearance:none!important;-webkit-appearance:none!important;background:#163b55!important;color:#edf6ff!important;border:1px solid #668da9!important;padding:0 25px 0 7px!important;background-image:linear-gradient(45deg,transparent 50%,#fbc252 50%),linear-gradient(135deg,#fbc252 50%,transparent 50%)!important;background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;font-size:14px!important';
+ filters.append(scope,type);const list=make('div','zok-training-directory-list');view.append(header,filters,list);document.body.append(view);
+ const state={view,scope,type,list,novel:new Set(),limits:{},pastOpen:false,loading:true};trainingDirectory=state;
+ for(const f of [scope,type])f.onchange=()=>{state.limits={};state.pastOpen=false;list.scrollTop=0;renderTrainingDirectory(true)};
+ const updated=()=>renderTrainingDirectory();
+ root.addEventListener('zonaok:menu-news-updated',updated);
+ view.addEventListener('close',()=>{root.removeEventListener('zonaok:menu-news-updated',updated);if(trainingDirectory===state)trainingDirectory=null;view.remove()},{once:true});
+ if(!root.ZonaOKAppDialogs.open(view))view.showModal();
+ renderTrainingDirectory(true);
+ void refreshPublic().finally(()=>{if(trainingDirectory===state){state.loading=false;renderTrainingDirectory(true)}});
+ void root.ZonaOKMenuNews?.refresh?.();
+}
+
 function maybeDraft(){
  const hash=root.location.hash;if(!hash.startsWith('#amistos=')||hash.length>2400)return;
  try{const fields=JSON.parse(decodeURIComponent(hash.slice(9)));void openEditor(cleanRow({...fields,homeScore:null,awayScore:null}),true);}
@@ -3423,7 +3529,7 @@ function friendlyKeeperLog(rows,members,scope,id,name,now){
  return entries;
 }
 root.ZonaOKFriendlies={
- publicPrograms,trainingTypeChoices,trainingFavoriteTypes,
+ publicPrograms,trainingTypeChoices,trainingFavoriteTypes,openTrainingDirectory,
  openDraftMatch:(record,save)=>openFriendlyLive(record,null,false,save),
  async keeperLog(members,scope,id,name){await refreshPublic();return friendlyKeeperLog(allMatchEntries(read().rows).filter(r=>r.tournament||!removedFriendly.has(r.id)),members,scope,id,name,localNow());},
  renderWeek(w,calendar,matchFilter=null){week=w;saveICS=calendar;homeMatchFilter=typeof matchFilter==='function'?matchFilter:null;paint();},
