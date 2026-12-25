@@ -114,7 +114,7 @@
 .zok-clubs .zok-club-teams-head::-webkit-details-marker{display:none}
 .zok-clubs .zok-club-teams-head::after{content:'';flex:0 0 12px;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:5px;margin-top:-5px}
 .zok-clubs .zok-club-teams[open]>.zok-club-teams-head::after{transform:rotate(225deg);margin-top:5px}
-.zok-clubs .zok-club-teams-list{padding:0 9px 10px;display:grid;gap:7px;min-width:0;font:400 14px/1.35 system-ui,sans-serif}
+.zok-clubs .zok-club-teams-list{padding:0 7px 7px;display:flex;flex-direction:column;gap:7px;min-width:0;font:400 14px/1.35 system-ui,sans-serif}
 .zok-clubs .zok-club-teams .zok-eq-muted{color:#b6d2e5;font-size:14px;line-height:1.3}
 .zok-clubs .zok-club-teams .zok-eq-category-heading{font-size:18px;font-weight:800;color:#ffcf73;margin:8px 0 5px;padding:0 0 6px;border-bottom:1px solid #5b7c93}
 .zok-clubs .zok-club-teams .zok-eq-subcategory-heading{font-size:15px;line-height:1.25;color:#c5dded;margin:7px 0 4px;font-weight:750}
@@ -125,3 +125,12 @@
 .zok-clubs .zok-club-teams .zok-eq-star{flex:0 0 44px;width:44px;color:#ffcf73;display:grid;place-items:center}
 .zok-clubs .zok-club-teams .zok-eq-crest{width:28px;height:28px;display:grid;place-items:center;flex:none}
 .zok-clubs .zok-club-teams .zok-eq-crest img{width:100%;height:100%;object-fit:contain}
+
+/* Compact club-specific list, independent of the full Equips page. */
+.zok-clubs .zok-club-teams-list .zok-eq-category-list,.zok-clubs .zok-club-teams-list .zok-eq-subcategory-list{display:flex;flex-direction:column;gap:4px;margin:0!important;padding:0!important;min-height:0!important;min-width:0;align-items:stretch}
+.zok-clubs .zok-club-teams-list .zok-eq-category-heading{margin:0!important;padding:0 0 3px;line-height:1.2}
+.zok-clubs .zok-club-teams-list .zok-eq-subcategory-heading{margin:0!important;line-height:1.2}
+.zok-clubs .zok-club-teams-list .zok-eq-teamline{margin:0!important;padding:0;gap:0;min-height:0}
+.zok-clubs .zok-club-teams-list .zok-eq-open{width:100%;min-height:40px;padding:4px 7px;line-height:1.2}
+.zok-clubs .zok-club-teams-list .zok-eq-crest{width:24px;height:24px}
+.zok-clubs .zok-club-teams-list .zok-eq-star{display:none!important}

@@ -133,7 +133,7 @@ function renderClubTeamBox(c){
  let loaded=false;
  const loadTeams=async()=>{
   if(loaded)return;loaded=true;host.textContent='Carregant equips…';
-  try{await import('./zonaok-equips.js?v=20261225-clubteams1');if(!window.ZonaOKClubTeams?.render)throw Error('catalog unavailable');if(host.isConnected&&!await window.ZonaOKClubTeams.render(host,c))loaded=false}
+  try{await import('./zonaok-equips.js?v=20261226-clubteams2');if(!window.ZonaOKClubTeams?.render)throw Error('catalog unavailable');if(host.isConnected&&!await window.ZonaOKClubTeams.render(host,c))loaded=false}
   catch(e){loaded=false;if(host.isConnected)host.textContent='No s’han pogut carregar els equips. Tanca i torna a obrir l’apartat.'}
  };
  box.addEventListener('toggle',()=>{

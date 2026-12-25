@@ -379,9 +379,9 @@ function availableClubOptions(){
 function matchesClubOption(option,query){
  return !query || (option.aliases||[norm(option.label)]).some(label=>query.split(/\s+/).every(word=>label.includes(word)));
 }
-function renderTeamGroups(b,visible,rerender,onOpen=t=>openTeam(t)){
+function renderTeamGroups(b,visible,rerender,onOpen=t=>openTeam(t),showFavorites=true){
  const cats=new Map(),order=['PREBENJAMI','BENJAMI','ALEVI','INFANTIL','JUVENIL','JUNIOR','FEM','NACIONAL CATALANA','SENIOR','VETERANS'];for(const t of visible){if(!cats.has(t.category))cats.set(t.category,new Map());const m=cats.get(t.category),s=[...t.subcategories][0]||t.category;if(!m.has(s))m.set(s,[]);m.get(s).push(t)}
- for(const [cat,subs] of [...cats].sort((a,b)=>(order.indexOf(a[0])<0?99:order.indexOf(a[0]))-(order.indexOf(b[0])<0?99:order.indexOf(b[0]))||a[0].localeCompare(b[0],'ca'))){const box=el('section','zok-eq-category-list');box.append(el('h3','zok-eq-category-heading',({PREBENJAMI:'PREBENJAMÍ',BENJAMI:'BENJAMÍ',ALEVI:'ALEVÍ',JUNIOR:'JÚNIOR',SENIOR:'SÈNIOR'})[cat]||cat));for(const [s,ts] of subs){const subbox=el('div','zok-eq-subcategory-list');subbox.append(el('h4','zok-eq-subcategory-heading',s+' · '+ts.length+(ts.length===1?' equip':' equips')));for(const t of ts.sort((a,b)=>a.name.localeCompare(b.name,'ca'))){const line=el('div','zok-eq-teamline'),go=button('',()=>onOpen(t),'zok-eq-open');go.append(crest(t),el('span','',(t.displayName||t.name)+' · '+t.federation));line.append(go,star('team',t,rerender));subbox.append(line)}box.append(subbox)}b.append(box)}
+ for(const [cat,subs] of [...cats].sort((a,b)=>(order.indexOf(a[0])<0?99:order.indexOf(a[0]))-(order.indexOf(b[0])<0?99:order.indexOf(b[0]))||a[0].localeCompare(b[0],'ca'))){const box=el('section','zok-eq-category-list');box.append(el('h3','zok-eq-category-heading',({PREBENJAMI:'PREBENJAMÍ',BENJAMI:'BENJAMÍ',ALEVI:'ALEVÍ',JUNIOR:'JÚNIOR',SENIOR:'SÈNIOR'})[cat]||cat));for(const [s,ts] of subs){const subbox=el('div','zok-eq-subcategory-list');subbox.append(el('h4','zok-eq-subcategory-heading',s+' · '+ts.length+(ts.length===1?' equip':' equips')));for(const t of ts.sort((a,b)=>a.name.localeCompare(b.name,'ca'))){const line=el('div','zok-eq-teamline'),go=button('',()=>onOpen(t),'zok-eq-open');go.append(crest(t),el('span','',(t.displayName||t.name)+' · '+t.federation));line.append(go);if(showFavorites)line.append(star('team',t,rerender));subbox.append(line)}box.append(subbox)}b.append(box)}
 }
 function renderList(){if(!listBody)return;const b=listBody,preferredScroll=b.querySelector('.zok-eq-quick')?.scrollLeft||0;b.replaceChildren();const tabs=el('div','zok-eq-tabs');tabs.append(button('★ Favorits',()=>{favFilter=true;clubFilter='';catFilter='';renderList()},favFilter?'active':''),button('Tots els equips',()=>{favFilter=false;renderList()},!favFilter?'active':''));b.append(tabs);
  const filt=el('div','zok-eq-filters'),options=availableClubOptions();
@@ -440,7 +440,7 @@ window.ZonaOKClubTeams={
     host.append(el('div','zok-eq-muted zok-club-team-count',visible.length+' equips · '+season));
     renderTeamGroups(host,visible,rerender,t=>{
      const u=new URL('index.html',location.href);u.searchParams.set('tab','equips');u.searchParams.set('zokTeamKey',t.key);u.searchParams.set('zokClubReturn',club.id);location.href=u.href;
-    });
+    },false);
     if(!visible.length)host.append(el('p','zok-eq-muted','No hi ha equips disponibles per a aquest club.'));
     if(failures.length)host.append(el('p','zok-eq-muted','Cobertura parcial de les dades.'));
    };
@@ -454,7 +454,7 @@ function openClubTeamRoute(){
  const q=new URLSearchParams(location.search),key=q.get('zokTeamKey'),clubId=q.get('zokClubReturn');if(!key)return;
  clubTeamRouteConsumed=true;
  const t=teams.get(key);if(!t){if(listBody)listBody.prepend(el('p','zok-eq-muted','L’equip no és disponible en les dades actuals.'));return;}
- const returnClub=/^[A-Za-z0-9._:-]{1,120}$/.test(clubId||'')?()=>{const u=new URL('clubs.html?v=20261225-clubs7',location.href);u.searchParams.set('club',clubId);u.searchParams.set('teams','1');location.href=u.href}:null;
+ const returnClub=/^[A-Za-z0-9._:-]{1,120}$/.test(clubId||'')?()=>{const u=new URL('clubs.html?v=20261226-clubs8',location.href);u.searchParams.set('club',clubId);u.searchParams.set('teams','1');location.href=u.href}:null;
  openTeam(t,teamScreen('FITXA DE L’EQUIP',document.activeElement,returnClub));
 }
 
