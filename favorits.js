@@ -575,40 +575,58 @@
     }).catch(()=>{programCatalogFailed=true;}).finally(()=>{programRequest=null;showPrograms();});
     return programRequest;
   }
+  const openTrainingTypes=new Set();
   function showTrainingTypes(){
     const section=document.createElement('section'), heading=document.createElement('h2'), count=document.createElement('small'),list=document.createElement('div');
     section.className='zok-favorite-group';section.id='zok-training-favorites';
-    heading.textContent='Entrenaments';heading.append(count);
-    list.className='zok-favorite-list';
-    const choices=trainingTypes(), marked=new Set(trainingSelection(selected).filter(id=>choices.some(c=>c.id===id))), checks=new Map();
-    const allRow=document.createElement('label'), all=document.createElement('input'), allLabel=document.createElement('span');
-    allRow.className='zok-favorite-option';all.type='checkbox';all.id='zok-training-favorites-all';
-    allLabel.className='zok-favorite-option-label';allLabel.textContent='Tots els entrenaments';allLabel.style.fontWeight='700';
-    allRow.append(all,allLabel);
-    const sync=()=>{
-      count.textContent=marked.size+' / '+choices.length;
-      all.checked=choices.length>0&&marked.size===choices.length;
-      all.indeterminate=marked.size>0&&marked.size<choices.length;
-      all.disabled=!choices.length;
-      for(const [id,input] of checks)input.checked=marked.has(id);
+    heading.textContent='Entrenaments';heading.append(count);list.className='zok-favorite-list';
+    const choices=trainingTypes(), categories=window.ZonaOKFriendlies?.trainingCategoryChoices?.()||[], marked=new Set(trainingSelection(selected)), checks=new Map();
+    const makeCheck=(label,id)=>{
+      const row=document.createElement('label'),input=document.createElement('input'),name=document.createElement('span');
+      row.className='zok-favorite-option';input.type='checkbox';input.dataset.trainingChoice=id;
+      name.className='zok-favorite-option-label';name.textContent=label;row.append(input,name);
+      return {row,input,name};
     };
-    const commit=()=>{selected.trainingTypes=choices.filter(t=>marked.has(t.id)).map(t=>t.id);sync();save();};
-    all.addEventListener('change',()=>{
-      const checked=all.checked;marked.clear();if(checked)for(const choice of choices)marked.add(choice.id);
-      commit();
-    });
-    const info=document.createElement('p');info.className='zok-favorite-empty';
-    info.textContent='Escull els tipus d’entrenament públics que vols veure a Inici. Els teus entrenaments privats i compartits amb tu es mantenen.';
-    list.append(info,allRow);
+    const allCheck=makeCheck('Tots els entrenaments','all'),all=allCheck.input;
+    all.id='zok-training-favorites-all';allCheck.name.style.fontWeight='700';
+    list.append(allCheck.row);
+    const key=(type,id)=>type+'|'+id;
+    const groupKeys=type=>categories.map(c=>key(type,c.id));
+    const resetType=type=>{marked.delete(type);for(const k of groupKeys(type))marked.delete(k);};
+    const sync=()=>{
+      let any=0,whole=0;
+      for(const [type,{input,children,status}] of checks){
+        const full=marked.has(type),num=groupKeys(type).filter(k=>marked.has(k)).length;
+        if(full||num)any++;if(full)whole++;
+        input.checked=full;input.indeterminate=!full&&num>0;
+        status.textContent=full?'Totes':num?num+'/'+categories.length:'';
+        for(const [id,child] of children)child.checked=full||marked.has(key(type,id));
+      }
+      count.textContent=any+' / '+choices.length;all.checked=choices.length>0&&whole===choices.length;
+      all.indeterminate=any>0&&!all.checked;all.disabled=!choices.length;
+    };
+    const commit=()=>{selected.trainingTypes=trainingSelection({trainingTypes:[...marked]});sync();save();};
+    all.addEventListener('change',()=>{marked.clear();if(all.checked)for(const choice of choices)marked.add(choice.id);commit();});
     for(const choice of choices){
-      const row=document.createElement('label'),input=document.createElement('input'),label=document.createElement('span');
-      row.className='zok-favorite-option';input.type='checkbox';checks.set(choice.id,input);
-      label.className='zok-favorite-option-label';label.textContent=choice.label;
-      input.addEventListener('change',()=>{
-        if(input.checked)marked.add(choice.id);else marked.delete(choice.id);
-        commit();
-      });
-      row.append(input,label);list.append(row);
+      const type=choice.id,parent=makeCheck(choice.label,type),wrap=document.createElement('div'),line=document.createElement('div'),expand=document.createElement('button'),status=document.createElement('small'),body=document.createElement('div'),children=new Map();
+      wrap.className='zok-training-favorite-type';line.className='zok-training-favorite-line';body.className='zok-training-favorite-categories';
+      expand.type='button';expand.className='zok-training-favorite-expand';expand.setAttribute('aria-label','Categories · '+choice.label);
+      const caret=document.createElement('span');caret.setAttribute('aria-hidden','true');expand.append(status,caret);
+      const display=()=>{const open=openTrainingTypes.has(type);body.hidden=!open;expand.setAttribute('aria-expanded',String(open));caret.textContent=open?'⌃':'⌄';};
+      expand.addEventListener('click',()=>{if(openTrainingTypes.has(type))openTrainingTypes.delete(type);else openTrainingTypes.add(type);display();});
+      parent.input.addEventListener('change',()=>{resetType(type);if(parent.input.checked)marked.add(type);commit();});
+      for(const c of categories){
+        const child=makeCheck(c.label,key(type,c.id));children.set(c.id,child.input);
+        child.input.setAttribute('aria-label',choice.label+' · '+c.label);
+        child.input.addEventListener('change',()=>{
+          if(marked.has(type)){marked.delete(type);for(const k of groupKeys(type))marked.add(k);}
+          const k=key(type,c.id);if(child.input.checked)marked.add(k);else marked.delete(k);
+          if(groupKeys(type).every(k=>marked.has(k))){resetType(type);marked.add(type);}
+          commit();
+        });body.append(child.row);
+      }
+      checks.set(type,{input:parent.input,children,status});
+      line.append(parent.row,expand);wrap.append(line,body);list.append(wrap);display();
     }
     sync();section.append(heading,list);return section;
   }

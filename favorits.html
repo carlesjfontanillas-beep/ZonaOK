@@ -8,7 +8,7 @@
   <title>Favorits · ZonaOK</title>
   <link rel="stylesheet" href="style.css?v=20261222-capcaleres-40-30-18">
   <link rel="stylesheet" href="favorits.css?v=20261224-favorits-nets1">
-  <script>window.ZonaOKPlayersLazy=true;window.ZonaOKDeferFavoritesPlayers=true;</script><script defer data-zok-catalog-only src="zonaok-amistosos.js?v=20261225-fcp-training1"></script><script defer src="favorits.js?v=20261224-favorits-quickpick2"></script>
+  <script>window.ZonaOKPlayersLazy=true;window.ZonaOKDeferFavoritesPlayers=true;</script><script defer data-zok-catalog-only src="zonaok-amistosos.js?v=20261225-training-maps1"></script><script defer src="favorits.js?v=20261225-training-cats1"></script>
   <link rel="stylesheet" href="jugadors.css?v=20261125-selector1">
   <script defer src="jugadors-dades-prova.js?v=20261125-cerca-nav2"></script>
   <script defer src="jugadors-data.js?v=20261221-favorits-cataleg2"></script>
@@ -145,6 +145,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <style id="zok-favorites-accordion">
     /* Blocs de Favorits: capçalera sempre accessible, alçada disponible entre les barres. */
     .zok-favorite-program-list{display:grid;gap:6px;min-width:0}
+    .zok-training-favorite-line{display:flex;align-items:center;min-width:0;padding-inline-end:7px;border-bottom:1px solid #8cc5e722}
+    .zok-training-favorite-line>.zok-favorite-option{flex:1;min-width:0;border-bottom:0}
+    .zok-training-favorite-expand{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;min-width:40px;min-height:40px;border:0;background:transparent;color:#fbc252;font-size:20px;cursor:pointer}
+    .zok-training-favorite-expand small{font-size:14px;color:#ffdc91}
+    .zok-training-favorite-expand small:empty{display:none}
+    .zok-training-favorite-categories[hidden]{display:none!important}
+    .zok-training-favorite-categories{padding-inline-start:18px;background:#102e47}
+    .zok-training-favorite-categories .zok-favorite-option{font-size:14px;min-height:40px}
+
     .zok-favorite-program{border:1px solid #456b83;border-inline-start:3px solid #e5b34d;border-radius:9px;padding:6px 9px}
     .zok-favorite-program[data-program-kind="ok3x3"]{border-inline-start-color:#f39142}
     .zok-favorite-program summary{cursor:pointer;min-height:32px;line-height:1.35;padding:5px 0;overflow-wrap:anywhere}
