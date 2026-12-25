@@ -98,7 +98,7 @@ function addField(dl,label,value,href){
  d.append(dt,dd);dl.append(d);return true;
 }
 const CLUB_ICONS={
- map:'<path d="M12 22c3-4 7-8 7-13a7 7 0 0 0-14 0c0 5 4 9 7 13Z"/><circle cx="12" cy="9" r="2.5"/>',
+ map:'<path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13z M12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/>',
  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
  registry:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16v-1a3 3 0 0 1 6 0v1M14 9h4M14 13h4"/>',
  federation:'<circle cx="12" cy="12" r="9"/><path d="M7 16 15 6M16 16 8 6M6.5 18h4m3 0h4"/>',
@@ -115,6 +115,17 @@ function iconAction(kind,label,href,onClick){
  e.title=label;e.setAttribute('aria-label',label);e.append(iconGraphic(kind));return e
 }
 function appendIcon(parent,kind,label,href,action){const e=iconAction(kind,label,href,action);if(e)parent.append(e);return e}
+// Official marks as used by the federations' own web sites. The HC/HE
+// images are also used by the existing ZonaOK training editor.
+const CLUB_FED_LINKS={
+ HC:{label:'Directori oficial FECAPA',short:'FCP',url:'https://www.fcpatinatge.cat/oac/directori-de-clubs/',logo:'https://www.fcpatinatge.cat/wp-content/uploads/2024/10/cropped-logo-footer-192x192.png'},
+ HE:{label:'Hoquei patins · RFEP',short:'RFEP',url:'https://www.hockeypatines.fep.es/',logo:'https://fep.es/img/logo-rfep.png'},
+ WS:{label:'World Skate Europe · Rink Hockey',short:'WSE',url:'https://europe.worldskate.org/rink-hockey/',logo:'https://europe.worldskate.org/wp-content/uploads/WSE_Brand_Logo_240-150x150.png'}
+};
+function appendFederationLogo(parent,fed){
+ const conf=CLUB_FED_LINKS[fed];if(!conf)return;
+ const e=make('a','clubs-icon-action clubs-federation-logo'),im=make('img');e.href=conf.url;e.target='_blank';e.rel='noopener noreferrer';e.title=conf.label;e.setAttribute('aria-label',conf.label);im.src=conf.logo;im.alt='';im.decoding='async';im.addEventListener('error',()=>{e.replaceChildren(make('span','clubs-federation-fallback',conf.short))},{once:true});e.append(im);parent.append(e)
+}
 function renderDetail(c){
  detail.replaceChildren();
  const top=make('div','clubs-detail-top'),identity=make('div'),h2=make('h2','',c.name);
@@ -136,9 +147,10 @@ function renderDetail(c){
  venues.append(make('h3','',count===1?'PISTA':count?'PISTES ('+count+')':'PISTES'));
  for(const v of c.venues){
   const card=make('article','clubs-venue'),heading=make('div','clubs-venue-title');heading.append(make('h4','',v.name));appendIcon(heading,'map','Obre la pista a Google Maps',coordinateLink(v));card.append(heading);
-  const place=[str(v.venueAddress||v.address),str(v.venueLocation||v.location)].filter(Boolean);
+  const address=str(v.venueAddress||v.address),town=str(v.venueLocation||v.location);
+  const place=[address,town&&(!address||!normalize(address).includes(normalize(town)))?town:''].filter(Boolean);
   if(place.length)card.append(make('p','',place.join(' · ')));
-  if(/puntual|alternativa/i.test(str(v.locationType)))card.append(make('p','',v.locationType));
+  if(/altra població|alternativa/i.test(str(v.locationType)))card.append(make('p','',v.locationType));
   if(!hasCoords(v))card.append(make('p','','Ubicació exacta pendent de confirmar.'));
   venues.append(card);
  }
@@ -151,12 +163,12 @@ function renderDetail(c){
   if(source&&!sources.has(source))sources.set(source,field==='phone'?'Font del telèfon':field==='email'?'Font del correu':'Font del web');
  }
  for(const v of c.venues){const source=httpURL(v.pinSource||v.coordinateSource||v.source);if(source&&!sources.has(source))sources.set(source,'Font de la pista · '+v.name)}
- const known=c.venues.filter(hasCoords);
- if(known.length===1)appendIcon(icons,'map','Obre la pista a Google Maps',coordinateLink(known[0]));else if(count)appendIcon(icons,'map','Mostra les pistes',null,()=>venues.scrollIntoView({block:'start',behavior:'smooth'}));
  const firstWeb=c.records.find(r=>httpURL(r.website))?.website;
  appendIcon(icons,'web','Web del club',firstWeb);
- if(c.locationSource)appendIcon(icons,'registry','Registre del club',c.locationSource);
- if(c.federations.includes('HC'))appendIcon(icons,'federation','Directori oficial FECAPA','https://www.fcpatinatge.cat/oac/directori-de-clubs/');
+ // Do not display the old registry button. Keep the provenance available in the
+ // compact sources disclosure, which stays closed until explicitly opened.
+ if(c.locationSource&&!sources.has(c.locationSource))sources.set(c.locationSource,'Registre d’entitats · font de la ubicació');
+ for(const fed of FEDS.filter(f=>c.federations.includes(f)))appendFederationLogo(icons,fed);
  const hasGencat=c.records.some(r=>[r.contactSource,r.locationSource,r.pinSource,r.coordinateSource].some(v=>String(v).includes('transparenciacatalunya.cat')))||c.venues.some(v=>[v.pinSource,v.coordinateSource,v.source].some(x=>String(x).includes('transparenciacatalunya.cat')));
  const osm=c.venues.some(v=>String(v.coordinateSource||v.pinSource||v.source).includes('openstreetmap.org'));
  if(sources.size||hasGencat||osm){
@@ -183,11 +195,16 @@ function openClub(c,fromHistory=false){
  window.scrollTo({top:0,behavior:'auto'});back.focus({preventScroll:true});
 }
 function showOverview(){
- selected=null;openedFromList=false;detail.hidden=true;overview.hidden=false;back.hidden=true;title.textContent='CLUBS';
+ selected=null;openedFromList=false;detail.hidden=true;overview.hidden=false;back.hidden=false;title.textContent='CLUBS';
  setView(view);requestAnimationFrame(()=>window.scrollTo({top:gridScroll,behavior:'auto'}));
 }
 function closeClub(){
- if(!selected)return;
+ if(!selected){
+  // Return to the app page that opened the directory; a direct link has a
+  // safe Home fallback instead of leaving ZonaOK.
+  try{const from=new URL(document.referrer);const here=new URL(location.href);if(history.length>1&&from.origin===here.origin&&from.pathname.startsWith(here.pathname.slice(0,here.pathname.lastIndexOf('/')+1))&&!from.pathname.endsWith('/clubs.html')){history.back();return}}catch{}
+  location.href=new URL('index.html',location.href).href;return;
+ }
  if(openedFromList&&history.state?.zokClubDetail===selected.id){history.back();return}
  setQueryClub(null,true);showOverview();
 }
@@ -278,11 +295,31 @@ window.addEventListener('zonaok:federacio-canvi',()=>{const fed=getScope();if(fe
 window.addEventListener('resize',()=>{if(map&&view==='map'&&!selected)map.invalidateSize({pan:false,animate:false})});
 async function load(){
  try{
-  const r=await fetch('zonaok-clubs.json?v=20261225-clubs5');if(!r.ok)throw new Error('HTTP '+r.status);
+  const r=await fetch('zonaok-clubs.json?v=20261225-clubs6');if(!r.ok)throw new Error('HTTP '+r.status);
   const packet=await r.json();if(packet.schema!=='zonaok-clubs-v1')throw new Error('Invalid club catalog');
   const keys=new Set();const raw=validRows(packet.clubs).filter(c=>{const key=c.federation+':'+c.id;if(keys.has(key))return false;keys.add(key);return true});clubs=aggregate(raw);
   renderGrid();routeDetail();
  }catch(e){loadError=true;renderGrid()}
 }
+
+// The same native shared dock renderer as the other information pages.
+function mountClubNav(){
+ const nav=document.querySelector('.zok-bottom-nav'),host=document.getElementById('zok-nav-favorites'),shared=window.ZonaOKSharedNav;
+ if(!nav||!host||!shared)return;
+ const render=()=>shared.render(host);
+ render();void shared.loadLogos(true).then(render).catch(()=>{});
+ window.addEventListener('zonaok:federacio-dades',render);
+ window.addEventListener('zonaok:favorites-updated',render);
+ window.addEventListener('pageshow',render);
+ window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1'||e.key==='ZONAOK_NAV_ORDER_V1')render()});
+ nav.addEventListener('click',e=>{
+  const b=e.target.closest?.('button[data-tab],button[data-destination]');
+  if(!b||e.defaultPrevented)return;
+  const tab=b.dataset.destination||b.dataset.tab;
+  const u=new URL('index.html',location.href);if(tab&&tab!=='home')u.searchParams.set('tab',tab);location.href=u.href;
+ });
+}
+mountClubNav();
+
 load();
 })();
