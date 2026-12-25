@@ -154,7 +154,7 @@ function publicEvents(worker,legacy,kind){
   if(kind==='amistos'&&(!r.home?.name||!r.away?.name||r.tournament||/^(?:torneig-|amistos-horta-)/i.test(r.id)))continue;
   if(kind==='entrenament'&&(!r.type||!r.venue))continue;
   const a=alias(r);if(aliases.has(a))continue;
-  ids.add(r.id);aliases.add(a);out.push({id:r.id,fp:'published',at:0,date:r.date,alias:a,scopes:['shortcut:'+kind]});
+  ids.add(r.id);aliases.add(a);out.push({id:r.id,fp:'published',at:0,date:r.date,alias:a,scopes:kind==='entrenament'&&legacy.officialMetadata?.[r.id]?.historical===true?[]:['shortcut:'+kind]});
  }
  return out;
 }

@@ -8,6 +8,13 @@ const TRAIN_TYPES=['Club o equip','Selecció catalana','Selecció espanyola','Se
 const TRAIN_LABELS={'Selecció catalana':'FECAPA - Selecció Catalana','Selecció espanyola':'RFEP - Selecció Espanyola','Selecció territorial':'FECAPA - Selecció territorial'};
 const trainingLabel=type=>Object.hasOwn(TRAIN_LABELS,type)?TRAIN_LABELS[type]:type;
 const publicTrainingMetadata=new Map();
+function trainingOfficialMeta(r){
+ if(r?.visibility!=='public')return null;
+ const m=publicTrainingMetadata.get(r.id);
+ return m&&(!m.date||(m.date===r.date&&m.time===r.time&&m.venue===r.venue))?m:null;
+}
+const officialTrainingDuration=r=>r.durationMinutes??trainingOfficialMeta(r)?.durationMinutes??null;
+const officialTrainingLabel=r=>trainingOfficialMeta(r)?.area||trainingLabel(r.type);
 const trainingTypeChoices=()=>TRAIN_TYPES.map(id=>({id,label:trainingLabel(id)}));
 const trainingFavoriteTypes=state=>TRAIN_TYPES.filter(type=>Array.isArray(state?.trainingTypes)&&state.trainingTypes.includes(type));
 // Favorites are a display preference, not a permission grant. The public catalogue
@@ -855,12 +862,12 @@ function entryCalendar(r,kind,now=new Date()){
    const actual=new Date(wanted-offset(near));
    if(fmt.format(actual)!==row.date+' '+row.time)throw Error('Aquesta hora no existeix pel canvi d’hora. Tria’n una altra.');
    start='DTSTART:'+compact(actual);
-   const minutes=row.durationMinutes??(kind==='friendly'?120:null);
+   const minutes=kind==='training'?officialTrainingDuration(r):(row.durationMinutes??120);
    if(minutes)end='DTEND:'+compact(new Date(actual.getTime()+minutes*60000));
  }
  const label=kind==='training'?'entrenament':'amistos';
  const pending=kind==='training'&&r.visibility==='public'&&row.allDay&&publicTrainingMetadata.get(row.id)?.timePending===true;
- const title=kind==='training'?'Entrenament · '+trainingLabel(row.type)+(pending?' · Hora pendent':''):'Amistós · '+row.home.name+' – '+row.away.name;
+ const title=kind==='training'?'Entrenament · '+officialTrainingLabel(r)+(pending?' · Hora pendent':''):'Amistós · '+row.home.name+' – '+row.away.name;
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Agenda//CA','CALSCALE:GREGORIAN','BEGIN:VEVENT',
   'UID:zonaok-'+label+'-'+row.id+'@zonaok.local','DTSTAMP:'+compact(now),start,...(end?[end]:[]),'SUMMARY:'+esc(title),
   'LOCATION:'+esc(row.venue),...(pending?['STATUS:TENTATIVE','TRANSP:TRANSPARENT']:[]),...(row.category?['DESCRIPTION:'+esc('Categoria: '+row.category+(pending?' · Hora pendent de confirmar':''))]:[]),'END:VEVENT','END:VCALENDAR'];
@@ -1658,16 +1665,16 @@ function trainingPhotoViewerStyle(){
 }
 function drawTraining(r,home=false,directory=false){
  const shared=r.visibility==='public', card=make('article','zok-training-card');
- const meta=shared?publicTrainingMetadata.get(r.id):null, categoryLabel=meta?.categoryLabel||r.category;
+ const meta=trainingOfficialMeta(r), categoryLabel=meta?.categoryLabel||r.category, minutes=officialTrainingDuration(r), eventName=officialTrainingLabel(r);
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
- card.dataset.zokPlanning=JSON.stringify({id:'training:'+r.id,date:r.date,time:r.time,title:trainingLabel(r.type),category:r.category,venue:r.venue,duration:r.durationMinutes,kind:'training'});
+ card.dataset.zokPlanning=JSON.stringify({id:'training:'+r.id,date:r.date,time:r.time,title:eventName,category:categoryLabel,venue:r.venue,duration:minutes,kind:'training'});
  const top=make('div','zok-training-top'),badge=make('strong','zok-training-badge','Entrenament'),scope=make('small','zok-training-scope',shared?'Públic':'Privat');
  const day=new Date(r.date+'T12:00:00Z'),hour=r.allDay?(meta?.timePending?'Hora pendent':'Tot el dia'):r.time+' h',time=make('time','',longDate.format(day)+' · '+hour);
  if(home){
   card.classList.add('zok-training-home');
   const short=make('span','zok-training-day',shortDay.format(day)),full=make('span','zok-training-day-long',longDate.format(day)),clock=make('strong','zok-training-clock',r.allDay?hour:r.time);
   time.classList.add('zok-training-when');time.dateTime=r.allDay?r.date:r.date+'T'+r.time;time.title=longDate.format(day)+' · '+hour;time.replaceChildren(short,full,clock);root.ZonaOKHomeEntryDate?.(time,r.date);
-  const duration=homeDuration(r.durationMinutes);if(duration)time.append(duration);
+  const duration=homeDuration(minutes);if(duration)time.append(duration);
   top.append(badge);
   if(r.category){
    card.classList.add('zok-training-has-category');
@@ -1683,8 +1690,8 @@ function drawTraining(r,home=false,directory=false){
  if(home||directory){
   const icon=make('span','zok-training-drill');icon.setAttribute('aria-hidden','true');
   icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';info.append(icon);
-  if(r.type==='Selecció espanyola'){
-    const logo=make('img','zok-training-picture');logo.alt='RFEP';logo.decoding='async';logo.src='https://fep.es/img/logo-rfep.png';
+  if(r.type==='Selecció espanyola'||r.type==='Selecció catalana'||r.type==='Selecció territorial'||meta?.area?.startsWith('ARC ')){
+    const logo=make('img','zok-training-picture');logo.alt=r.type==='Selecció espanyola'?'RFEP':'FECAPA';logo.decoding='async';logo.src=r.type==='Selecció espanyola'?'https://fep.es/img/logo-rfep.png':'https://www.fcpatinatge.cat/wp-content/uploads/2024/10/cropped-logo-footer-192x192.png';
     logo.style.objectFit='contain';logo.style.width='100%';logo.style.height='100%';
     logo.addEventListener('load',()=>{if(card.isConnected&&!icon.classList.contains('zok-training-has-photo')){icon.removeAttribute('aria-hidden');icon.classList.add('zok-training-has-photo');icon.replaceChildren(logo)}},{once:true});
   }
@@ -1699,7 +1706,7 @@ function drawTraining(r,home=false,directory=false){
   }).catch(()=>{});
 
  }
- const typeLabel=make('strong','',trainingLabel(r.type));
+ const typeLabel=make('strong','',eventName);
  const personalNote=home||directory?deviceTrainingNote(r.id):'';
  if(personalNote){
   const copy=make('div','zok-training-type-note');
@@ -1707,8 +1714,8 @@ function drawTraining(r,home=false,directory=false){
  }else info.append(typeLabel);
  if(categoryLabel)info.append(make('span','zok-training-category-text',categoryLabel));
  row.append(info);
- if(r.durationMinutes&&!home){
-  const duration=durationLabel(r.durationMinutes).replace(' h','h');
+ if(minutes&&!home){
+  const duration=durationLabel(minutes).replace(' h','h');
   const chip=make('span','zok-training-duration','Durada: '+duration);
   row.append(chip);
  }
@@ -1716,7 +1723,8 @@ function drawTraining(r,home=false,directory=false){
  const actions=make('div','match-actions zok-training-actions'),maps=make('a','light','↗ Google Maps'),calendar=button('▦ Calendari','zok-calendar-btn');
  maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';
  maps.setAttribute('aria-label','Google Maps: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+trainingLabel(r.type));
- calendar.onclick=()=>downloadEntryCalendar(r,'training');actions.append(maps,calendar);
+ calendar.onclick=()=>downloadEntryCalendar(r,'training');if(!meta?.venuePending)actions.append(maps);actions.append(calendar);
+ if(directory&&meta?.source){const source=make('a','light','Circular');source.href=meta.source;source.target='_blank';source.rel='noopener';source.setAttribute('aria-label','Consulta la circular oficial');actions.append(source);}
  card.append(top);if(home)card.append(time);card.append(row,venue);
  card.append(actions);return card;
 }
@@ -1838,7 +1846,7 @@ async function refreshPublic(){
    Promise.any([fetchPacket(friendlyReadUrl,decode,true),fetchPacket(friendlyWriteUrl,decode,true)]).then(p=>{if(fRevision===friendlyRevision){uploadedFriendlies=p.rows;publicFriendlyDetail=p.publicDetail;for(const id of p.removed)removedFriendly.add(id);}})
  ];
  if(homeHost)reads.push(
-   fetchPacket(TRAIN_PUBLIC,decodeTraining).then(p=>{legacyTrainings=p.rows;publicTrainingMetadata.clear();for(const r of p.rows){const m=p.trainingMetadata?.[r.id];if(m&&typeof m.categoryLabel==='string'&&m.categoryLabel.length<=70)publicTrainingMetadata.set(r.id,{categoryLabel:m.categoryLabel,timePending:m.timePending===true});}}),
+   fetchPacket(TRAIN_PUBLIC,decodeTraining).then(p=>{legacyTrainings=p.rows;publicTrainingMetadata.clear();for(const r of p.rows){const m=p.trainingMetadata?.[r.id];if(m&&typeof m.categoryLabel==='string'&&m.categoryLabel.length<=70)publicTrainingMetadata.set(r.id,{categoryLabel:m.categoryLabel,timePending:m.timePending===true,...(typeof m.area==='string'&&m.area.length<=70?{area:m.area}:{}),...(m.durationMinutes===75?{durationMinutes:75}:{}),...(typeof m.source==='string'&&/^https:\/\/(?:www\.fcpatinatge\.cat|fep\.es)\//.test(m.source)?{source:m.source}:{}),...(m.date===r.date&&m.time===r.time&&m.venue===r.venue?{date:m.date,time:m.time,venue:m.venue}:{}),venuePending:m.venuePending===true});}}),
    fetchPacket(trainingWriteUrl,decodeTraining,true).then(p=>{if(revision===trainingRevision){uploadedTrainings=p.rows;for(const id of p.removed)removedTraining.add(id);}})
  );
  function publish(){

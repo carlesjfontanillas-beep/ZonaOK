@@ -2,12 +2,637 @@
   "schema": "zonaok-entrenaments-v1",
   "rows": [
     {
+      "id": "zok-fcp-20260908-d47578beda01a1d645a8",
+      "type": "Selecció catalana",
+      "date": "2026-09-08",
+      "time": "19:00",
+      "venue": "Poliesportiu del Pla del Penedès",
+      "category": "Sub-13"
+    },
+    {
+      "id": "zok-fcp-20260914-92f4a6c90f48a823c75d",
+      "type": "Selecció catalana",
+      "date": "2026-09-14",
+      "time": "20:45",
+      "venue": "Complex Esportiu Municipal Can Xarau · Cerdanyola del Vallès",
+      "category": "Sub-13"
+    },
+    {
+      "id": "zok-fcp-20260928-87fdc26e87249998d734",
+      "type": "Tecnificació",
+      "date": "2026-09-28",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Jornada de prova Fem15",
+      "durationMinutes": 60
+    },
+    {
+      "id": "zok-fcp-20260928-9c72a676c26aed9aa968",
+      "type": "Tecnificació",
+      "date": "2026-09-28",
+      "time": "19:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Jornada de prova Aleví",
+      "durationMinutes": 60
+    },
+    {
+      "id": "zok-fcp-20261005-55d685c18b395c428e51",
+      "type": "Tecnificació",
+      "date": "2026-10-05",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261005-eade12679d33edcf7e48",
+      "type": "Tecnificació",
+      "date": "2026-10-05",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261005-5ea83967dbb0f3d2f6f0",
+      "type": "Tecnificació",
+      "date": "2026-10-05",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Proves Infantil + Fem 15",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261008-58b1cf45f2751ada1e43",
+      "type": "Tecnificació",
+      "date": "2026-10-08",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 1r any"
+    },
+    {
+      "id": "zok-fcp-20261008-f03e2b36f4b4dfc6aace",
+      "type": "Tecnificació",
+      "date": "2026-10-08",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 2n any"
+    },
+    {
+      "id": "zok-fcp-20261014-8b8a70c73e5b47e52493",
+      "type": "Tecnificació",
+      "date": "2026-10-14",
+      "time": "21:00",
+      "venue": "Pavelló Municipal de Vila-seca",
+      "category": "Femení",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261015-ae76f9185fa1fc7eb554",
+      "type": "Tecnificació",
+      "date": "2026-10-15",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem13"
+    },
+    {
+      "id": "zok-fcp-20261015-c5c14e0f3e95bd62d4c8",
+      "type": "Tecnificació",
+      "date": "2026-10-15",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem15"
+    },
+    {
+      "id": "zok-fcp-20261019-6edd2357711ba91bd357",
+      "type": "Tecnificació",
+      "date": "2026-10-19",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261019-3f955c2186ad0fbf48a9",
+      "type": "Tecnificació",
+      "date": "2026-10-19",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261019-7e60270465d9d4ded732",
+      "type": "Tecnificació",
+      "date": "2026-10-19",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261022-bd0ca600404846a4d064",
+      "type": "Tecnificació",
+      "date": "2026-10-22",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 1r any"
+    },
+    {
+      "id": "zok-fcp-20261022-eaab1b60c709a73531f0",
+      "type": "Tecnificació",
+      "date": "2026-10-22",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 2n any"
+    },
+    {
+      "id": "zok-fcp-20261026-b0f5be75147ac8fb43be",
+      "type": "Tecnificació",
+      "date": "2026-10-26",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Infantil",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261029-ad32a4599a75fc7ebc47",
+      "type": "Selecció territorial",
+      "date": "2026-10-29",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20261029-ce874f89a8fd8db7e885",
+      "type": "Selecció territorial",
+      "date": "2026-10-29",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
+    },
+    {
+      "id": "zok-fcp-20261102-52214de303ced6cfb796",
+      "type": "Tecnificació",
+      "date": "2026-11-02",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Infantil Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261102-8580017220127e1b63ce",
+      "type": "Tecnificació",
+      "date": "2026-11-02",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261102-c70d7e64d93275ed86c4",
+      "type": "Tecnificació",
+      "date": "2026-11-02",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Fem15 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261105-998e83625dc08c6dc974",
+      "type": "Tecnificació",
+      "date": "2026-11-05",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 2n any"
+    },
+    {
+      "id": "zok-fcp-20261105-fab5e87d368d9ff3b508",
+      "type": "Tecnificació",
+      "date": "2026-11-05",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 1r any"
+    },
+    {
+      "id": "zok-fcp-20261109-6fbbd8803d7d554845e1",
+      "type": "Tecnificació",
+      "date": "2026-11-09",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Femení",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261112-10e2fd093d44fc727f81",
+      "type": "Selecció catalana",
+      "date": "2026-11-12",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "FEM15",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261112-3e9b07a2a5b5c16a5ec4",
+      "type": "Tecnificació",
+      "date": "2026-11-12",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem15"
+    },
+    {
+      "id": "zok-fcp-20261112-f0f23f2318f73a292f6e",
+      "type": "Tecnificació",
+      "date": "2026-11-12",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem13"
+    },
+    {
+      "id": "zok-fcp-20261112-5c6dfc0fc331b944f8f3",
+      "type": "Selecció catalana",
+      "date": "2026-11-12",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "Infantil",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261116-601262a626d9a18fe954",
+      "type": "Tecnificació",
+      "date": "2026-11-16",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261116-1a034129cbd93de811a3",
+      "type": "Tecnificació",
+      "date": "2026-11-16",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261116-a68dd7897222225ec913",
+      "type": "Tecnificació",
+      "date": "2026-11-16",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261119-2323210500bf025c3092",
+      "type": "Tecnificació",
+      "date": "2026-11-19",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 2n any"
+    },
+    {
+      "id": "zok-fcp-20261119-e2bec293a9a9478d82dc",
+      "type": "Selecció catalana",
+      "date": "2026-11-19",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "Infantil",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261119-ab5e10a8e7cba9503a40",
+      "type": "Tecnificació",
+      "date": "2026-11-19",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 1r any"
+    },
+    {
+      "id": "zok-fcp-20261119-c4b32f544a2e97aaf9af",
+      "type": "Selecció catalana",
+      "date": "2026-11-19",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "FEM15",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261123-84ff3c38525e1ad351dd",
+      "type": "Tecnificació",
+      "date": "2026-11-23",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Infantil",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261125-835c2421bdaf188c0a29",
+      "type": "Tecnificació",
+      "date": "2026-11-25",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Aleví i Fem13"
+    },
+    {
+      "id": "zok-fcp-20261125-abf3848794491f496e57",
+      "type": "Tecnificació",
+      "date": "2026-11-25",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Infantil i fem15"
+    },
+    {
+      "id": "zok-fcp-20261126-031761353f9e46db1ea9",
+      "type": "Selecció catalana",
+      "date": "2026-11-26",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "FEM15",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261126-2f449fc896ffefb3ab3b",
+      "type": "Selecció territorial",
+      "date": "2026-11-26",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil"
+    },
+    {
+      "id": "zok-fcp-20261126-7732eda64f7d8495c095",
+      "type": "Selecció territorial",
+      "date": "2026-11-26",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "FEM15"
+    },
+    {
+      "id": "zok-fcp-20261126-3e2ebe0f6564b938d7ef",
+      "type": "Selecció catalana",
+      "date": "2026-11-26",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "Infantil",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261130-425dd08a345147354e84",
+      "type": "Tecnificació",
+      "date": "2026-11-30",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Infantil Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261130-7d6a600c4c22dd4fada4",
+      "type": "Tecnificació",
+      "date": "2026-11-30",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261130-bcbe23df807cb3026a20",
+      "type": "Tecnificació",
+      "date": "2026-11-30",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Fem15 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261201-d82c1874a4245bd1fd00",
+      "type": "Tecnificació",
+      "date": "2026-12-01",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Aleví i Fem13"
+    },
+    {
+      "id": "zok-fcp-20261201-1622de0215520ccc9d48",
+      "type": "Tecnificació",
+      "date": "2026-12-01",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Infantil i Fem15"
+    },
+    {
+      "id": "zok-fcp-20261203-a31106681ad71042c604",
+      "type": "Tecnificació",
+      "date": "2026-12-03",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 1r any"
+    },
+    {
+      "id": "zok-fcp-20261203-d406f397501b6839b6fe",
+      "type": "Selecció catalana",
+      "date": "2026-12-03",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "Infantil",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261203-e6b32f6dfaec6493eae5",
+      "type": "Tecnificació",
+      "date": "2026-12-03",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 2n any"
+    },
+    {
+      "id": "zok-fcp-20261203-9f302d9f0c9cd1d54fba",
+      "type": "Selecció catalana",
+      "date": "2026-12-03",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "FEM15",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261209-ca795f235e10d102f3d6",
+      "type": "Tecnificació",
+      "date": "2026-12-09",
+      "time": "21:00",
+      "venue": "Pavelló Municipal de Vila-seca",
+      "category": "Femení",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261210-70f93527c7bf65989590",
+      "type": "Selecció catalana",
+      "date": "2026-12-10",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "FEM15",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261210-e97fd46acec1d2a01f99",
+      "type": "Tecnificació",
+      "date": "2026-12-10",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem13"
+    },
+    {
+      "id": "zok-fcp-20261210-d0652eeabe44d3d3778e",
+      "type": "Tecnificació",
+      "date": "2026-12-10",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem15"
+    },
+    {
+      "id": "zok-fcp-20261210-d9e14839bddfe5aba811",
+      "type": "Selecció catalana",
+      "date": "2026-12-10",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "Infantil",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261214-40d471f28452b6be3991",
+      "type": "Tecnificació",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261214-f72e72fa2209e615dd17",
+      "type": "Tecnificació",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20261214-87761c3c64e6fbdd52b5",
+      "type": "Tecnificació",
+      "date": "2026-12-14",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261217-06153829f8da6345cf02",
+      "type": "Selecció catalana",
+      "date": "2026-12-17",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "FEM15",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261217-331aa634e9c7aeaf8581",
+      "type": "Tecnificació",
+      "date": "2026-12-17",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 1r any"
+    },
+    {
+      "id": "zok-fcp-20261217-9cf5c2ff2354633db6ba",
+      "type": "Tecnificació",
+      "date": "2026-12-17",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 2n any"
+    },
+    {
+      "id": "zok-fcp-20261217-c2e3dc6e4dc1da18a699",
+      "type": "Selecció catalana",
+      "date": "2026-12-17",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "category": "Infantil",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20261221-8887006676a95bfa7ebe",
+      "type": "Tecnificació",
+      "date": "2026-12-21",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Infantil",
+      "durationMinutes": 120
+    },
+    {
       "id": "zok-training-20261222-sek-alevi",
       "type": "Selecció catalana",
       "date": "2026-12-22",
       "time": "18:00",
       "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
       "category": "Aleví"
+    },
+    {
+      "id": "zok-fcp-20270111-a9bcd511cc353d860f15",
+      "type": "Tecnificació",
+      "date": "2027-01-11",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Infantil Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270111-46ca4f8f664643ec9cde",
+      "type": "Tecnificació",
+      "date": "2027-01-11",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270111-f2dca103858f7ef02923",
+      "type": "Tecnificació",
+      "date": "2027-01-11",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Fem15 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270113-db54e7d762f45796ce9c",
+      "type": "Tecnificació",
+      "date": "2027-01-13",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270113-64c973b9b1dc3868227a",
+      "type": "Tecnificació",
+      "date": "2027-01-13",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270114-ca84697be64b65cdced4",
+      "type": "Selecció territorial",
+      "date": "2027-01-14",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20270114-9b451ae57fc7394ab248",
+      "type": "Selecció territorial",
+      "date": "2027-01-14",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
     },
     {
       "id": "zok-training-20270118-rfep-sub16-malgrat",
@@ -17,6 +642,784 @@
       "venue": "Malgrat de Mar",
       "category": "Juvenil",
       "allDay": true
+    },
+    {
+      "id": "zok-fcp-20270118-3d208abde4734eb487de",
+      "type": "Tecnificació",
+      "date": "2027-01-18",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Femení",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270121-54107d295f1abe6f9315",
+      "type": "Tecnificació",
+      "date": "2027-01-21",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 2n any"
+    },
+    {
+      "id": "zok-fcp-20270121-c86b5de65440d9ca4334",
+      "type": "Tecnificació",
+      "date": "2027-01-21",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 1r any"
+    },
+    {
+      "id": "zok-fcp-20270125-5c54dfec97d759a8eb9e",
+      "type": "Tecnificació",
+      "date": "2027-01-25",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270125-c2b1875c62e54fe67364",
+      "type": "Tecnificació",
+      "date": "2027-01-25",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270125-6faf63a696ceed517cd5",
+      "type": "Tecnificació",
+      "date": "2027-01-25",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270128-7b30148e2498764dc200",
+      "type": "Tecnificació",
+      "date": "2027-01-28",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem15"
+    },
+    {
+      "id": "zok-fcp-20270128-83ab9674a3a84064c6d9",
+      "type": "Tecnificació",
+      "date": "2027-01-28",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem13"
+    },
+    {
+      "id": "zok-fcp-20270201-f8bd4b5349f42b7e7b79",
+      "type": "Tecnificació",
+      "date": "2027-02-01",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Infantil",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270202-c1c0df841385397f6bdd",
+      "type": "Tecnificació",
+      "date": "2027-02-02",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270202-65522416f0044b92e263",
+      "type": "Tecnificació",
+      "date": "2027-02-02",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270204-fe98f1b0899abb121802",
+      "type": "Tecnificació",
+      "date": "2027-02-04",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 2n any"
+    },
+    {
+      "id": "zok-fcp-20270204-7db349d18e0cb1704a7a",
+      "type": "Tecnificació",
+      "date": "2027-02-04",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 1r any"
+    },
+    {
+      "id": "zok-fcp-20270208-4e523101ff1ab9235cd4",
+      "type": "Tecnificació",
+      "date": "2027-02-08",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Infantil Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270208-af7bd8ee55aa863e2470",
+      "type": "Tecnificació",
+      "date": "2027-02-08",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270208-d72f823006293946bcd4",
+      "type": "Tecnificació",
+      "date": "2027-02-08",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Fem15 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270211-02635386b879bf86a8e3",
+      "type": "Selecció territorial",
+      "date": "2027-02-11",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
+    },
+    {
+      "id": "zok-fcp-20270211-b67b274ea48e8bd8f678",
+      "type": "Selecció territorial",
+      "date": "2027-02-11",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20270215-9dc86e0925dc44b37c3e",
+      "type": "Tecnificació",
+      "date": "2027-02-15",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Femení",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270217-3c899b023c8d669e5155",
+      "type": "Tecnificació",
+      "date": "2027-02-17",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270217-c93d277ef58728e26b5d",
+      "type": "Tecnificació",
+      "date": "2027-02-17",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270218-d0147cda50a3898a3b94",
+      "type": "Tecnificació",
+      "date": "2027-02-18",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 1r any"
+    },
+    {
+      "id": "zok-fcp-20270218-788bba44fb2bb784692e",
+      "type": "Tecnificació",
+      "date": "2027-02-18",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 2n any"
+    },
+    {
+      "id": "zok-fcp-20270222-6fd245b31404673309b2",
+      "type": "Tecnificació",
+      "date": "2027-02-22",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270222-c57956daa2622e1ac89f",
+      "type": "Tecnificació",
+      "date": "2027-02-22",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270222-8cab161bf59a14e76540",
+      "type": "Tecnificació",
+      "date": "2027-02-22",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270225-bcc81a226f0f669d8432",
+      "type": "Tecnificació",
+      "date": "2027-02-25",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem13"
+    },
+    {
+      "id": "zok-fcp-20270225-252c9b9f6124c731211b",
+      "type": "Tecnificació",
+      "date": "2027-02-25",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem15"
+    },
+    {
+      "id": "zok-fcp-20270301-c4003f53eaf2bbd9daf8",
+      "type": "Tecnificació",
+      "date": "2027-03-01",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Infantil",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270302-c401a6f4533886bb2e8e",
+      "type": "Tecnificació",
+      "date": "2027-03-02",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270302-925e06a89c417dc951c1",
+      "type": "Tecnificació",
+      "date": "2027-03-02",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270304-c07d4d9eb8ffb7ac0e81",
+      "type": "Tecnificació",
+      "date": "2027-03-04",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 1r any"
+    },
+    {
+      "id": "zok-fcp-20270304-dbd7076cc6736ee676e0",
+      "type": "Tecnificació",
+      "date": "2027-03-04",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 2n any"
+    },
+    {
+      "id": "zok-fcp-20270308-dacd639e5d384774d2e3",
+      "type": "Tecnificació",
+      "date": "2027-03-08",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Infantil Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270308-6b26791753d6bf030843",
+      "type": "Tecnificació",
+      "date": "2027-03-08",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270308-e55dd72aeb1ef5adc9c7",
+      "type": "Tecnificació",
+      "date": "2027-03-08",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Fem15 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270311-4e2ec53d8517696037a1",
+      "type": "Selecció territorial",
+      "date": "2027-03-11",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20270311-ccf558b20c6a4279629e",
+      "type": "Selecció territorial",
+      "date": "2027-03-11",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
+    },
+    {
+      "id": "zok-fcp-20270315-4d686dc8b5be293382b8",
+      "type": "Tecnificació",
+      "date": "2027-03-15",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Femení",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270317-130b1b65009aae49967f",
+      "type": "Tecnificació",
+      "date": "2027-03-17",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270317-7b946cca885998d52575",
+      "type": "Tecnificació",
+      "date": "2027-03-17",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270318-47be7b9018356373178c",
+      "type": "Tecnificació",
+      "date": "2027-03-18",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 2n any"
+    },
+    {
+      "id": "zok-fcp-20270318-fd663a8c4c05c496ce49",
+      "type": "Tecnificació",
+      "date": "2027-03-18",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 1r any"
+    },
+    {
+      "id": "zok-fcp-20270322-ee9bd9d9a84555a79825",
+      "type": "Tecnificació",
+      "date": "2027-03-22",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270322-cbae2742a61f047d463e",
+      "type": "Tecnificació",
+      "date": "2027-03-22",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270401-75e7998de7a773b462e0",
+      "type": "Tecnificació",
+      "date": "2027-04-01",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem15"
+    },
+    {
+      "id": "zok-fcp-20270401-d78617774f3c047be98c",
+      "type": "Tecnificació",
+      "date": "2027-04-01",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem13"
+    },
+    {
+      "id": "zok-fcp-20270405-01d635d2d1d60e2ba524",
+      "type": "Tecnificació",
+      "date": "2027-04-05",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Infantil Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270405-9eeb320b8884139fa158",
+      "type": "Tecnificació",
+      "date": "2027-04-05",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270405-ee663e5222e51f49a7e0",
+      "type": "Tecnificació",
+      "date": "2027-04-05",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Fem15 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270408-c989496883b9c3f17d19",
+      "type": "Tecnificació",
+      "date": "2027-04-08",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 2n any"
+    },
+    {
+      "id": "zok-fcp-20270408-18632c9e64f713dde537",
+      "type": "Tecnificació",
+      "date": "2027-04-08",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 1r any"
+    },
+    {
+      "id": "zok-fcp-20270412-9ab4bb7224d0de7d6018",
+      "type": "Tecnificació",
+      "date": "2027-04-12",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270413-586e9bc301e487d5d1f9",
+      "type": "Tecnificació",
+      "date": "2027-04-13",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270413-4902f285b9d43a497e4a",
+      "type": "Tecnificació",
+      "date": "2027-04-13",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270415-388891225c1636d53a66",
+      "type": "Selecció territorial",
+      "date": "2027-04-15",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
+    },
+    {
+      "id": "zok-fcp-20270415-94e03d88685b1bead9d5",
+      "type": "Selecció territorial",
+      "date": "2027-04-15",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20270419-2f380aa2ac220c2003e3",
+      "type": "Tecnificació",
+      "date": "2027-04-19",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270419-eb5e89057325c9f35047",
+      "type": "Tecnificació",
+      "date": "2027-04-19",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Femení",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270419-d4ed3439653aee716f69",
+      "type": "Tecnificació",
+      "date": "2027-04-19",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270422-a592793f68286ba41cc2",
+      "type": "Tecnificació",
+      "date": "2027-04-22",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 1r any"
+    },
+    {
+      "id": "zok-fcp-20270422-f8c8a719181fcefa224d",
+      "type": "Tecnificació",
+      "date": "2027-04-22",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Infantil 2n any"
+    },
+    {
+      "id": "zok-fcp-20270426-c116bb859c59d537632a",
+      "type": "Tecnificació",
+      "date": "2027-04-26",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270429-a518ace4a9695ed88627",
+      "type": "Tecnificació",
+      "date": "2027-04-29",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem13"
+    },
+    {
+      "id": "zok-fcp-20270429-9372e1f590f86660783d",
+      "type": "Tecnificació",
+      "date": "2027-04-29",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Fem15"
+    },
+    {
+      "id": "zok-fcp-20270503-ed19ae7a3b106ab852e4",
+      "type": "Tecnificació",
+      "date": "2027-05-03",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Infantil Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270503-90cbe172090c0fa55bc4",
+      "type": "Tecnificació",
+      "date": "2027-05-03",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Infantil",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270503-0473be53f2bd36468f4a",
+      "type": "Tecnificació",
+      "date": "2027-05-03",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Fem15 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270505-c66c49db09bd3604eebc",
+      "type": "Tecnificació",
+      "date": "2027-05-05",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270505-9632013a7161a40c9ea5",
+      "type": "Tecnificació",
+      "date": "2027-05-05",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270506-e081b6b97f8e31275a76",
+      "type": "Tecnificació",
+      "date": "2027-05-06",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 1r any"
+    },
+    {
+      "id": "zok-fcp-20270506-d36a63e42eb95e1d4d63",
+      "type": "Tecnificació",
+      "date": "2027-05-06",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Aleví 2n any"
+    },
+    {
+      "id": "zok-fcp-20270510-1c44cb7cdfd2ba84e625",
+      "type": "Tecnificació",
+      "date": "2027-05-10",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2015",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270513-f4667aa02c27b49afc1e",
+      "type": "Selecció territorial",
+      "date": "2027-05-13",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20270513-50eabfea939912dd8201",
+      "type": "Selecció territorial",
+      "date": "2027-05-13",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
+    },
+    {
+      "id": "zok-fcp-20270517-7c14623f2409ec11b335",
+      "type": "Tecnificació",
+      "date": "2027-05-17",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270517-735da48feef4145b601e",
+      "type": "Tecnificació",
+      "date": "2027-05-17",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Femení",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270517-b2a820f20b0cd8561a1b",
+      "type": "Tecnificació",
+      "date": "2027-05-17",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270518-6c76eb201899c0cba008",
+      "type": "Tecnificació",
+      "date": "2027-05-18",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 1"
+    },
+    {
+      "id": "zok-fcp-20270518-7928fde2ac70d693a31b",
+      "type": "Tecnificació",
+      "date": "2027-05-18",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "category": "Grup 2"
+    },
+    {
+      "id": "zok-fcp-20270520-84d11fb3dd0d0330b6df",
+      "type": "Selecció territorial",
+      "date": "2027-05-20",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
+    },
+    {
+      "id": "zok-fcp-20270520-70732892c38a3c243368",
+      "type": "Selecció territorial",
+      "date": "2027-05-20",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20270523-9f16f7aa7020f87fef1b",
+      "type": "Selecció territorial",
+      "date": "2027-05-23",
+      "time": "18:00",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "category": "Selecció territorial femenina",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270523-66e0ff005f86ba37286a",
+      "type": "Selecció territorial",
+      "date": "2027-05-23",
+      "time": "19:30",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "category": "Selecció territorial masculina",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270524-88d156e84a66bd42f0d5",
+      "type": "Tecnificació",
+      "date": "2027-05-24",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Aleví 2014",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270527-11dcdccb6f9b1a740b8e",
+      "type": "Selecció territorial",
+      "date": "2027-05-27",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Fem15"
+    },
+    {
+      "id": "zok-fcp-20270527-0dd0dd29377d052cba86",
+      "type": "Selecció territorial",
+      "date": "2027-05-27",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "category": "Preselecció Masculí"
+    },
+    {
+      "id": "zok-fcp-20270530-82a08789c5d2446e83d0",
+      "type": "Selecció territorial",
+      "date": "2027-05-30",
+      "time": "18:00",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "category": "Selecció territorial femenina",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270530-3b4991a3d0fa4264f423",
+      "type": "Selecció territorial",
+      "date": "2027-05-30",
+      "time": "19:30",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "category": "Selecció territorial masculina",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270531-922949f03ef8d95e158b",
+      "type": "Tecnificació",
+      "date": "2027-05-31",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "category": "Infantil",
+      "durationMinutes": 120
+    },
+    {
+      "id": "zok-fcp-20270607-2f8d04da02a60aeb7ddd",
+      "type": "Tecnificació",
+      "date": "2027-06-07",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 1",
+      "durationMinutes": 90
+    },
+    {
+      "id": "zok-fcp-20270607-7ceb5bc638167d94a864",
+      "type": "Tecnificació",
+      "date": "2027-06-07",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "category": "Aleví + Fem 13 Grup 2",
+      "durationMinutes": 90
     }
   ],
   "revisions": {},
@@ -25,6 +1428,1575 @@
       "categoryLabel": "Sub-16 masculí",
       "timePending": true,
       "source": "https://fep.es/administracio/upload/gestio_arxius/Cir.55.pdf"
+    },
+    "zok-fcp-20260928-87fdc26e87249998d734": {
+      "categoryLabel": "Jornada de prova Fem15",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-09-28",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20260928-9c72a676c26aed9aa968": {
+      "categoryLabel": "Jornada de prova Aleví",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-09-28",
+      "time": "19:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261005-eade12679d33edcf7e48": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-10-05",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261014-8b8a70c73e5b47e52493": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-10-14",
+      "time": "21:00",
+      "venue": "Pavelló Municipal de Vila-seca",
+      "historical": true
+    },
+    "zok-fcp-20261019-3f955c2186ad0fbf48a9": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-10-19",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261026-b0f5be75147ac8fb43be": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-10-26",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261102-8580017220127e1b63ce": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-11-02",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261109-6fbbd8803d7d554845e1": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-11-09",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261116-1a034129cbd93de811a3": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-11-16",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261123-84ff3c38525e1ad351dd": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-11-23",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261130-7d6a600c4c22dd4fada4": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-11-30",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261209-ca795f235e10d102f3d6": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-12-09",
+      "time": "21:00",
+      "venue": "Pavelló Municipal de Vila-seca",
+      "historical": true
+    },
+    "zok-fcp-20261214-f72e72fa2209e615dd17": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20261221-8887006676a95bfa7ebe": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2026-12-21",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": true
+    },
+    "zok-fcp-20270111-46ca4f8f664643ec9cde": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-01-11",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270118-3d208abde4734eb487de": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-01-18",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270125-c2b1875c62e54fe67364": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-01-25",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270201-f8bd4b5349f42b7e7b79": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-02-01",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270208-af7bd8ee55aa863e2470": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-02-08",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270215-9dc86e0925dc44b37c3e": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-02-15",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270222-c57956daa2622e1ac89f": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-02-22",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270301-c4003f53eaf2bbd9daf8": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-03-01",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270308-6b26791753d6bf030843": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-03-08",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270315-4d686dc8b5be293382b8": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-03-15",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270405-9eeb320b8884139fa158": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-04-05",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270412-9ab4bb7224d0de7d6018": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-04-12",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270419-eb5e89057325c9f35047": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-04-19",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270426-c116bb859c59d537632a": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-04-26",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270503-90cbe172090c0fa55bc4": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-05-03",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270510-1c44cb7cdfd2ba84e625": {
+      "categoryLabel": "Aleví 2015",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-05-10",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270517-735da48feef4145b601e": {
+      "categoryLabel": "Femení",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-05-17",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270524-88d156e84a66bd42f0d5": {
+      "categoryLabel": "Aleví 2014",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-05-24",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20270531-922949f03ef8d95e158b": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Tarragona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari-i-Grups-Tarragona-26-27.pdf",
+      "date": "2027-05-31",
+      "time": "18:30",
+      "venue": "Pavelló Olímpic de Reus",
+      "historical": false
+    },
+    "zok-fcp-20261008-58b1cf45f2751ada1e43": {
+      "categoryLabel": "Infantil 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-08",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261008-f03e2b36f4b4dfc6aace": {
+      "categoryLabel": "Infantil 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-08",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261015-ae76f9185fa1fc7eb554": {
+      "categoryLabel": "Fem13",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-15",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261015-c5c14e0f3e95bd62d4c8": {
+      "categoryLabel": "Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-15",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261022-bd0ca600404846a4d064": {
+      "categoryLabel": "Aleví 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-22",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261022-eaab1b60c709a73531f0": {
+      "categoryLabel": "Aleví 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-22",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261029-ad32a4599a75fc7ebc47": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-29",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261029-ce874f89a8fd8db7e885": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-10-29",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261105-998e83625dc08c6dc974": {
+      "categoryLabel": "Infantil 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-11-05",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261105-fab5e87d368d9ff3b508": {
+      "categoryLabel": "Infantil 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-11-05",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261112-3e9b07a2a5b5c16a5ec4": {
+      "categoryLabel": "Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-11-12",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261112-f0f23f2318f73a292f6e": {
+      "categoryLabel": "Fem13",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-11-12",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261119-2323210500bf025c3092": {
+      "categoryLabel": "Aleví 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-11-19",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261119-ab5e10a8e7cba9503a40": {
+      "categoryLabel": "Aleví 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-11-19",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261126-2f449fc896ffefb3ab3b": {
+      "categoryLabel": "Infantil",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Convocatoria-Preseleccio-INFANTIL-novembre-FCP.pdf",
+      "date": "2026-11-26",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261126-7732eda64f7d8495c095": {
+      "categoryLabel": "FEM15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Convocatoria-Preseleccio-FEM15-novembre-FCP.pdf",
+      "date": "2026-11-26",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261203-a31106681ad71042c604": {
+      "categoryLabel": "Infantil 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-12-03",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261203-e6b32f6dfaec6493eae5": {
+      "categoryLabel": "Infantil 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-12-03",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261210-e97fd46acec1d2a01f99": {
+      "categoryLabel": "Fem13",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-12-10",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261210-d0652eeabe44d3d3778e": {
+      "categoryLabel": "Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-12-10",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261217-331aa634e9c7aeaf8581": {
+      "categoryLabel": "Aleví 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-12-17",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261217-9cf5c2ff2354633db6ba": {
+      "categoryLabel": "Aleví 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2026-12-17",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270114-ca84697be64b65cdced4": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-01-14",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270114-9b451ae57fc7394ab248": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-01-14",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270121-54107d295f1abe6f9315": {
+      "categoryLabel": "Infantil 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-01-21",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270121-c86b5de65440d9ca4334": {
+      "categoryLabel": "Infantil 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-01-21",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270128-7b30148e2498764dc200": {
+      "categoryLabel": "Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-01-28",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270128-83ab9674a3a84064c6d9": {
+      "categoryLabel": "Fem13",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-01-28",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270204-fe98f1b0899abb121802": {
+      "categoryLabel": "Aleví 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-04",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270204-7db349d18e0cb1704a7a": {
+      "categoryLabel": "Aleví 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-04",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270211-02635386b879bf86a8e3": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-11",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270211-b67b274ea48e8bd8f678": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-11",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270218-d0147cda50a3898a3b94": {
+      "categoryLabel": "Infantil 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-18",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270218-788bba44fb2bb784692e": {
+      "categoryLabel": "Infantil 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-18",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270225-bcc81a226f0f669d8432": {
+      "categoryLabel": "Fem13",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-25",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270225-252c9b9f6124c731211b": {
+      "categoryLabel": "Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-02-25",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270304-c07d4d9eb8ffb7ac0e81": {
+      "categoryLabel": "Aleví 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-03-04",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270304-dbd7076cc6736ee676e0": {
+      "categoryLabel": "Aleví 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-03-04",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270311-4e2ec53d8517696037a1": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-03-11",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270311-ccf558b20c6a4279629e": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-03-11",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270318-47be7b9018356373178c": {
+      "categoryLabel": "Infantil 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-03-18",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270318-fd663a8c4c05c496ce49": {
+      "categoryLabel": "Infantil 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-03-18",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270401-75e7998de7a773b462e0": {
+      "categoryLabel": "Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-01",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270401-d78617774f3c047be98c": {
+      "categoryLabel": "Fem13",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-01",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270408-c989496883b9c3f17d19": {
+      "categoryLabel": "Aleví 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-08",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270408-18632c9e64f713dde537": {
+      "categoryLabel": "Aleví 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-08",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270415-388891225c1636d53a66": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-15",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270415-94e03d88685b1bead9d5": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-15",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270422-a592793f68286ba41cc2": {
+      "categoryLabel": "Infantil 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-22",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270422-f8c8a719181fcefa224d": {
+      "categoryLabel": "Infantil 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-22",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270429-a518ace4a9695ed88627": {
+      "categoryLabel": "Fem13",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-29",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270429-9372e1f590f86660783d": {
+      "categoryLabel": "Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-04-29",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270506-e081b6b97f8e31275a76": {
+      "categoryLabel": "Aleví 1r any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-06",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270506-d36a63e42eb95e1d4d63": {
+      "categoryLabel": "Aleví 2n any",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-06",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270513-f4667aa02c27b49afc1e": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-13",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270513-50eabfea939912dd8201": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-13",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270520-84d11fb3dd0d0330b6df": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-20",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270520-70732892c38a3c243368": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-20",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270527-11dcdccb6f9b1a740b8e": {
+      "categoryLabel": "Preselecció Fem15",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-27",
+      "time": "18:00",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270527-0dd0dd29377d052cba86": {
+      "categoryLabel": "Preselecció Masculí",
+      "area": "ARC Girona",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/CALENDARI_GIRONA_P.pdf",
+      "date": "2027-05-27",
+      "time": "19:15",
+      "venue": "Pavelló de Sant Jordi Desvalls",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261125-835c2421bdaf188c0a29": {
+      "categoryLabel": "Aleví i Fem13",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2026-11-25",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261125-abf3848794491f496e57": {
+      "categoryLabel": "Infantil i fem15",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2026-11-25",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261201-d82c1874a4245bd1fd00": {
+      "categoryLabel": "Aleví i Fem13",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2026-12-01",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261201-1622de0215520ccc9d48": {
+      "categoryLabel": "Infantil i Fem15",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2026-12-01",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": true,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270113-db54e7d762f45796ce9c": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-01-13",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270113-64c973b9b1dc3868227a": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-01-13",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270202-c1c0df841385397f6bdd": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-02-02",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270202-65522416f0044b92e263": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-02-02",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270217-3c899b023c8d669e5155": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-02-17",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270217-c93d277ef58728e26b5d": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-02-17",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270302-c401a6f4533886bb2e8e": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-03-02",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270302-925e06a89c417dc951c1": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-03-02",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270317-130b1b65009aae49967f": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-03-17",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270317-7b946cca885998d52575": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-03-17",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270413-586e9bc301e487d5d1f9": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-04-13",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270413-4902f285b9d43a497e4a": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-04-13",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270505-c66c49db09bd3604eebc": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-05-05",
+      "time": "18:30",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270505-9632013a7161a40c9ea5": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-05-05",
+      "time": "19:45",
+      "venue": "Pavelló Estadi Comunal Joan Samarra (Andorra)",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270518-6c76eb201899c0cba008": {
+      "categoryLabel": "Grup 1",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-05-18",
+      "time": "18:30",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20270518-7928fde2ac70d693a31b": {
+      "categoryLabel": "Grup 2",
+      "area": "ARC Lleida Nord",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Catalunya-Nord.pdf",
+      "date": "2027-05-18",
+      "time": "19:45",
+      "venue": "Pavelló Municipal de la Seu d’Urgell",
+      "historical": false,
+      "durationMinutes": 75
+    },
+    "zok-fcp-20261005-55d685c18b395c428e51": {
+      "categoryLabel": "Aleví + Fem 13",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-10-05",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261005-5ea83967dbb0f3d2f6f0": {
+      "categoryLabel": "Proves Infantil + Fem 15",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-10-05",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261019-6edd2357711ba91bd357": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-10-19",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261019-7e60270465d9d4ded732": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-10-19",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261102-52214de303ced6cfb796": {
+      "categoryLabel": "Infantil Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-11-02",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261102-c70d7e64d93275ed86c4": {
+      "categoryLabel": "Fem15 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-11-02",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261116-601262a626d9a18fe954": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-11-16",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261116-a68dd7897222225ec913": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-11-16",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261130-425dd08a345147354e84": {
+      "categoryLabel": "Infantil Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-11-30",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261130-bcbe23df807cb3026a20": {
+      "categoryLabel": "Fem15 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-11-30",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261214-40d471f28452b6be3991": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20261214-87761c3c64e6fbdd52b5": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2026-12-14",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": true
+    },
+    "zok-fcp-20270111-a9bcd511cc353d860f15": {
+      "categoryLabel": "Infantil Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-01-11",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270111-f2dca103858f7ef02923": {
+      "categoryLabel": "Fem15 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-01-11",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270125-5c54dfec97d759a8eb9e": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-01-25",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270125-6faf63a696ceed517cd5": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-01-25",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270208-4e523101ff1ab9235cd4": {
+      "categoryLabel": "Infantil Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-02-08",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270208-d72f823006293946bcd4": {
+      "categoryLabel": "Fem15 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-02-08",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270222-6fd245b31404673309b2": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-02-22",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270222-8cab161bf59a14e76540": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-02-22",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270308-dacd639e5d384774d2e3": {
+      "categoryLabel": "Infantil Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-03-08",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270308-e55dd72aeb1ef5adc9c7": {
+      "categoryLabel": "Fem15 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-03-08",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270322-ee9bd9d9a84555a79825": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-03-22",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270322-cbae2742a61f047d463e": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-03-22",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270405-01d635d2d1d60e2ba524": {
+      "categoryLabel": "Infantil Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-04-05",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270405-ee663e5222e51f49a7e0": {
+      "categoryLabel": "Fem15 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-04-05",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270419-2f380aa2ac220c2003e3": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-04-19",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270419-d4ed3439653aee716f69": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-04-19",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270503-ed19ae7a3b106ab852e4": {
+      "categoryLabel": "Infantil Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-03",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270503-0473be53f2bd36468f4a": {
+      "categoryLabel": "Fem15 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-03",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270517-7c14623f2409ec11b335": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-17",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270517-b2a820f20b0cd8561a1b": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-17",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270523-9f16f7aa7020f87fef1b": {
+      "categoryLabel": "Selecció territorial femenina",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-23",
+      "time": "18:00",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "historical": false,
+      "venuePending": true
+    },
+    "zok-fcp-20270523-66e0ff005f86ba37286a": {
+      "categoryLabel": "Selecció territorial masculina",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-23",
+      "time": "19:30",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "historical": false,
+      "venuePending": true
+    },
+    "zok-fcp-20270530-82a08789c5d2446e83d0": {
+      "categoryLabel": "Selecció territorial femenina",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-30",
+      "time": "18:00",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "historical": false,
+      "venuePending": true
+    },
+    "zok-fcp-20270530-3b4991a3d0fa4264f423": {
+      "categoryLabel": "Selecció territorial masculina",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-05-30",
+      "time": "19:30",
+      "venue": "Pista pendent de confirmar · Lleida",
+      "historical": false,
+      "venuePending": true
+    },
+    "zok-fcp-20270607-2f8d04da02a60aeb7ddd": {
+      "categoryLabel": "Aleví + Fem 13 Grup 1",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-06-07",
+      "time": "18:00",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20270607-7ceb5bc638167d94a864": {
+      "categoryLabel": "Aleví + Fem 13 Grup 2",
+      "area": "ARC Lleida",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_Lleida.pdf",
+      "date": "2027-06-07",
+      "time": "19:30",
+      "venue": "Vila-sana",
+      "historical": false
+    },
+    "zok-fcp-20261112-10e2fd093d44fc727f81": {
+      "categoryLabel": "FEM15",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/Preseleccio-Fem15-12-novembre-1.pdf",
+      "date": "2026-11-12",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261112-5c6dfc0fc331b944f8f3": {
+      "categoryLabel": "Infantil",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/Preseleccio-infantil-12-novembre-1.pdf",
+      "date": "2026-11-12",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261119-e2bec293a9a9478d82dc": {
+      "categoryLabel": "Infantil",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/Preseleccio-infantil-19-novembre.pdf",
+      "date": "2026-11-19",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261119-c4b32f544a2e97aaf9af": {
+      "categoryLabel": "FEM15",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/Preseleccio-Fem15-19-novembre.pdf",
+      "date": "2026-11-19",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261126-031761353f9e46db1ea9": {
+      "categoryLabel": "FEM15",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/Convocatoria-pre-seleccio-26-de-novembre-FEM-15.pdf",
+      "date": "2026-11-26",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261126-3e2ebe0f6564b938d7ef": {
+      "categoryLabel": "Infantil",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/Convocatoria-pre-seleccio-Infantil-26-de-Novembre.pdf",
+      "date": "2026-11-26",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261203-d406f397501b6839b6fe": {
+      "categoryLabel": "Infantil",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/3.12.26-Convocatoria-pre-seleccio-Infantil-2.pdf",
+      "date": "2026-12-03",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261203-9f302d9f0c9cd1d54fba": {
+      "categoryLabel": "FEM15",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/11/3.12.26-Convocatoria-pre-seleccio-Fem15-1.pdf",
+      "date": "2026-12-03",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261210-70f93527c7bf65989590": {
+      "categoryLabel": "FEM15",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/12/10.12.26-Convocatoria-pre-seleccio-Fem15-1.pdf",
+      "date": "2026-12-10",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261210-d9e14839bddfe5aba811": {
+      "categoryLabel": "Infantil",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/12/10.12.26-Convocatoria-pre-seleccio-Infantil-1.pdf",
+      "date": "2026-12-10",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261217-06153829f8da6345cf02": {
+      "categoryLabel": "FEM15",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/12/17.12.26-Convocatoria-pre-seleccio-Fem15-1.pdf",
+      "date": "2026-12-17",
+      "time": "18:00",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20261217-c2e3dc6e4dc1da18a699": {
+      "categoryLabel": "Infantil",
+      "area": "Preselecció catalana",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/12/17.12.26-Convocatoria-pre-seleccio-Infantil-1.pdf",
+      "date": "2026-12-17",
+      "time": "19:30",
+      "venue": "COL·LEGI INTERNACIONAL SEK-CATALUNYA",
+      "historical": true
+    },
+    "zok-fcp-20260908-d47578beda01a1d645a8": {
+      "categoryLabel": "Sub-13",
+      "area": "Selecció catalana Sub-13",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/09/CONVOCATORIA-SELECCIO-CATALANA-HP-SUB13.pdf",
+      "date": "2026-09-08",
+      "time": "19:00",
+      "venue": "Poliesportiu del Pla del Penedès",
+      "historical": true
+    },
+    "zok-fcp-20260914-92f4a6c90f48a823c75d": {
+      "categoryLabel": "Sub-13",
+      "area": "Selecció catalana Sub-13",
+      "source": "https://www.fcpatinatge.cat/wp-content/uploads/2026/09/CONVOCATORIA-SELECCIO-CATALANA-HP-SUB13-1.pdf",
+      "date": "2026-09-14",
+      "time": "20:45",
+      "venue": "Complex Esportiu Municipal Can Xarau · Cerdanyola del Vallès",
+      "historical": true
     }
   }
 }
