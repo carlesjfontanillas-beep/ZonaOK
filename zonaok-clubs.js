@@ -49,7 +49,7 @@ function makeCard(c){
 }
 function countText(n){return n===1?'1 club':n+' clubs'}
 function renderGrid(){
- const rows=scopeRows();status.textContent=loadError?'No s’ha pogut carregar el directori. Torna-ho a provar.':countText(rows.length);
+ const rows=scopeRows();status.textContent=loadError?'No s’ha pogut carregar el directori. Torna-ho a provar.':(getScope()?countText(rows.length):(rows.length===1?'1 fitxa de club':rows.length+' fitxes de clubs'));
  grid.replaceChildren(...rows.map(makeCard));if(!rows.length&&!loadError)grid.append(make('p','clubs-muted','No s’ha trobat cap club.'));
 }
 function setView(next){
@@ -207,7 +207,7 @@ async function renderMap(forceFit=false){
    const c=entries[0],pin=make('div','clubs-pin-body');pin.dataset.fed=mapFed;pin.append(make('span','',entries.length===1?'•':String(entries.length)));
    const icon=L.divIcon({className:'clubs-pin',html:pin,iconSize:[32,36],iconAnchor:[16,33],popupAnchor:[0,-30]});
    const marker=L.marker([c.lat,c.lon],{icon,title:entries.map(x=>x.name).join(' / '),alt:entries.map(x=>x.name).join(' / '),keyboard:true});
-   marker.bindPopup(markerPopup(entries),{maxWidth:250,autoPanPadding:[15,15]});markers.addLayer(marker);
+   marker.bindPopup(markerPopup(entries),{maxWidth:250,autoPanPadding:[15,15]});markers.addLayer(marker);const iconElement=marker.getElement?.();if(iconElement)iconElement.setAttribute('aria-label',entries.map(x=>x.name).join(' / '));
   }
   map.invalidateSize({pan:false,animate:false});
   if(forceFit||fitSignature!==signature){fitMap(rows);fitSignature=signature}

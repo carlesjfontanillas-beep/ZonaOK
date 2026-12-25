@@ -30,7 +30,7 @@
 .zok-clubs .clubs-fed[data-fed=WS]{background:#48365c;color:#eee0ff;border-color:#a88bcd}
 .zok-clubs .clubs-map-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:7px 0}
 .zok-clubs .clubs-map-tabs button{font-size:14px;white-space:normal;line-height:1.2;min-height:44px}
-.zok-clubs .clubs-map-frame{position:relative;border:1px solid #65859c;border-radius:10px;overflow:hidden;background:#18384b}
+.zok-clubs .clubs-map-frame{position:relative;z-index:0;isolation:isolate;border:1px solid #65859c;border-radius:10px;overflow:hidden;background:#18384b}
 #clubs-map{height:clamp(265px,49dvh,520px);width:100%;z-index:0;background:#d4e5e9;touch-action:none}
 #clubs-fit{position:absolute;right:9px;top:9px;z-index:400;background:#14334e;box-shadow:0 1px 4px #0005}
 .zok-clubs .leaflet-container{font-family:system-ui,sans-serif}
