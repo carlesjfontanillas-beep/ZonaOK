@@ -175,30 +175,22 @@ function renderDetail(c){
  }
  if(!count)venues.append(make('p','clubs-muted','Encara no tenim cap pista identificada.'));
  detail.append(venues);
- renderClubTeamBox(c);
- const sourcesPanel=make('section','clubs-sources-panel');sourcesPanel.hidden=true;sourcesPanel.id='clubs-sources';
- const sources=new Map();
- for(const {field,r} of values.values()){
-  const source=httpURL(r[field+'Source']||r.contactSource||r.source);
-  if(source&&!sources.has(source))sources.set(source,field==='phone'?'Font del telèfon':field==='email'?'Font del correu':'Font del web');
- }
- for(const v of c.venues){const source=httpURL(v.pinSource||v.coordinateSource||v.source);if(source&&!sources.has(source))sources.set(source,'Font de la pista · '+v.name)}
  const firstWeb=c.records.find(r=>httpURL(r.website))?.website;
  appendIcon(icons,'web','Web del club',firstWeb);
- // Do not display the old registry button. Keep the provenance available in the
- // compact sources disclosure, which stays closed until explicitly opened.
- if(c.locationSource&&!sources.has(c.locationSource))sources.set(c.locationSource,'Registre d’entitats · font de la ubicació');
  for(const fed of FEDS.filter(f=>c.federations.includes(f)))appendFederationLogo(icons,fed);
  const hasGencat=c.records.some(r=>[r.contactSource,r.locationSource,r.pinSource,r.coordinateSource].some(v=>String(v).includes('transparenciacatalunya.cat')))||c.venues.some(v=>[v.pinSource,v.coordinateSource,v.source].some(x=>String(x).includes('transparenciacatalunya.cat')));
  const osm=c.venues.some(v=>String(v.coordinateSource||v.pinSource||v.source).includes('openstreetmap.org'));
- if(sources.size||hasGencat||osm){
-  const info=appendIcon(icons,'info','Fonts i llicències',null,()=>{sourcesPanel.hidden=!sourcesPanel.hidden;info.setAttribute('aria-expanded',String(!sourcesPanel.hidden));if(!sourcesPanel.hidden)sourcesPanel.scrollIntoView({block:'nearest',behavior:'smooth'})});info.setAttribute('aria-expanded','false');info.setAttribute('aria-controls','clubs-sources');
-  sourcesPanel.append(make('h3','','Fonts i llicències'));
-  for(const [url,label] of sources){const a=externalLink(label,url,'clubs-source-link');if(a)sourcesPanel.append(a)}
-  if(hasGencat){sourcesPanel.append(make('p','clubs-muted','Generalitat de Catalunya · Registre d’Entitats Esportives (25/12/2026) i Equipaments de Catalunya (17/12/2026), quan correspongui.'));const a=externalLink('Llicència de dades obertes','https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies','clubs-source-link');if(a)sourcesPanel.append(a)}
-  if(osm){const a=externalLink('Dades cartogràfiques © OpenStreetMap contributors','https://www.openstreetmap.org/copyright','clubs-source-link');if(a)sourcesPanel.append(a)}
-  detail.append(sourcesPanel);
+ // Keep legally required attribution as a plain inline credit, never a button or panel.
+ if(hasGencat||osm){
+  const credit=make('p','clubs-data-credit',hasGencat?'Generalitat de Catalunya: ':'');
+  if(hasGencat){
+   const links=[['Registre','https://analisi.transparenciacatalunya.cat/Esport/Registre-d-Entitats-Esportives/qrgc-u7pk'],['Equipaments','https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i'],['Llicència','https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies']];
+   for(const [label,url] of links){if(credit.children.length)credit.append(document.createTextNode(' · '));const a=externalLink(label,url,'clubs-credit-link');if(a)credit.append(a)}
+  }
+  if(osm){if(credit.children.length)credit.append(document.createTextNode(' · '));const a=externalLink('© OpenStreetMap contributors','https://www.openstreetmap.org/copyright','clubs-credit-link');if(a)credit.append(a)}
+  detail.append(credit);
  }
+ renderClubTeamBox(c);
 
 }
 function setQueryClub(c,replace=false){
