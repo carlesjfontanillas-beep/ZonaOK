@@ -259,7 +259,11 @@ async function publicRefresh(kind){
  const isFriendly=kind==='amistos',path=isFriendly?'friendlies':'trainings';
  const readWorker=isFriendly?json(worker+path).catch(()=>json(bridge+path)):json(worker+path);
  const [remote,legacy]=await Promise.all([readWorker,json(isFriendly?'zonaok-amistosos-publics.json':'zonaok-entrenaments-publics.json')]);
- apply(kind,publicEvents(remote,legacy,kind),{record:true});
+ // Only explicit server tombstones, in a fully validated public read,
+ // may clear an unviewable training novelty. Missing or failed feeds do not.
+ const entries=publicEvents(remote,legacy,kind);
+ apply(kind,entries,{record:true});
+ if(kind==='entrenament'&&Array.isArray(remote.removed))seeTrainings(remote.removed.filter(validId));
 }
 async function tournamentsRefresh(){
  const reader=root.ZonaOKLoadPublicTournaments|| (await import('./zonaok-torneigs-publics.js?v=20261222-edicio-cataleg1')).ZonaOKLoadPublicTournaments;
