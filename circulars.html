@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="zonaok-menu-news.css?v=20261224-news1">
 <script defer src="zonaok-menu-news.js?v=20261224-news1"></script>
 <script src="zonaok-contact.js?v=20261224-contact-reply1" defer></script>
-<script src="zonaok-profile.js?v=20261225-sanctions-docs1" defer></script>
+<script src="zonaok-profile.js?v=20261225-circ-actions1" defer></script>
 
 <script src="zonaok-federacions.js?v=20261224-header7" defer></script><style id="zok-circulars-layout">
 .zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
@@ -89,7 +89,19 @@ html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #re
 #zok-cir-results > article[data-doc-url][data-unread] small{color:#b6d2e5}
 @media (prefers-reduced-motion:reduce){#zok-cir-results > article[data-doc-url]{transition:none!important}}
 </style><link rel="stylesheet" href="zonaok-capcalera.css?v=20261223-barra50">
-</head><body class="zok-info-page">
+<style id="zok-cir-compact-actions">
+#zok-cir-detail {font-size:14px;line-height:1.35;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#zok-cir-detail header{font-size:20px!important;line-height:1.15}
+#zok-cir-detail h2{font-size:20px!important;line-height:1.2}
+#zok-cir-detail :is(h3,dd){font-size:16px!important;line-height:1.3}
+#zok-cir-detail :is(small,dt,p,li){font-size:14px!important;line-height:1.35}
+#zok-cir-detail #zok-cir-detail-source{font-size:16px!important}
+#zok-cir-detail .zok-cir-body{gap:7px;padding:12px}
+#zok-cir-detail .zok-cir-detail-actions{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap}
+#zok-cir-detail .zok-cir-detail-actions button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;color:#ffce73;background:#163d59}
+#zok-cir-detail .zok-cir-detail-actions button svg{width:24px;height:24px;flex:none}
+#zok-cir-detail .zok-cir-detail-actions button[aria-pressed=true]{color:#10273b;background:#ffcf73}
+</style></head><body class="zok-info-page">
 <main class="app zok-info-app">
 <header class="mast">
     <div>
@@ -126,7 +138,7 @@ html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #re
 </section>
 <dialog id="zok-cir-detail" aria-labelledby="zok-cir-detail-title">
 <header><span>Resum de la circular</span><form method="dialog"><button type="submit" aria-label="Tanca el resum" autofocus>✕</button></form></header>
-<div class="zok-cir-body"><small id="zok-cir-detail-meta"></small><h2 id="zok-cir-detail-title"></h2><div id="zok-cir-detail-summary"></div><div class="zok-cir-detail-actions"><button type="button" id="zok-cir-unread">Marca com a no llegida</button><button type="button" id="zok-cir-detail-preferred" aria-pressed="false">☆ Marca com a destacada</button><button type="button" id="zok-cir-detail-archive">Arxiva la circular</button></div><a id="zok-cir-detail-source" target="_blank" rel="noopener noreferrer">Obre el document oficial ↗</a></div>
+<div class="zok-cir-body"><small id="zok-cir-detail-meta"></small><h2 id="zok-cir-detail-title"></h2><div id="zok-cir-detail-summary"></div><div class="zok-cir-detail-actions"><button type="button" id="zok-cir-unread" aria-label="Marca com a no llegida" title="Marca com a no llegida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></button><button type="button" id="zok-cir-detail-preferred" aria-pressed="false">☆ Marca com a destacada</button><button type="button" id="zok-cir-detail-archive">Arxiva la circular</button></div><a id="zok-cir-detail-source" target="_blank" rel="noopener noreferrer">Obre el document oficial ↗</a></div>
 </dialog>
 </main>
 <nav class="bottom zok-bottom-nav" aria-label="Consultes ràpides">

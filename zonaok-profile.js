@@ -661,7 +661,7 @@
   archivedToggle.setAttribute('aria-pressed',String(onlyArchived));
   archivedToggle.title=onlyArchived?'Veure totes les circulars actives':'Mostra només les circulars arxivades';
   paintReadStates();
-  if(activeDoc&&detailPreferred){const selected=preferred.has(docId(activeDoc.f,activeDoc.url));detailPreferred.setAttribute('aria-pressed',String(selected));detailPreferred.textContent=selected?'★ Destacada':'☆ Marca com a destacada';paintArchiveButton(detailArchive,activeDoc,true);}
+  if(activeDoc&&detailPreferred){const selected=preferred.has(docId(activeDoc.f,activeDoc.url));detailPreferred.setAttribute('aria-pressed',String(selected));const label=selected?'Treu de destacades':'Marca com a destacada';detailPreferred.title=label;detailPreferred.setAttribute('aria-label',label);detailPreferred.innerHTML='<svg viewBox="0 0 24 24" fill="'+(selected?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg>';paintArchiveButton(detailArchive,activeDoc);}
  }
  preferredToggle.addEventListener('click',()=>{onlyPreferred=!onlyPreferred;onlyArchived=false;paintPreferred();render()});
  archivedToggle.addEventListener('click',()=>{onlyArchived=!onlyArchived;onlyPreferred=false;paintPreferred();render()});
