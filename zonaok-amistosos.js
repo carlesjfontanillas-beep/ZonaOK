@@ -25,9 +25,42 @@ function trainingLogo(r){
  if(r.type==='Selecció catalana'||r.type==='Selecció territorial'||trainingOfficialMeta(r)?.area?.startsWith('ARC '))return {alt:'FECAPA',src:'https://www.fcpatinatge.cat/wp-content/uploads/2024/10/cropped-logo-footer-192x192.png'};
  return null;
 }
+const TRAINING_CANONICAL_CATEGORIES=['Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 13','FEM 15','FEM 17','FEM 19','Veterans','Sènior'];
+const TRAIN_CATEGORY_SEPARATOR=' · ';
 function canonicalTrainingCategory(value){
- const allowed=['','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 13','FEM 15','FEM 17','FEM 19','Veterans','Sènior'];
- return allowed.includes(value)?value:categoryFamily(value)||'';
+ const labels=String(value||'').split(TRAIN_CATEGORY_SEPARATOR);
+ // The old single-label path remains compatible with existing imported events.
+ if(labels.length===1||!labels.every(label=>TRAINING_CANONICAL_CATEGORIES.includes(label)))return TRAINING_CANONICAL_CATEGORIES.includes(value)?value:categoryFamily(value)||'';
+ return TRAINING_CANONICAL_CATEGORIES.filter(label=>labels.includes(label)).join(TRAIN_CATEGORY_SEPARATOR);
+}
+function trainingCategorySelection(record,imported,items){
+ const original=imported?.categoryLabel||record?.category||'';
+ const labels=imported?.categoryLabel?[original]:original.split(TRAIN_CATEGORY_SEPARATOR).filter(Boolean);
+ const selected=[], options=[...items];
+ for(const [i,label] of labels.entries()){
+   const id=options.find(c=>c.label===label)?.id||'existing-training-category-'+i;
+   if(!options.some(c=>c.id===id))options.unshift({id,label});
+   selected.push(id);
+ }
+ return {options,selected};
+}
+function chosenTrainingCategory(ids,selection,record,imported,isPublic){
+ const idsSet=new Set(ids), previous=new Set(selection.selected);
+ if(idsSet.size===previous.size&&[...idsSet].every(id=>previous.has(id)))
+   return isPublic?canonicalTrainingCategory(record?.category||''):record?.category||'';
+ const labels=selection.options.filter(c=>idsSet.has(c.id)).map(c=>c.label);
+ let chosen;
+ if(isPublic){
+   const canonical=labels.flatMap(label=>{
+     if(TRAINING_CANONICAL_CATEGORIES.includes(label))return [label];
+     const matched=TRAINING_CANONICAL_CATEGORIES.filter(c=>CATEGORY_RULES.find(r=>r[0]===c)?.[1].test(norm(label)));
+     if(!matched.length)throw Error('Desmarca la categoria original o tria una categoria de la llista per publicar.');
+     return matched;
+   });
+   chosen=TRAINING_CANONICAL_CATEGORIES.filter(label=>canonical.includes(label)).join(TRAIN_CATEGORY_SEPARATOR);
+ }else chosen=labels.join(TRAIN_CATEGORY_SEPARATOR);
+ if(chosen.length>100)throw Error('La selecció és massa llarga. Treu alguna categoria.');
+ return chosen;
 }
 const officialTrainingLabel=r=>trainingOfficialMeta(r)?.area||trainingLabel(r.type);
 const trainingTypeChoices=()=>TRAIN_TYPES.map(id=>({id,label:trainingLabel(id)}));
@@ -43,7 +76,7 @@ function trainingCategories(row){
  // group subtitle on the card. Do not infer ages from unnamed group numbers.
  const label=norm(trainingOfficialMeta(row)?.categoryLabel||row?.category||'');
  const found=TRAIN_CATEGORY_RULES.filter(([, ,re])=>re.test(label)).map(([id])=>id);
- return found.length?found:/\b(femen[ia]|fem)\b/.test(label)?['fem']:['unspecified'];
+ return found.length?found:/\b(femeni(?:na)?|fem)\b/.test(label)?['fem']:['unspecified'];
 }
 const trainingCategoryKey=(type,id)=>type+'|'+id;
 // Territorial preferences are independent of age. Missing official territory
@@ -917,10 +950,11 @@ function entryCalendar(r,kind,now=new Date()){
  }
  const label=kind==='training'?'entrenament':'amistos';
  const pending=kind==='training'&&r.visibility==='public'&&row.allDay&&publicTrainingMetadata.get(row.id)?.timePending===true;
+ const category=kind==='training'?(trainingOfficialMeta(r)?.categoryLabel||row.category):row.category;
  const title=kind==='training'?'Entrenament · '+officialTrainingLabel(r)+(pending?' · Hora pendent':''):'Amistós · '+row.home.name+' – '+row.away.name;
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Agenda//CA','CALSCALE:GREGORIAN','BEGIN:VEVENT',
   'UID:zonaok-'+label+'-'+row.id+'@zonaok.local','DTSTAMP:'+compact(now),start,...(end?[end]:[]),'SUMMARY:'+esc(title),
-  'LOCATION:'+esc(row.venue),...(pending?['STATUS:TENTATIVE','TRANSP:TRANSPARENT']:[]),...(row.category?['DESCRIPTION:'+esc('Categoria: '+row.category+(pending?' · Hora pendent de confirmar':''))]:[]),'END:VEVENT','END:VCALENDAR'];
+  'LOCATION:'+esc(row.venue),...(pending?['STATUS:TENTATIVE','TRANSP:TRANSPARENT']:[]),...(category?['DESCRIPTION:'+esc('Categoria: '+category+(pending?' · Hora pendent de confirmar':''))]:[]),'END:VEVENT','END:VCALENDAR'];
  const encoder=new TextEncoder();
  return lines.map(line=>{let out='',bytes=0;for(const c of line){const n=encoder.encode(c).length;if(bytes+n>75){out+='\r\n ';bytes=1;}out+=c;bytes+=n;}return out;}).join('\r\n')+'\r\n';
 }
@@ -1051,7 +1085,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
@@ -2215,6 +2249,51 @@ function entryPicker(label,items,selected,placeholder,searchHint,optional=false,
  };
  return {box,by:control.by,get value(){return control.value;},set onPick(fn){onPick=fn;}};
 }
+function trainingMultiPicker(label,items,selected){
+ const box=make('div','zok-training-field'),labelText=make('span','zok-training-label',label);
+ const trigger=button('','zok-training-choice'),chosen=make('span'),chevron=make('span','','›');
+ chevron.setAttribute('aria-hidden','true');trigger.setAttribute('aria-haspopup','dialog');trigger.append(chosen,chevron);box.append(labelText,trigger);
+ let value=new Set(selected);
+ const paint=()=>{chosen.textContent=items.filter(c=>value.has(c.id)).map(c=>c.label).join(TRAIN_CATEGORY_SEPARATOR)||'Sense categoria';trigger.setAttribute('aria-label',label+': '+chosen.textContent);};paint();
+ trigger.onclick=()=>{
+   const pane=make('dialog','zok-friendly-dialog zok-entry-search'),head=titleBar(label,()=>pane.close());
+   pane.setAttribute('aria-label','Tria: '+label);
+   const fields=make('div','zok-friendly-picker zok-eq-field'),caption=make('label','','Cerca una categoria…'),input=make('input'),menu=make('div','zok-eq-options');
+   const key='zok-training-multiple-'+(++pickerSerial);
+   input.id=key;input.type='search';input.autocomplete='off';input.placeholder='Cerca una categoria…';caption.htmlFor=key;
+   menu.setAttribute('role','listbox');menu.setAttribute('aria-multiselectable','true');menu.setAttribute('aria-label',label);menu.style.cssText='overflow-y:auto;min-height:0;flex:1 1 auto';
+   fields.style.cssText='display:flex;flex-direction:column;min-height:0;flex:1 1 auto;gap:7px';
+   input.style.cssText='width:100%;min-height:44px;flex-shrink:0';
+   let draft=new Set(value);
+   const limitNotice=make('p','zok-friendly-note','La selecció és massa llarga. Treu alguna categoria.');limitNotice.hidden=true;limitNotice.setAttribute('role','status');limitNotice.style.cssText='font-size:14px;margin:0;color:#fbc252;flex-shrink:0';
+   const done=button('Confirma','zok-friendly-primary');done.style.cssText='width:100%;margin-top:7px;flex-shrink:0';
+   done.onclick=()=>{if(done.disabled)return;value=new Set(draft);paint();pane.close();};
+   function draw(){
+     const words=norm(input.value).split(' ').filter(Boolean);
+     const opts=[{id:'',label:'Sense categoria'},...items.filter(c=>words.every(w=>norm(c.label).includes(w)))];
+     menu.replaceChildren();
+     for(const opt of opts){
+       const checked=opt.id?draft.has(opt.id):draft.size===0;
+       const b=button('');b.setAttribute('role','option');b.setAttribute('aria-selected',String(checked));
+       b.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;text-align:left;min-height:44px';
+       const tick=make('span','',checked?'✓':'');tick.setAttribute('aria-hidden','true');tick.style.cssText='color:#fbc252;font-size:21px;font-weight:bold;flex:none;width:24px;text-align:center';
+       b.append(make('span','',opt.label),tick);
+       b.onclick=()=>{const scroll=menu.scrollTop;if(!opt.id)draft.clear();else if(draft.has(opt.id))draft.delete(opt.id);else draft.add(opt.id);draw();menu.scrollTop=scroll;const next=[...menu.children].find(n=>n.firstChild?.textContent===opt.label);next?.focus({preventScroll:true});};
+       menu.append(b);
+     }
+     const tooLong=items.filter(c=>draft.has(c.id)).map(c=>c.label).join(TRAIN_CATEGORY_SEPARATOR).length>100;
+     limitNotice.hidden=!tooLong;done.disabled=tooLong;
+     done.textContent=draft.size?'Confirma ('+draft.size+')':'Confirma';
+   }
+   input.addEventListener('input',draw);fields.append(caption,input,menu);pane.append(head,fields,limitNotice,done);
+   const embedded=trigger.closest('.zok-tournament-in-app-view');
+   if(embedded){embedded.append(pane);for(const node of embedded.children)if(node!==pane)node.inert=true;pane.show();}
+   else{document.body.append(pane);pane.showModal();}
+   syncEntryViewport();draw();
+   pane.addEventListener('close',()=>{pane.remove();if(embedded)for(const node of embedded.children)node.inert=false;if(trigger.isConnected&&trigger.closest('dialog[open]'))trigger.focus({preventScroll:true});},{once:true});
+ };
+ return {box,get values(){return [...value];}};
+}
 function visibilityField(shared,change){
  const box=make('fieldset','zok-entry-visibility'),options=make('div','zok-entry-modes');
  box.append(make('legend','','Visibilitat'),options);
@@ -3230,10 +3309,8 @@ async function openTraining(record=null,duplicate=false){
    };
 
    const venueKey=norm(record?.venue),venue=entryPicker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,'Tria el club o la pista…','Cerca per club o pista…');
-   const originalLabel=imported?.categoryLabel||record?.category||'';
-   const exactCategory=originalLabel?(c.families.find(c=>c.label===originalLabel)?.id||'existing-training-category'):'';
-   const categoryOptions=exactCategory?known(c.families,exactCategory,originalLabel):c.families;
-   const category=entryPicker('Categoria (opcional)',categoryOptions,exactCategory,'Sense categoria','Cerca una categoria…',true);
+   const categorySelection=trainingCategorySelection(record,imported,c.families);
+   const category=trainingMultiPicker('Categories (opcional)',categorySelection.options,categorySelection.selected);
    for(const choice of [venue,category])choice.box.querySelector('.zok-training-label')?.remove();
    const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record,'training');
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
@@ -3303,10 +3380,7 @@ async function openTraining(record=null,duplicate=false){
      const photoValue=photoEditor?.value,photoState=photoEditor?.state;
      try{
        const state=readTrainings();if(state.error)throw Error(state.error);
-       const chosenCategory=category.value===exactCategory&&exactCategory?record?.category||originalLabel:category.by.get(category.value)?.label||'';
-       // Keep the worker's existing category enum. Imported labels are
-       // preserved by the catalogue, not rewritten to generic text on open.
-       const savedCategory=visibility.isPublic?canonicalTrainingCategory(chosenCategory):chosenCategory;
+       const savedCategory=chosenTrainingCategory(category.values,categorySelection,record,imported,visibility.isPublic);
        // The 75-minute federation duration is inherited from its public
        // source; unchanged saves omit this server field instead of rounding.
        const inheritedDuration=duration.value==='official75';

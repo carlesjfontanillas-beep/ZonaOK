@@ -3,6 +3,14 @@ const trainingsSchema='zonaok-entrenaments-v1';
 const friendlySchema='zonaok-amistosos-v1';
 const types=new Set(['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Altres entrenaments']);
 const cats=new Set(['','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 13','FEM 15','FEM 17','FEM 19','Veterans','Sènior']);
+// Existing clients continue to read the scalar category field. Multi-category
+// values are bounded, ordered combinations of the same original vocabulary.
+function validTrainingCategory(value){
+ if(typeof value!=='string'||value.length>100)return false;
+ if(cats.has(value))return true;
+ const selected=value.split(' · ');
+ return selected.length>1&&selected.every(c=>c&&cats.has(c))&&selected.join(' · ')===Array.from(cats).filter(c=>c&&selected.includes(c)).join(' · ');
+}
 const cardColors=new Set(['default','blue','green','purple','rose','amber','slate']);
 function options(input){
  const {cardColor,durationMinutes}=input;
@@ -23,7 +31,7 @@ function training(input){
  const {id,type,date,time,category='',venue,allDay}=input;
  if(Object.keys(input).some(k=>!['id','type','date','time','category','venue','allDay','cardColor','durationMinutes'].includes(k)))return null;
  const extra=options(input);if(!extra)return null;
- if(typeof id!=='string'||!idRe.test(id)||!types.has(type)||!cats.has(category))return null;
+ if(typeof id!=='string'||!idRe.test(id)||!types.has(type)||!validTrainingCategory(category))return null;
  if(typeof date!=='string'||!/^20\d\d-\d\d-\d\d$/.test(date))return null;
  const d=new Date(date+'T12:00:00Z');
  if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date)return null;
