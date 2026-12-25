@@ -15,7 +15,7 @@ class Elem {
  get firstChild(){return this.children[0]}
  querySelectorAll(q){const key=q==='[data-view]'?'view':q==='[data-map-fed]'?'mapFed':null;return key?this.children.filter(x=>x.dataset[key]):[]}
 }
-const ids={};for(const id of ['clubs-grid','clubs-overview','clubs-detail','clubs-title','clubs-back','clubs-search','clubs-status','clubs-map-panel','clubs-map-status','clubs-map-results','clubs-map-tabs','clubs-fit'])ids[id]=new Elem('div',id);
+const ids={};for(const id of ['clubs-grid','clubs-overview','clubs-detail','clubs-title','clubs-back','clubs-search','clubs-status','clubs-map-panel','clubs-map-status','clubs-map-results','clubs-map-tabs','clubs-fit','clubs-clear'])ids[id]=new Elem('div',id);
 const root=new Elem();const vGrid=new Elem('button'),vMap=new Elem('button');vGrid.dataset.view='grid';vMap.dataset.view='map';root.append(vGrid,vMap);const tabs={};for(const f of ['HC','HE','WS']){tabs[f]=new Elem('button');tabs[f].dataset.mapFed=f;root.append(tabs[f]);}
 const rows=JSON.parse(fs.readFileSync(process.argv[2]||'zonaok-clubs.json')).clubs;
 const doc={querySelector:q=>root,getElementById:id=>ids[id],createElement:t=>new Elem(t),createElementNS:(ns,t)=>new Elem(t),documentElement:{dataset:{}},head:new Elem('head')};
@@ -37,7 +37,7 @@ const flush=()=>new Promise(r=>setImmediate(r));
  const targetId=target.canonicalId||target.federation+':'+target.id;
  ids['clubs-search'].value='sant celoni';ids['clubs-search'].emit('input');
  assert(ids['clubs-grid'].children.some(x=>x.dataset.clubId===targetId));
- assert(ids['clubs-grid'].children.length<groupKeys.size);
+ assert(ids['clubs-grid'].children.length<groupKeys.size);assert.equal(ids['clubs-clear'].hidden,false);ids['clubs-clear'].click();assert.equal(ids['clubs-search'].value,'');assert.equal(ids['clubs-clear'].hidden,true);assert.equal(ids['clubs-grid'].children.length,groupKeys.size);ids['clubs-search'].value='sant celoni';ids['clubs-search'].emit('input');
  const card=ids['clubs-grid'].children.find(x=>x.dataset.clubId===targetId);card.click();
  assert.equal(ids['clubs-overview'].hidden,true);assert.match(ids['clubs-detail'].textContent,/SANT CELONI/);assert.match(location.href,/club=/);
  assert.match(ids['clubs-detail'].textContent,/PISTA/);

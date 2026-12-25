@@ -77,3 +77,26 @@
 .zok-clubs .clubs-venue .clubs-actions{margin-top:2px}
 .zok-clubs .clubs-venue .clubs-action{min-height:39px;font-size:14px}
 @media(min-width:650px){.zok-clubs .clubs-card{padding:10px;gap:5px}.zok-clubs .clubs-card .clubs-name{font-size:15px}}
+.zok-clubs .clubs-detail-top{align-items:flex-start;gap:12px}
+.zok-clubs .clubs-detail-top .clubs-crest{width:80px;height:80px}
+.zok-clubs .clubs-detail-identity{flex:1;min-width:0}
+.zok-clubs .clubs-detail-identity h2{margin-bottom:7px}
+.zok-clubs .clubs-top-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap}
+.zok-clubs .clubs-icon-action{width:36px;height:36px;min-width:36px;min-height:36px;border:1px solid #6b8ca6;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0;background:#163b57;color:#ffd47c;cursor:pointer;text-decoration:none}
+.zok-clubs .clubs-icon-action.gold{background:#ffcf73;color:#10273b;border-color:#ffdc95}
+.zok-clubs .clubs-icon-action svg{width:23px;height:23px;flex:none}
+.zok-clubs .clubs-venue-title{display:flex;gap:7px;align-items:center;justify-content:space-between}
+.zok-clubs .clubs-venue-title h4{flex:1;min-width:0}
+.zok-clubs .clubs-venues{scroll-margin-top:85px}
+.zok-clubs .clubs-sources-panel{margin-top:7px;padding:8px;border:1px solid #4f748b;border-radius:9px;display:grid;gap:7px}
+.zok-clubs .clubs-sources-panel h3{margin:0;color:#ffcf73;font-size:16px}
+.zok-clubs .clubs-source-link{font-size:14px;color:#ffd47c;text-decoration:none;overflow-wrap:anywhere}
+.zok-clubs .clubs-sources-panel .clubs-muted{margin:0}
+.zok-clubs .clubs-card{padding:5px;gap:3px}
+.zok-clubs .clubs-card .clubs-crest{width:43%}
+@media(min-width:650px){.zok-clubs .clubs-card{padding:8px;gap:5px}}
+.zok-clubs .clubs-search{position:relative}
+.zok-clubs .clubs-search input{padding-right:44px}
+.zok-clubs .clubs-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.zok-clubs .clubs-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:#ffd47c;display:grid;place-items:center;padding:0}
+.zok-clubs .clubs-clear svg{width:24px;height:24px}
