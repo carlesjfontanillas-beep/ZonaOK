@@ -8,6 +8,7 @@
  const svg=(path,viewBox='0 0 24 24')=>{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox',viewBox);el.setAttribute('fill','none');el.setAttribute('stroke','currentColor');el.setAttribute('stroke-width','1.8');el.setAttribute('stroke-linecap','round');el.setAttribute('stroke-linejoin','round');el.setAttribute('aria-hidden','true');el.setAttribute('focusable','false');el.innerHTML=path;return el};
  const icons={
   inici:()=>svg('<path d="m3 10 9-7 9 7M5 10v11h14V10M10 21v-7h4v7"/>'),
+  clubs:()=>svg('<path d="M3 4h8v7c0 3-2 5-4 6-2-1-4-3-4-6V4ZM13 7h8v7c0 3-2 5-4 6-2-1-4-3-4-6V7Z"/><path d="M5.5 8h3m8 3h2"/>'),
   lligues:()=>svg('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 12h8M8 16h8"/>'),
   equips:()=>svg('<path d="M7 7H41V24Q39 37 24 44Q9 37 7 24Z"/><path d="M15 14L29 32H35L37 28H31L19 12M33 14L19 32H13L11 28H17L29 12" stroke="#b6d2e5"/><circle cx="24" cy="36" r="2" fill="#fbc252" stroke="none"/>','0 0 48 48'),
   classificacions:()=>svg('<g fill="#fbc252" stroke="none" font-size="12" font-weight="bold" font-family="system-ui,sans-serif"><text x="8" y="13">1</text><text x="8" y="27">2</text><text x="8" y="41">3</text></g><path d="M20 9h20M20 23h20M20 37h20" stroke="#b6d2e5" stroke-width="4"/>','0 0 48 48'),
@@ -103,7 +104,8 @@
   if(!built)return;
   const leagues=tile('Lligues',icons.lligues(),()=>openLeague());
   leagues.dataset.zokShortcut='lligues';
-  consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'));
+  const clubsTile=tile('Clubs',icons.clubs(),()=>{location.href=new URL('clubs.html',location.href).href});clubsTile.dataset.zokShortcut='clubs';
+  consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),clubsTile);
   clubGrid.replaceChildren();teamGrid.replaceChildren();leagueGrid.replaceChildren();
   for(const source of favoriteSources()){
    const label=source.querySelector('strong')?.textContent?.trim()||source.title||source.getAttribute('aria-label');
