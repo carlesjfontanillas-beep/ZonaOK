@@ -6,10 +6,10 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require.resolve('../zonaok-ranking.js'), 'utf8');
 const footer = source.lastIndexOf('})();');
 assert.notEqual(footer, -1, 'No s’ha trobat el tancament del mòdul de pronòstic');
-const exportsLine = 'window.forecastTest = { buildFavoriteRanking, simulatePreferent };\n';
+const exportsLine = 'window.forecastTest = { buildFavoriteRanking, simulatePreferent, copaGeneralitatCandidates, nationalYouthSlotCount, otherRule };\n';
 const context = { window: {} };
 vm.runInNewContext(source.slice(0, footer) + exportsLine + source.slice(footer), context);
-const { buildFavoriteRanking, simulatePreferent } = context.window.forecastTest;
+const { buildFavoriteRanking, simulatePreferent, copaGeneralitatCandidates, nationalYouthSlotCount, otherRule } = context.window.forecastTest;
 
 const leagueId = '4786';
 const favorite = { team: 'CP SANT CELONI B', category: 'INFANTIL OR 10' };
@@ -115,4 +115,24 @@ test('HE continua llegint RFEP sense demanar l’històric d’HC',async()=>{
   });
   const result=await api.data({...upcoming,federation:'HE',leagueId:'3568'});
   assert.equal(result.length,1);assert.equal(result[0],rfep);
+});
+
+test('Circular 08: la Copa Generalitat talla a la primera volta, no al playoff d’ascens',()=>{
+  const rows=Array.from({length:16},(_,i)=>({team:'Equip '+(i+1),position:i+1,pj:13}));
+  assert.deepEqual(Array.from(copaGeneralitatCandidates(rows.slice().reverse()),x=>x.team),['Equip 1','Equip 2','Equip 3','Equip 4']);
+  const later=rows.map((r,i)=>i===0?{...r,pj:16}:r);
+  assert.equal(copaGeneralitatCandidates(later).length,0);
+  assert.equal(copaGeneralitatCandidates(rows.slice(1)).length,0);
+  assert.equal(copaGeneralitatCandidates(rows.map((r,i)=>i===0?{...r,pj:0}:r)).length,0);
+  assert.equal(copaGeneralitatCandidates(rows.map((r,i)=>i===0?{...r,team:'Equip 2'}:r)).length,0);
+});
+test('Circular 09: les places nacionals es defineixen per categoria i no per posició catalana',()=>{
+  for(const league of ['4789','4790','4791'])assert.equal(nationalYouthSlotCount({league}),4);
+  for(const league of ['4804','4805'])assert.equal(nationalYouthSlotCount({league}),2);
+  assert.equal(nationalYouthSlotCount({league:'4786'}),0);
+});
+test('Bronze i MiniFem ofereixen consulta de fase sense inventar destinacions',()=>{
+  for(const league of ['4788','4791'])assert.equal(otherRule(league).confirmed,false);
+  assert.equal(otherRule('4808').confirmed,true);
+  assert.equal(otherRule('4789'),null);
 });
