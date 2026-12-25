@@ -68,15 +68,32 @@ function logo(c,lazy=true){
  return wrap;
 }
 function fedBadge(fed){const e=make('span','clubs-fed',fed);e.dataset.fed=fed;return e}
-function makeCard(c){
- const b=make('button','clubs-card');b.type='button';b.dataset.clubId=c.id;b.title=c.name;b.setAttribute('aria-label',c.name);
+function favoriteCrestKey(value){
+ try{const u=new URL(String(value),location.href);return u.hostname.toLowerCase()+u.pathname.replace(/_\d+(?=\.(?:png|gif|jpg|webp)$)/i,'').toLowerCase()}catch{return ''}
+}
+function favoriteClubIds(rows,prefs){
+ const out=new Set();
+ for(const name of Array.isArray(prefs?.clubs)?prefs.clubs:[]){
+  const n=normalize(name);if(!n)continue;
+  const logo=prefs.clubLogoUrls?.[name],key=logo?favoriteCrestKey(logo):'';
+  const byLogo=key?rows.filter(c=>c.records.some(r=>r.crest&&favoriteCrestKey(r.crest)===key)):[];
+  if(byLogo.length===1){out.add(byLogo[0].id);continue}
+  const byName=rows.filter(c=>[c.name,c.canonicalName,c.registeredName,...c.aliases,...c.records.flatMap(r=>[r.name,r.canonicalName,r.registeredName])].some(x=>normalize(x)===n));
+  if(byName.length===1)out.add(byName[0].id);
+ }
+ return out;
+}
+function currentClubFavorites(){let prefs={};try{prefs=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch{}return favoriteClubIds(clubs,prefs)}
+function makeCard(c,favorite=false){
+ const b=make('button','clubs-card');b.type='button';b.dataset.clubId=c.id;b.title=c.name;b.setAttribute('aria-label',c.name+(favorite?' · Favorit':''));
  b.append(logo(c),make('strong','clubs-name',c.name));
+ if(favorite){b.classList.add('clubs-card-favorite');const badge=make('span','clubs-favorite-star','★');badge.setAttribute('aria-hidden','true');badge.title='Club favorit';b.append(badge)}
  b.addEventListener('click',()=>openClub(c));return b
 }
 function countText(n){return n===1?'1 club':n+' clubs'}
 function renderGrid(){
  const rows=scopeRows();status.textContent=loadError?'No s’ha pogut carregar el directori. Torna-ho a provar.':countText(rows.length);
- grid.replaceChildren(...rows.map(makeCard));if(!rows.length&&!loadError)grid.append(make('p','clubs-muted','No s’ha trobat cap club.'));
+ const favorites=currentClubFavorites();grid.replaceChildren(...rows.map(c=>makeCard(c,favorites.has(c.id))));if(!rows.length&&!loadError)grid.append(make('p','clubs-muted','No s’ha trobat cap club.'));
 }
 function setView(next){
  if(next!=='grid'&&next!=='map')return;
@@ -325,9 +342,9 @@ function mountClubNav(){
  const render=()=>shared.render(host);
  render();void shared.loadLogos(true).then(render).catch(()=>{});
  window.addEventListener('zonaok:federacio-dades',render);
- window.addEventListener('zonaok:favorites-updated',render);
- window.addEventListener('pageshow',render);
- window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1'||e.key==='ZONAOK_NAV_ORDER_V1')render()});
+ window.addEventListener('zonaok:favorites-updated',()=>{render();if(!selected&&view==='grid')renderGrid()});
+ window.addEventListener('pageshow',()=>{render();if(!selected&&view==='grid')renderGrid()});
+ window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1'||e.key==='ZONAOK_NAV_ORDER_V1'){render();if(!selected&&view==='grid')renderGrid()}});
  nav.addEventListener('click',e=>{
   const b=e.target.closest?.('button[data-tab],button[data-destination]');
   if(!b||e.defaultPrevented)return;

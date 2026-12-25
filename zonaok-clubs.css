@@ -133,3 +133,7 @@
 
 .zok-clubs .clubs-data-credit{margin:4px 0 7px;padding:0;color:#9ebbd0;font-size:14px;line-height:1.2;font-weight:400;border:0;background:none}
 .zok-clubs .clubs-credit-link{color:inherit;text-decoration:underline;font-size:inherit}
+
+/* Favorite status mirrors ZonaOK Favorits, without adding a nested action. */
+.zok-clubs .clubs-card.clubs-card-favorite{border-color:#fbc252b0}
+.zok-clubs .clubs-card .clubs-favorite-star{position:absolute;top:3px;right:5px;width:24px;height:24px;display:grid;place-items:center;color:#ffcf73;font-size:20px;line-height:1;text-shadow:0 1px 3px #0e263a;pointer-events:none}
