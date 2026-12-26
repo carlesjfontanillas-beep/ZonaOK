@@ -26,6 +26,17 @@ class AdaptiveCycle(unittest.TestCase):
         self.assertEqual(cycle.daily_phase([match], {}, local("2026-12-08",0,10)), "idle")
         self.assertEqual(cycle.daily_phase([], {}, local(day,20)), "idle")
         self.assertEqual(cycle.daily_phase([{**match,"status":"AJORNAT"}],{},local(day,20)), "idle")
+    def test_hc_push_only_from_kickoff_to_closing_delivery(self):
+        day = "2026-12-12"
+        fixture = {"iso": day, "time": "22:00", "status": "PREVIA", "scheduleConfirmed": True}
+        self.assertFalse(cycle.hc_push_window([fixture], local(day,21,59)))
+        self.assertTrue(cycle.hc_push_window([fixture], local(day,22,0)))
+        self.assertTrue(cycle.hc_push_window([fixture], local("2026-12-13",0,10)))
+        self.assertFalse(cycle.hc_push_window([fixture], local("2026-12-13",0,15)))
+        self.assertFalse(cycle.hc_push_window([], local(day,22,0)))
+        self.assertFalse(cycle.hc_push_window([dict(fixture,status="AJORNAT")], local(day,22,0)))
+        self.assertFalse(cycle.hc_push_window([dict(fixture,timeProvisional=True)], local(day,22,0)))
+
     def test_hc_capture_by_competition(self):
         day = "2026-12-12"
         ordinary = {"iso": day, "time": "20:00", "competition": "ALEVI OR", "status": "PREVIA"}
@@ -233,7 +244,9 @@ class AdaptiveCycle(unittest.TestCase):
             dispatch.assert_called_once()
     def test_cadence(self):
         self.assertEqual(cycle.CADENCE["hc"],5)
-        self.assertEqual(cycle.CADENCE["he"],5)
+        self.assertEqual(cycle.CADENCE["he"],15)
+        self.assertEqual(cycle.CADENCE["ws"],15)
+        self.assertEqual(cycle.CADENCE["push"],5)
 
     def test_fallback_skips_active_or_recent_turn(self):
         now = local("2026-12-12", 20)
@@ -243,7 +256,7 @@ class AdaptiveCycle(unittest.TestCase):
                 ([{"status": "completed", "conclusion": "success", "id": 99,
                    "run_started_at": local("2026-12-12", 19, 58).isoformat()}], False),
                 ([{"status": "completed", "conclusion": "success", "id": 99,
-                   "run_started_at": local("2026-12-12", 19, 54).isoformat()}], True),
+                   "run_started_at": local("2026-12-12", 19, 54).isoformat()}], sport == "hc"),
             ]:
                 with patch.object(cycle, "runs", return_value=history):
                     self.assertEqual(cycle.scheduled_fallback_due(sport, now), expected)

@@ -291,7 +291,7 @@ jobs:
           MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-            python scripts/zonaok_match_cycle.py window --sport hc
+            python scripts/zonaok_match_cycle.py window --sport hc --hc-push-only
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi

@@ -24,6 +24,7 @@ TOPICS = {
 }
 
 TOPICS["postpartit"] = TOPICS["actes"] | {"standings"}
+TOPICS["automatic"] = {"match-detail", "official-report", "standings"}
 
 def scope_tasks(tasks, topic="all", league=None):
     if topic not in TOPICS or (league is not None and league not in LEAGUES):
@@ -31,7 +32,9 @@ def scope_tasks(tasks, topic="all", league=None):
     kinds = TOPICS[topic]
     return [t for t in tasks if (kinds is None or t["kind"] in kinds)
             and (league is None or t["league"] == league)
-            and (topic != "postpartit" or t["kind"] != "standings" or t.get("finalObservedAt"))]
+            and (topic != "postpartit" or t["kind"] != "standings" or t.get("finalObservedAt"))
+            and (topic != "automatic" or (timestamp(t.get("finalObservedAt")) is not None
+                     and timedelta() <= datetime.now(timezone.utc)-timestamp(t["finalObservedAt"]) <= timedelta(minutes=90)))]
 
 
 def read(name):
@@ -64,7 +67,12 @@ def discover():
         if not read("estadistiques").get("capturedByLeague",{}).get(league):
             add("stats",league)
     results = read("resultats")
-    final_keys = {(str(r["leagueId"]),str(r["matchId"])) for r in results["rows"]}
+    final_rows = {(str(r["leagueId"]),str(r["matchId"])): r for r in results["rows"]}
+    final_keys = set(final_rows)
+    def evidence(key):
+        row = final_rows[key]
+        at = timestamp(row.get("scoreUpdatedAt"))
+        return at.isoformat() if at and row.get("scoreSource") == SOURCE and row.get("status") == "FINAL" else None
     for r in read("agenda")["rows"] + [r for r in read("directe")["rows"] if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"]:
         league, mid = str(r.get("leagueId","")), str(r.get("matchId",""))
         if mid.isdigit() and (league,mid) not in final_keys and all(type(r.get(k)) is int for k in ("homeScore","awayScore")):
@@ -77,13 +85,26 @@ def discover():
             if league in outdated:
                 tasks[-1]["finalObservedAt"] = outdated[league].isoformat()
     # Alternate unfinished match summaries and rosters to advance both datasets.
-    def match_keys(name):
-        return {(str(r["leagueId"]),str(r["matchId"])) for r in read(name)["rows"]}
-    completed_details = match_keys("actes-parcials") & match_keys("incidencies")
+    def current_keys(name):
+        current = set()
+        for row in read(name)["rows"]:
+            key = (str(row["leagueId"]), str(row["matchId"]))
+            if key not in final_rows:
+                continue
+            stamp = timestamp(evidence(key))
+            saved = timestamp(row.get("capturedAt"))
+            # Missing timestamps preserve historical entries; new verified
+            # score correction requires refreshed summaries and incidents.
+            if stamp is None or (saved is not None and saved >= stamp):
+                current.add(key)
+        return current
+    completed_details = current_keys("actes-parcials") & current_keys("incidencies")
     details = sorted(final_keys - completed_details)
-    reports = sorted((final_keys & completed_details) - match_keys("actes"))
+    reports = sorted((final_keys & completed_details) - current_keys("actes"))
     for league, mid in reports:
         add("official-report", league, mid)
+        if evidence((league, mid)):
+            tasks[-1]["finalObservedAt"] = evidence((league, mid))
     known_rosters = read("jugadors-parcial").get("capturedByTeam",{})
     rosters = []
     for r in read("equips")["rows"]:
@@ -93,6 +114,8 @@ def discover():
     for i in range(max(len(details),len(rosters))):
         if i < len(details):
             add("match-detail",*details[i])
+            if evidence(details[i]):
+                tasks[-1]["finalObservedAt"] = evidence(details[i])
         if i < len(rosters):
             add("roster",*rosters[i])
     def profile_key(r):
@@ -294,12 +317,25 @@ def reuse_verified_final(task):
         if fixture.get(field) is not None and fixture[field]!=row[field]:
             return False
     doc=read("resultats")
-    if any(identity(x)==(league,ident) for x in doc["rows"]):
-        return True
-    merged={**fixture,**row}
+    old_rows = [x for x in doc["rows"] if identity(x)==(league,ident)]
+    if len(old_rows) > 1:
+        return False
+    old = old_rows[0] if old_rows else None
+    if old is not None:
+        if exact(old) != exact(row):
+            return False
+        if all(old.get(k)==row[k] for k in ("homeScore","awayScore")):
+            return True  # No artificial "new result" timestamp.
+        old_at = timestamp(old.get("scoreUpdatedAt"))
+        if old_at is not None and old_at >= at:
+            return False
+    merged={**(old or {}),**fixture,**row}
     for field in ("videoUrl","previewUrl","homeLogo","awayLogo"):
         if not merged.get(field) and fixture.get(field):merged[field]=fixture[field]
-    doc["rows"].append(merged)
+    if old is None:
+        doc["rows"].append(merged)
+    else:
+        doc["rows"] = [merged if x is old else x for x in doc["rows"]]
     doc["capturedAt"]=max(doc.get("capturedAt") or "",row["scoreUpdatedAt"])
     write("resultats",doc)
     return True
@@ -339,6 +375,10 @@ def store_task(task):
 
 async def run(limit, topic="all", league=None):
     from playwright.async_api import async_playwright
+    from access_hold import held
+    if held():
+        print("WS source held; no source access")
+        return
     init()
     state = read("auto-estat")
     todo = scope_tasks(pending_tasks(state,discover()),topic,league)
@@ -383,6 +423,8 @@ async def run(limit, topic="all", league=None):
                     t["lastAttemptAt"] = stamp()
                     print("WS_QUEUE_PENDING",key,t["attempts"],t["lastError"],flush=True)
                 write("auto-estat",state)
+                if held():
+                    break
         finally:
             await browser.close()
     print("WS_QUEUE remaining",len(state["pending"]),"eligible",sum(t["attempts"]<LIMIT_ATTEMPTS and not t.get("deferredUntil") for t in state["pending"].values()),flush=True)
@@ -401,3 +443,4 @@ if __name__ == "__main__":
         print(len(scope_tasks(pending_tasks(read("auto-estat"),discover()),args.topic,args.league)))
     else:
         asyncio.run(run(args.limit,args.topic,args.league))
+

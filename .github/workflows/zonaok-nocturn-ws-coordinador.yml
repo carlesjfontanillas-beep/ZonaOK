@@ -13,11 +13,6 @@ on:
       - ".github/workflows/zonaok-nocturn-*.yml"
       - "scripts/zonaok_nocturn.py"
       - "tests/test_nocturn.py"
-  schedule:
-    - cron: '5 0 * * *'
-    - cron: '5 1 * * *'
-    - cron: '5 3 * * *'
-    - cron: '5 4 * * *'
 permissions:
   contents: read
   actions: write

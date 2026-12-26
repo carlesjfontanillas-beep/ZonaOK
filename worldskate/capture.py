@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
+from access_hold import require_access, check_response
 from bootstrap import LEAGUES, official_url, SOURCE, asset_url
 from lectors import matches, standings, players, acta
 from estadistiques_ws import JS_SCORERS
@@ -151,10 +152,12 @@ async def capture(context, league, kind, team=None):
             return len(statuses) == 1 and bool(x.get("summary"))
     else:
         raise ValueError(kind)
+    require_access()
     target = official_url(league, view, **({"partido": team} if kind in ("match-probe", "match-detail") else {"filtro": team} if team else {}))
     page = await context.new_page()
     try:
         response = await page.goto(target, wait_until="domcontentloaded", timeout=30000)
+        check_response(response)
         if response is None or response.status >= 400:
             raise RuntimeError("HTTP " + str(response.status if response else "unknown"))
         guard(page, league)
@@ -192,3 +195,4 @@ if __name__ == "__main__":
     parser.add_argument("--kind", choices=("calendar", "standings", "stats", "teams", "roster", "match-probe", "match-detail"), action="append")
     parser.add_argument("--team")
     raise SystemExit(asyncio.run(main(parser.parse_args())))
+

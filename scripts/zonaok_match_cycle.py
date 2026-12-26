@@ -35,7 +35,7 @@ WORKFLOWS = {
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 15, "he_data": 5, "ws": 5, "ws_data": 15}
+CADENCE = {"push": 5, "hc": 5, "he": 15, "hc_data": 15, "he_data": 15, "ws": 15, "ws_data": 15}
 PAUSED_HE = {"3571", "3572", "3573", "3592", "3593"}  # Only four visible HE leagues.
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -212,6 +212,30 @@ def daily_phase(fixtures, observations, now):
 
 def daily_window(fixtures, observations, now):
     return daily_phase(fixtures, observations, now) == "live"
+
+
+def hc_push_window(fixtures, now):
+    """No HC push before confirmed kickoff or outside the sporting window.
+    Allow the closing capture at last kickoff + 2h and a short delivery margin.
+    A genuinely still-live match or newly verified final may extend that margin.
+    """
+    for row in fixtures:
+        if row.get("iso") not in (now.astimezone(MADRID).date().isoformat(),
+                                   (now.astimezone(MADRID).date()-timedelta(days=1)).isoformat()):
+            continue
+        interval = match_interval(row, row, now)
+        if not interval:
+            continue
+        start, end = interval
+        cutoff = start + timedelta(hours=2, minutes=15)
+        status = str(row.get("status") or "")
+        if FINAL.search(status) and end > start + timedelta(minutes=105):
+            cutoff = max(cutoff, end + timedelta(minutes=15))
+        elif LIVE.search(status):
+            cutoff = max(cutoff, tracking_deadline(row, row, interval, now))
+        if start <= now < cutoff:
+            return True
+    return False
 
 
 def sport_phase(sport, now):
@@ -436,7 +460,7 @@ PAUSED_HC_DISPATCHES = frozenset({
     "zonaok-auto-directe.yml",
     "zonaok-classificacions-auto.yml",
 })
-# HE has its own thirty-minute scheduled parent and one post-match child.
+# HE and WS each have their own fifteen-minute scheduled parent and post-match child.
 PAUSED_HE_DISPATCHES = frozenset({
     "zonaok-he-auto.yml", "zonaok-he-data.yml",
     "zonaok-nocturn-he-agenda.yml", "zonaok-nocturn-he-actes.yml",
@@ -445,8 +469,15 @@ PAUSED_HE_DISPATCHES = frozenset({
 })
 
 
+PAUSED_WS_DISPATCHES = frozenset({
+    "zonaok-ws-import-live.yml", "zonaok-ws-dades.yml",
+    "zonaok-nocturn-ws-coordinador.yml", "zonaok-nocturn-ws-dades.yml",
+    "zonaok-nocturn-ws-rescat.yml",
+})
+
+
 def dispatch(workflow, inputs=None):
-    if workflow in PAUSED_HC_DISPATCHES or workflow in PAUSED_HE_DISPATCHES:
+    if workflow in PAUSED_HC_DISPATCHES or workflow in PAUSED_HE_DISPATCHES or workflow in PAUSED_WS_DISPATCHES:
         print(f"{workflow}: en pausa; no es demana cap execució", flush=True)
         return False
     command = ["gh", "workflow", "run", workflow, "--repo", os.environ["GITHUB_REPOSITORY"], "--ref", "main"]
@@ -681,6 +712,7 @@ def main():
     parser.add_argument("--scheduled-fallback", action="store_true")
     parser.add_argument("--capture-only", action="store_true", help="HC official capture only; retain independent published-data windows")
     parser.add_argument("--published-only", action="store_true", help="Only for offline Push; never grants importer access")
+    parser.add_argument("--hc-push-only", action="store_true", help="HC scheduled notifications: confirmed kickoff to closing delivery only")
     parser.add_argument("--clock-slot", choices=("live", "prepare", "idle"), default="live")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
@@ -695,6 +727,8 @@ def main():
         return
     if args.mode == "window":
         enabled = sport_phase(args.sport, now) == "live" if args.published_only else sport_window(args.sport, now)
+        if args.hc_push_only and args.sport == "hc":
+            enabled = hc_push_window(read_rows("zonaok-tots-partits.json", "matches"), now)
         if enabled and args.capture_only and args.sport == "hc" and not args.published_only:
             enabled = any(hc_capture_due(read_rows("zonaok-tots-partits.json", "matches"), now))
         if enabled and args.scheduled_fallback:

@@ -1,12 +1,6 @@
 name: "ZonaOK Nocturn - Rescat independent WS"
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ['ZonaOK Nocturn - Coordinador WS']
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 0-5 * * *'
 permissions:
   contents: read
   actions: write

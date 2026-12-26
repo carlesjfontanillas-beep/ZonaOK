@@ -3,6 +3,7 @@ import asyncio
 import json
 import re
 from datetime import datetime, timezone
+from access_hold import require_access, check_response
 from bootstrap import official_url
 from capture import guard, stable, reveal_match_modal
 from initial_queue import read
@@ -14,6 +15,7 @@ def name_key(name):
 
 async def run(league="339", match="3521"):
     from playwright.async_api import async_playwright
+    require_access()
     fixture = next(r for r in read("resultats")["rows"] if str(r["leagueId"])==league and str(r["matchId"])==match)
     partial = next(r for r in read("actes-parcials")["rows"] if str(r["leagueId"])==league and str(r["matchId"])==match)
     async with async_playwright() as p:
@@ -23,6 +25,7 @@ async def run(league="339", match="3521"):
             page = await ctx.new_page()
             url = official_url(league,"calendar",partido=match)
             response = await page.goto(url,wait_until="domcontentloaded",timeout=30000)
+            check_response(response)
             if not response or response.status>=400:
                 raise ValueError("Official source unavailable")
             guard(page,league)
@@ -71,3 +74,4 @@ if __name__=="__main__":
     parser.add_argument("--match",default="3521")
     args=parser.parse_args()
     asyncio.run(run(args.league,args.match))
+

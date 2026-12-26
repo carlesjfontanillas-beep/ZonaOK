@@ -5,6 +5,7 @@ import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
+from access_hold import held, require_access, check_response
 from bootstrap import LEAGUES, ROOT, official_url
 from capture import OUT, capture, guard
 from consolidate import save as save_league
@@ -67,11 +68,13 @@ async def sidebar_ids(context, league, agenda):
     def teams(row):
         return (row.get("iso"), row.get("time"), incident_norm(row["home"]), incident_norm(row["away"]))
 
+    require_access()
     page = await context.new_page()
     try:
         from bootstrap import BASE
         response = await page.goto(BASE,
                                    wait_until="domcontentloaded", timeout=20000)
+        check_response(response)
         if response is None or response.status >= 400:
             return {}
         await wait_official_sidebar(page)
@@ -159,8 +162,9 @@ async def sidebar_ids(context, league, agenda):
             except Exception as exc:
                 print("WS sidebar click",league,type(exc).__name__,flush=True)
             finally:
-                await page.goto(BASE,wait_until="domcontentloaded",timeout=12000)
-                await wait_official_sidebar(page, timeout=18000)
+                if not held():
+                    check_response(await page.goto(BASE,wait_until="domcontentloaded",timeout=12000))
+                    await wait_official_sidebar(page, timeout=18000)
         return matches
     finally:
         await page.close()
@@ -225,17 +229,42 @@ def promote_cached_finals(now):
     return saved
 
 
+def live_due(now, agenda, results):
+    """No federation query before a confirmed kickoff or more than the final 15min slot after kickoff + 2h."""
+    from push_production import public_fixture
+    done = {exact(r) for r in results if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"}
+    return {exact(r): r for r in agenda if public_fixture(r)
+            and (at := kickoff(r)) is not None
+            and at <= now < at + timedelta(hours=2,minutes=15) and exact(r) not in done}
+
+
+def agenda_due(now, doc=None):
+    """Today in Madrid, independently of DST or duplicate workflow wakes."""
+    from zoneinfo import ZoneInfo
+    from push_production import instant
+    doc = doc if doc is not None else read(ROOT / "agenda.json")
+    local = ZoneInfo("Europe/Madrid")
+    day = now.astimezone(local).date()
+    captures = doc.get("dailyVerifiedByLeague", {})
+    return [league for league in LEAGUES
+            if (at := instant(captures.get(league))) is None or at.astimezone(local).date() != day]
+
+
 async def run(refresh=False, recovery=False):
     from playwright.async_api import async_playwright
 
+    require_access()
     now = datetime.now(timezone.utc)
     promoted = promote_cached_finals(now)
     agenda = read(ROOT / "agenda.json")["rows"]
-    active = {exact(r): r for r in window(agenda, now) if kickoff(r) <= now + timedelta(minutes=15)}
-    results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
+    active = live_due(now, agenda, read(ROOT / "resultats.json")["rows"])
+    published = {exact(r): r for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
+    results = set(published)
     # The existing daily calendar refresh also recovers recent unresolved
     # fixtures, independently of the live notification window.
-    if refresh or recovery:
+    if refresh:
+        active = {}
+    elif recovery:
         active = recovery_targets(agenda, read(ROOT / "resultats.json")["rows"],
                                   read(ROOT / "directe.json")["rows"], now)
     if not active and not refresh:
@@ -253,7 +282,7 @@ async def run(refresh=False, recovery=False):
     async with async_playwright() as p:
         browser = await p.webkit.launch()
         context = await browser.new_context(viewport={"width": 1360, "height": 980}, locale="en-GB")
-        limiter = asyncio.Semaphore(4)
+        limiter = asyncio.Semaphore(1) # Stop queued league reads at the first access refusal
         # Read the official global scoreboard once per cycle, independently
         # of the match-detail identifier. Only exact unique crest/name,
         # competition and scheduled-time matches are accepted.
@@ -272,6 +301,7 @@ async def run(refresh=False, recovery=False):
             page=await context.new_page()
             try:
                 resp=await page.goto(BASE,wait_until="domcontentloaded",timeout=20000)
+                check_response(resp)
                 if resp and resp.status<400:
                     await wait_official_sidebar(page)
                     packet=await page.evaluate(JS_DIRECTE,"")
@@ -304,6 +334,7 @@ async def run(refresh=False, recovery=False):
 
         async def fetch(league, kind, match=None):
             async with limiter:
+                require_access()
                 return await asyncio.wait_for(capture(context, league, kind, match), timeout=55)
 
         async def league_fixtures(league):
@@ -313,9 +344,15 @@ async def run(refresh=False, recovery=False):
             try:
                 data = await fetch(league, "calendar")
                 rows = [dict(r, federation="WS") for r in data["rows"]]
+                if refresh:
+                    from bulk_refresh import merge_calendar
+                    # Validate complete fixture identity: reject partial source
+                    # snapshots and prevent accidentally dropping prior rows.
+                    merge_calendar(old, rows)
                 calendar_ok = True
                 counts["calendar_verified"] += 1
             except Exception as exc:
+                rows = old
                 counts["calendar_errors"] += 1
                 print("WS calendar", league, type(exc).__name__, str(exc)[:180], flush=True)
             # A failed calendar must not block sidebar ID discovery. The
@@ -335,20 +372,46 @@ async def run(refresh=False, recovery=False):
                              if item.get(k)}}
                 enriched.append(prior)
             if refresh and calendar_ok:
+                # A changed score from an exact, uniquely identified official
+                # calendar row is a candidate only; the final match card must
+                # independently confirm it before resultats is changed.
+                for item in rows:
+                    key = exact(item)
+                    prior = published.get(key)
+                    old_row = next((r for r in old if exact(r) == key), {})
+                    if (new_counts[key] != 1 or old_counts[key] > 1
+                            or not str(item.get("matchId") or "").isdigit()
+                            or not all(type(item.get(k)) is int and item[k] >= 0
+                                       for k in ("homeScore", "awayScore"))):
+                        continue
+                    previous = prior or old_row
+                    if previous.get("matchId") and str(item["matchId"]) != str(previous["matchId"]):
+                        continue
+                    if any(previous.get(k) != item[k] for k in ("homeScore", "awayScore")):
+                        active[key] = item
+                        results.discard(key)
+                        counts["score_correction_candidates" if prior else "new_calendar_final_candidates"] += 1
                 known = {exact(r): r for r in enriched}
                 enriched = [{**r, **{k: known[exact(r)][k] for k in ("matchId","videoUrl","homeLogo","awayLogo","previewUrl","actaUrl")
                              if known.get(exact(r),{}).get(k) and not r.get(k)}} for r in rows]
             pending = [r for r in enriched if exact(r) in active and exact(r) not in results and not r.get("matchId")]
-            if pending:
+            if pending and not held():
                 try:
                     recovered = await asyncio.wait_for(sidebar_ids(context, league, pending), timeout=80)
                     enriched = [dict(r, matchId=recovered[exact(r)]) if not r.get("matchId") and exact(r) in recovered else r for r in enriched]
                     counts["sidebar_ids"] += len(recovered)
                 except Exception as exc:
                     print("WS live sidebar", league, type(exc).__name__, str(exc)[:180], flush=True)
-            if enriched != old:
+            if enriched != old or (refresh and calendar_ok):
                 save_league("agenda", enriched, league, datetime.now(timezone.utc).isoformat())
                 counts["calendar_metadata_updated"] += 1
+                if refresh and calendar_ok:
+                    # Only a complete daily calendar capture, not partial ID
+                    # enrichment during a match, may satisfy tonight's check.
+                    from initial_queue import read as queue_read, write as queue_write
+                    doc = queue_read("agenda")
+                    doc.setdefault("dailyVerifiedByLeague", {})[league] = datetime.now(timezone.utc).isoformat()
+                    queue_write("agenda", doc)
             ids = Counter(str(r.get("matchId") or "") for r in enriched)
             return [r for r in enriched if exact(r) in active and exact(r) not in results
                     # A sidebar FINAL alone does not provide verified incidents,
@@ -380,7 +443,7 @@ async def run(refresh=False, recovery=False):
                 counts["match_errors"] += 1
                 print("WS match", league, mid, type(exc).__name__, flush=True)
 
-        leagues = LEAGUES if refresh else sorted({key[0] for key in active})
+        leagues = agenda_due(now) if refresh else sorted({key[0] for key in active})
         groups = await asyncio.gather(*(league_fixtures(league) for league in leagues))
         fixtures = [f for group in groups for f in group]
         if refresh or recovery:
@@ -403,6 +466,14 @@ async def run(refresh=False, recovery=False):
             try:
                 if reuse_verified_final({"league": league, "id": mid}):
                     counts["results_consolidated"] += 1
+                    # Reuse the already captured official match detail. Missing
+                    # fields remain eligible for the targeted postmatch queue.
+                    from consolidate_details import store
+                    packet = json.loads((OUT / (league + "-match-detail-" + mid + ".json")).read_text(encoding="utf-8"))
+                    try:
+                        store(packet)
+                    except (ValueError, KeyError, TypeError) as exc:
+                        print("WS verified final details incomplete", league, mid, str(exc)[:160], flush=True)
                 else:
                     counts["results_pending"] += 1
             except Exception as exc:
@@ -410,7 +481,7 @@ async def run(refresh=False, recovery=False):
                 print("WS result consolidation pending", league, mid,
                       type(exc).__name__, str(exc)[:160], flush=True)
     print("WS live", dict(counts), "in window", len(active), flush=True)
-    if counts["calendar_errors"] or counts["match_errors"]:
+    if held() or counts["calendar_errors"] or counts["match_errors"]:
         raise SystemExit(1)
 
 
@@ -420,12 +491,24 @@ if __name__ == "__main__":
     parser.add_argument("--refresh-agenda", action="store_true")
     parser.add_argument("--recover-pending", action="store_true")
     parser.add_argument("--check-pending", action="store_true")
+    parser.add_argument("--check-agenda", action="store_true")
+    parser.add_argument("--check-live", action="store_true")
     parser.add_argument("--promote-cached-only", action="store_true")
     args = parser.parse_args()
-    if args.promote_cached_only:
+    if held() and (args.check_live or args.check_agenda or args.check_pending):
+        print("run=false")
+    elif args.promote_cached_only:
         print("WS_CACHED_FINAL_COUNT", promote_cached_finals(datetime.now(timezone.utc)), flush=True)
+    elif args.check_live:
+        from push_production import has_unconsolidated_final
+        now = datetime.now(timezone.utc)
+        agenda, results, live = [read(ROOT / (name + ".json"))["rows"] for name in ("agenda", "resultats", "directe")]
+        print("run=" + str(bool(live_due(now, agenda, results) or has_unconsolidated_final(agenda, results, live, now))).lower())
+    elif args.check_agenda:
+        print("run=" + str(bool(agenda_due(datetime.now(timezone.utc)))).lower())
     elif args.check_pending:
         rows = [read(ROOT / (name + ".json"))["rows"] for name in ("agenda", "resultats", "directe")]
         print("run=" + str(bool(recovery_targets(*rows, datetime.now(timezone.utc)))).lower())
     else:
         asyncio.run(run(args.refresh_agenda, args.recover_pending))
+

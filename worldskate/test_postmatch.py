@@ -28,7 +28,7 @@ class StandingsRefreshTest(unittest.TestCase):
         self.assertEqual(stale_tables({"rows": rows}, TABLES), {"342": NOW})
         self.assertFalse(stale_tables({"rows": rows},
                          {"capturedByLeague": {"342": NOW.isoformat()}}))
-        self.assertFalse(stale_tables({"rows": rows}, TABLES, NOW + timedelta(hours=7)))
+        self.assertFalse(stale_tables({"rows": rows}, TABLES, NOW + timedelta(days=3)))
 
     def test_postmatch_scope_excludes_bootstrap_tables_and_rosters(self):
         with patch.object(queue, "read", self.reads):
@@ -64,3 +64,4 @@ class StandingsRefreshTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "predates"):
                     queue.store_task(task)
             save.assert_not_called()
+
