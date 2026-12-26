@@ -293,7 +293,7 @@ function mount(){
    favorite.title='Favorits';favorite.setAttribute('aria-label','Obrir Favorits');
    favorite.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
   }
-  if(location.pathname.endsWith('/favorits.html'))favorite.setAttribute('aria-current','page');
+  if((window.ZonaOKRoutes?.page||location.pathname.split('/').pop())==='favorits.html')favorite.setAttribute('aria-current','page');
   actions.insertBefore(favorite,home);
   mast.classList.add('zok-main-header');
  }

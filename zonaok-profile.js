@@ -43,7 +43,7 @@
   return select[key]?document.querySelector(select[key]):null;
  };
  const route=key=>{const u=new URL('index.html',location.href);u.searchParams.set('tab','home');u.searchParams.set('zokProfileShortcut',key);return u.href};
- const activate=key=>{if(key==='entrenament'){if(isHome()&&window.ZonaOKFriendlies?.openTrainingDirectory){window.ZonaOKFriendlies.openTrainingDirectory();return true}return false}const source=target(key);if(source&&!source.disabled){source.click();return true}return false};
+ const activate=key=>{if(key==='alertes'){openAlerts();return true}if(key==='contacte'){if(!window.ZonaOKContact?.open)return false;window.ZonaOKContact.open();return true}if(key==='entrenament'){if(isHome()&&window.ZonaOKFriendlies?.openTrainingDirectory){window.ZonaOKFriendlies.openTrainingDirectory();return true}return false}const source=target(key);if(source&&!source.disabled){source.click();return true}return false};
  const pending=new URL(location.href).searchParams.get('zokProfileShortcut');
  if(isHome()&&Object.hasOwn(icons,pending||'')){
   const launch=()=>{let remaining=30;const attempt=()=>{if(activate(pending)){const u=new URL(location.href);u.searchParams.delete('zokProfileShortcut');history.replaceState(history.state,'',u.href)}else if(--remaining>0)setTimeout(attempt,100)};setTimeout(attempt,0)};
@@ -507,7 +507,7 @@
  function readId(id){return !seen.has(override(id))&&(seen.has(id)||historical.has(id.slice(4)));}
 
 
- const path=location.pathname.split('/').pop();
+ const path=window.ZonaOKRoutes?.page||location.pathname.split('/').pop();
  const docLink=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
  const load=async file=>{const r=await fetch(file,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
  const seen=new Set();try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(a))for(const id of a)seen.add(id)}catch{}

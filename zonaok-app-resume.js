@@ -9,7 +9,7 @@
   let hiddenAt = 0, lastCheck = -Infinity, checking = false, navigating = false;
   const idleHome = () => {
     const b=doc.body;
-    if(!b?.classList.contains('zok-ui-home')||b.classList.contains('zok-eq-mode')||b.classList.contains('zok-recent-mode')||b.classList.contains('zok-tournament-in-app')||root.ZonaOKViewResume?.restoring) return false;
+    if(!b?.classList.contains('zok-ui-home')||b.classList.contains('zok-eq-mode')||b.classList.contains('zok-recent-mode')||b.classList.contains('zok-tournament-in-app')||b.classList.contains('zok-profile-hub-open')||root.ZonaOKViewResume?.restoring) return false;
     if(root.scrollY>10||(doc.getElementById('home-cards')?.scrollTop||0)>10)return false;
     const params=new URLSearchParams(root.location.search);
     return !params.has('tab')&&!params.has('match')&&!params.has('playerId')&&!params.has('promo');
@@ -19,7 +19,7 @@
   async function check() {
     if (checking || navigating || editing() || root.navigator.onLine === false ||
         Date.now() - lastCheck < 60000) return;
-    if (!/\/(?:index\.html)?$/.test(root.location.pathname)) return;
+    if (!/\/(?:index\.html|inici)?$/.test(root.location.pathname)) return;
     checking = true;
     lastCheck = Date.now();
     const ctrl = new AbortController();

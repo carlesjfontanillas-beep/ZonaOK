@@ -3,14 +3,14 @@
 ((root,doc)=>{
  'use strict';
  if(root.top!==root)return; // Els iframes de fitxes/torneigs no poden substituir la vista principal.
- const page=root.location.pathname.split('/').pop()||'index.html';
+ const page=root.ZonaOKRoutes?.page||root.location.pathname.split('/').pop()||'index.html';
  if(!['index.html','jugadors.html'].includes(page))return;
  const path=page==='jugadors.html'?'players':'index',key='zonaok.view-resume.v1';
  const maxAge=6*60*60*1000;
  const read=()=>{try{const v=JSON.parse(sessionStorage.getItem(key)||'null');return v?.version===1&&v.path===path&&Number.isFinite(v.at)&&Date.now()-v.at<maxAge?v:null}catch{return null}};
  const saved=read(),legacyType=root.performance?.navigation?.type,navigation=root.performance?.getEntriesByType?.('navigation')?.[0]?.type||(legacyType===1?'reload':legacyType===2?'back_forward':'navigate');
  const params=new URLSearchParams(root.location.search);
- const direct=Boolean(root.location.hash)||['push','playerId','playerFrame','golejadors','fastScorers','promo','match','matchId','notification','idp','shared','invitation','demo'].some(k=>params.has(k));
+ const direct=Boolean(root.location.hash)||['push','playerId','playerFrame','golejadors','fastScorers','promo','match','matchId','notification','idp','shared','invitation','demo','zokOpenMenu','zokProfileShortcut','tab'].some(k=>params.has(k));
  const standalone=()=>Boolean(root.navigator.standalone||root.matchMedia?.('(display-mode: standalone)').matches);
  // Reload is unambiguous. A standalone WebKit eviction can instead appear as
  // a fresh navigate; restore only a recently hidden page in this same session,

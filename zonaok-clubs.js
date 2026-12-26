@@ -243,7 +243,7 @@ function closeClub(){
  if(!selected){
   // Return to the app page that opened the directory; a direct link has a
   // safe Home fallback instead of leaving ZonaOK.
-  try{const from=new URL(document.referrer);const here=new URL(location.href);if(history.length>1&&from.origin===here.origin&&from.pathname.startsWith(here.pathname.slice(0,here.pathname.lastIndexOf('/')+1))&&!from.pathname.endsWith('/clubs.html')){history.back();return}}catch{}
+  try{const from=new URL(document.referrer);const here=new URL(location.href);if(history.length>1&&from.origin===here.origin&&from.pathname.startsWith(here.pathname.slice(0,here.pathname.lastIndexOf('/')+1))&&!/\/clubs(?:\.html)?\/?$/.test(from.pathname)){history.back();return}}catch{}
   location.href=new URL('index.html',location.href).href;return;
  }
  const returnTeam=new URL(location.href).searchParams.get('returnTeam');

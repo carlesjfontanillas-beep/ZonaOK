@@ -236,7 +236,7 @@
     const url=safeUrl(c.buttonUrl);
     if(url&&text(c.buttonText)){const link=element('a',text(c.buttonText));link.className='zp-link';link.href=url;const internal=new URL(url).origin===base.origin&&new URL(url).pathname.startsWith(base.pathname);
       link.target=firstMode||(gallery&&internal)?'_self':'_blank';link.rel='noopener noreferrer';
-      if(firstMode&&new URL(url).pathname===location.pathname)link.addEventListener('click',e=>{e.preventDefault();dialog.close();});
+      if(firstMode&&(new URL(url).pathname===location.pathname||(window.ZonaOKRoutes?.page&&new URL(url).pathname.split('/').pop()===window.ZonaOKRoutes.page)))link.addEventListener('click',e=>{e.preventDefault();dialog.close();});
       if(gallery&&internal)link.addEventListener('click',e=>{if(new URL(url).href===location.href)e.preventDefault();dialog.close();});
       content.append(link);}
     content.append(button(text(c.dismissText)||'Tancar','zp-dismiss',()=>dialog.close()));
