@@ -36,7 +36,7 @@ WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
 CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 15, "he_data": 5, "ws": 5, "ws_data": 15}
-PAUSED_HE = {"3592", "3593"}  # Historical Supercopas; seven imported regular leagues.
+PAUSED_HE = {"3571", "3572", "3573", "3592", "3593"}  # Only four visible HE leagues.
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
 

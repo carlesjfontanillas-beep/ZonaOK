@@ -162,7 +162,7 @@ function wsRows(){
   const f=finals.get(key),l=live.get(key);
   const verified=compatible(f)?f:compatible(l)?l:null;
   const mid=original||String(verified?.matchId||''),id=mid?'WS:'+mid:'';
-  return {...a,...(verified?{status:verified.status,homeScore:Number(verified.homeScore),awayScore:Number(verified.awayScore),scoreCapturedAt:verified.scoreUpdatedAt||verified.capturedAt||'',videoUrl:verified.videoUrl||a.videoUrl}: {status:'',homeScore:null,awayScore:null}),competition:wsNames[lid],federation:'WS',source:'WSE',leagueId:'WS:'+lid,league:'WS:'+lid,officialMatchId:mid,matchId:id,id,homeLogo:a.homeLogo||logos.get(lid+'|'+norm(a.home))||'',awayLogo:a.awayLogo||logos.get(lid+'|'+norm(a.away))||'',actaUrl:'',scoreSource:'WS'};
+  return {...a,...(verified?{status:verified.status,homeScore:Number(verified.homeScore),awayScore:Number(verified.awayScore),scoreCapturedAt:verified.scoreUpdatedAt||verified.capturedAt||'',videoUrl:verified.videoUrl||a.videoUrl}: {status:cancelledStatus.test(norm(a.status))?a.status:'',homeScore:null,awayScore:null}),competition:wsNames[lid],federation:'WS',source:'WSE',leagueId:'WS:'+lid,league:'WS:'+lid,officialMatchId:mid,matchId:id,id,homeLogo:a.homeLogo||logos.get(lid+'|'+norm(a.home))||'',awayLogo:a.awayLogo||logos.get(lid+'|'+norm(a.away))||'',actaUrl:'',scoreSource:'WS'};
  });
 }
 function wsStandings(){

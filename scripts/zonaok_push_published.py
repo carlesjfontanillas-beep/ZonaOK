@@ -10,6 +10,7 @@ from zonaok_push_events import MADRID
 from zonaok_push_live_incidents import internal_match_id
 from zonaok_push_rfep import SEASON, fixture_id, fixture_payload, identity, read_rows
 from actes_rfep import incident_id
+from auto_he_plan import ACTIVE_LEAGUES
 
 PACKET = "zonaok-push-live-incidents-v1"
 PUSH_EVENTS = {"goal", "card", "directFoul", "penalty"}
@@ -82,7 +83,7 @@ def he_incidents(archive, live, results, now):
     for row in archive["rows"]:
         key = official_key(row)
         current = by_id.get(key)
-        if not row.get("validated") or not current or not in_window(current, now):
+        if key[0] not in ACTIVE_LEAGUES or not row.get("validated") or not current or not in_window(current, now):
             continue
         fixture = fixture_payload({**current, "internalId": fixture_id(current)})
         if not fixture["internalId"]:

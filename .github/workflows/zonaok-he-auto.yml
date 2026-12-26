@@ -2,7 +2,7 @@ name: "ZonaOK - HE Import Live"
 run-name: ZonaOK - HE Import Live
 on:
   schedule:
-    - cron: '0,30 * * * *'
+    - cron: '0,15,30,45 * * * *'
     - cron: '5 0,1 * * *'  # 02:05 Madrid: one eligible UTC slot per day
   push:
     branches: [main]

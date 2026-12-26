@@ -206,6 +206,9 @@ def merge_live(d,raw):
             x['videoUrl']=new_video
             f['videoUrl']=new_video
         if scores(r) and (FINAL.search(x['status']) or ACTIVE.search(x['status'])):x.update(homeScore=r['homeScore'],awayScore=r['awayScore'])
+        elif ACTIVE.search(x['status']):
+            previous_live=next((q for q in d['directe']['rows'] if pair(q)==k and scores(q) and ACTIVE.search(key(q.get('status'))) and not FINAL.search(key(q.get('status')))),None)
+            if previous_live:x.update(homeScore=previous_live['homeScore'],awayScore=previous_live['awayScore'])
         prior=next((q for q in existing if q['leagueId']==lid and x['matchId'] and key(q.get('matchId'))==x['matchId']),None)
         if prior and not FINAL.search(x['status']):x={**x,'homeScore':prior['homeScore'],'awayScore':prior['awayScore'],'status':'FINAL'}
         if FINAL.search(x['status']) and scores(x) and x['matchId'].isdigit():

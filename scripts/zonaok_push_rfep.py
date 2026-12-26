@@ -39,6 +39,7 @@ from lectors import matches as rfep_matches  # noqa: E402
 from lectors import acta as rfep_acta  # noqa: E402
 from actes_rfep import SUMMARY_INCIDENTS, summary_incidents  # noqa: E402
 from access_policy import observe_failure  # noqa: E402
+from auto_he_plan import ACTIVE_LEAGUES  # noqa: E402
 
 
 def norm(value: object) -> str:
@@ -97,7 +98,7 @@ def read_rows(path: Path, expected_source: str) -> tuple[dict, list[dict]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or data.get("source") != expected_source or not isinstance(data.get("rows"), list):
         raise ValueError(f"{expected_source.lower()}_catalog_invalid")
-    rows = [row for row in data["rows"] if isinstance(row, dict)]
+    rows = [row for row in data["rows"] if isinstance(row, dict) and (expected_source != "RFEP" or str(row.get("leagueId") or "") in ACTIVE_LEAGUES)]
     return data, rows
 
 

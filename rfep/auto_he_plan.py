@@ -7,7 +7,7 @@ MADRID=ZoneInfo('Europe/Madrid')
 REGULAR=('3568','3569','3571','3574','3575','3572','3573')
 CUPS=('3592','3593')
 LEAGUES=REGULAR+CUPS  # Historical validation: never remove existing data.
-PAUSED_LEAGUES=frozenset(CUPS)  # 26/12: only the seven already-imported regular leagues.
+PAUSED_LEAGUES=frozenset(CUPS+('3571','3572','3573'))  # Only the four visible regular leagues; historical data stays intact.
 ACTIVE_LEAGUES=tuple(l for l in LEAGUES if l not in PAUSED_LEAGUES)
 ACTIVE_REGULAR=tuple(l for l in REGULAR if l not in PAUSED_LEAGUES)
 def task_enabled(kind,ident):
@@ -34,7 +34,7 @@ def active_window(r,now):
     t=time_of(r)
     return bool(t and -timedelta(minutes=15)<=now.astimezone(MADRID)-t<timedelta(minutes=180))
 def scheduled_match_window(rows, now):
-    """Offline thirty-minute HE cadence, using the sporting day across midnight."""
+    """Offline fifteen-minute HE cadence, using the sporting day across midnight."""
     local=now.astimezone(MADRID)
     day=local.date()
     starts={}
@@ -48,10 +48,10 @@ def scheduled_match_window(rows, now):
             starts.setdefault(t.date(),[]).append(t)
     for games in starts.values():
         end=max(games)+timedelta(hours=2)
-        # Last scheduled half-hour at or after last kickoff + 120 minutes.
-        if end.minute%30 or end.second:
-            end=end.replace(second=0,microsecond=0)+timedelta(minutes=30-end.minute%30)
-        if min(games)<=local<end+timedelta(minutes=30):
+        # Last scheduled quarter-hour at or after last kickoff + 120 minutes.
+        if end.minute%15 or end.second:
+            end=end.replace(second=0,microsecond=0)+timedelta(minutes=15-end.minute%15)
+        if min(games)<=local<end+timedelta(minutes=15):
             return True
     return False
 

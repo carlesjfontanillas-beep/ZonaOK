@@ -66,6 +66,15 @@ class HEArchiveTest(unittest.TestCase):
                                   [{**final, "finalDetectedAt": "2026-12-05T12:20:00+00:00"}])
         self.assertEqual([x["event"] for x in result], ["finish"])
 
+    def test_only_visible_he_leagues_are_eligible_for_push(self):
+        with tempfile.TemporaryDirectory() as root:
+            a,l=Path(root)/"agenda.json",Path(root)/"live.json"
+            all_rows=[{**FIXTURE,"leagueId":lid,"home":"HOME "+lid} for lid in ("3568","3569","3574","3575","3571","3572","3573","3592","3593")]
+            a.write_text(json.dumps({"source":"RFEP","rows":all_rows}))
+            l.write_text(json.dumps({"source":"RFEP","rows":[]}))
+            result=events(a,l,now=datetime(2026,12,5,12,0,tzinfo=timezone.utc))
+            self.assertEqual({e["fixture"]["leagueId"] for e in result},{"3568","3569","3574","3575"})
+
     def test_official_confirmed_id_only_for_archive(self):
         with tempfile.TemporaryDirectory() as root:
             a,l=Path(root)/"agenda.json",Path(root)/"live.json"

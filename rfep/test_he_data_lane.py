@@ -17,7 +17,7 @@ plan_postmatch(d,s,now)
 assert "acta:3568:12345" in s["pending"]
 assert "acta:3568:12346" not in s["pending"]
 assert "acta:3592:12347" not in s["pending"]
-assert "acta:3571:12348" in s["pending"]
+assert "acta:3571:12348" not in s["pending"]
 assert "standings:3568" in s["pending"]
 assert all(v["kind"] in POSTMATCH_KINDS for v in s["pending"].values())
 plan_postmatch(d,s,now+timedelta(minutes=30))

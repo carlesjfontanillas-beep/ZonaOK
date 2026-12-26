@@ -588,7 +588,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261224-header8">
 <link rel="stylesheet" href="zonaok-amistosos.css?v=20261222-capcalera-editor">
-<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261226-clubteams4"></script><script src="zonaok-federacions.js?v=20261226-routes1"></script><style>.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
+<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261226-clubteams4"></script><script src="zonaok-federacions.js?v=20261226-live15"></script><style>.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261223-capcalera-unificada1"><script defer src="zonaok-porters.js?v=20261219-porters-local4"></script><script defer src="zonaok-acta-fitxa.js?v=20261222-capcaleres-benvinguda-focus"></script>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4001,7 +4001,17 @@ r.append(a,mk('span','',resumPartits+' \u00B7 '+(item?.standings?.length||0)+' e
 function formatTimestamp(iso){try{return new Intl.DateTimeFormat('ca-ES',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Madrid'}).format(new Date(iso))}catch(_){return 'Data desconeguda'}}
 function safeImage(src){try{const u=new URL(src);return u.protocol==='https:'&&(/(^|\.)hoqueipatins\.fecapa\.cat$/i.test(u.hostname)||(u.hostname==='sidgad.cloud'&&(u.pathname.startsWith('/fecapa/images/logos_clubes/')||/^\/worldskate\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif|jpe?g|webp)$/i.test(u.pathname)||/^\/(?:rfep|fep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))))?u.href:''}catch(_){return ''}}
 function dateStatus(r){const now=localDate();if(r.federation==='WS')return /FINAL/i.test(r.status||'')?'Final':r.status|| (r.iso>=now?'Programat':'Sense resultat confirmat');if(r.federation==='HE')return scorePresent(r)?'Marcador HE · Captura':r.iso>now?'Programat · HE':'Sense resultat confirmat';if(r.status)return r.status+' \u00B7 lectura Safari';if(r.homeScore!==null&&r.awayScore!==null)return 'Marcador FECAPA';return r.iso>now?'Programat':'Sense resultat confirmat'}
-function heLiveCard(r){if(r.federation!=='HE')return false;const state=normalize(r.status||'');if(/FINAL|ACABAT|TERMINAT|AJORN|APLAZ|CANCEL|SUSP/.test(state))return false;if(/EN JOC|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN JUEGO|EN CURSO|DESCANS|PRIMER TIEMPO|SEGUNDO TIEMPO/.test(state))return true;if(scorePresent(r)||window.ZonaOKFederacions?.hasActa(r)||!r.iso||!r.time)return false;const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const elapsed=(Date.parse(p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+'Z')-Date.parse(r.iso+'T'+r.time+'Z'))/60000;return elapsed>=0&&elapsed<90;}
+function zonaokScheduledLiveCard(r,now=new Date()){
+ if(!['HE','WS'].includes(r.federation))return false;
+ const state=normalize(r.status||'');
+ if(/FINAL|ACABAT|TERMINAT|FINISHED|AJORN|APLAZ|POSTPON|CANCEL|ANUL|SUSP|ABANDON/.test(state))return false;
+ if(/EN JOC|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN JUEGO|EN CURSO|DESCANS|PRIMER TIEMPO|SEGUNDO TIEMPO/.test(state))return true;
+ if(scorePresent(r)||window.ZonaOKFederacions?.hasActa(r)||r.scheduleConfirmed===false||r.dateProvisional||r.timeProvisional||!/^\d{4}-\d{2}-\d{2}$/.test(r.iso||'')||!/^\d{2}:\d{2}$/.test(r.time||'')||r.time==='00:00')return false;
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));
+ const elapsed=(Date.parse(p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+'Z')-Date.parse(r.iso+'T'+r.time+'Z'))/60000;
+ return elapsed>=0&&elapsed<90;
+}
+function heLiveCard(r){return r.federation==='HE'&&zonaokScheduledLiveCard(r);}
 function zonaokDuelState(row,liveLabel,now){
  const status=normalize(row.status);
  if(/AJORN|APLAZ|POSTPON/.test(status))return ['special','Ajornat','Ajornat'];
@@ -4010,7 +4020,7 @@ function zonaokDuelState(row,liveLabel,now){
  if(/FINAL|ACABAT|TERMINAT|FINISHED|FINALIZAD/.test(status))return ['final','Final','Final'];
  if(liveLabel==='LIVE'||/EN JOC|EN JUEGO|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN CURS|DESCANS|PRIMER TIEMPO|SEGUNDO TIEMPO/.test(status))return ['live','En joc','En joc'];
  if(scorePresent(row))return ['final','Final','Final'];
- if(liveLabel==='En joc')return ['live','En joc','En joc'];
+ if(liveLabel==='En joc'||zonaokScheduledLiveCard(row))return ['live','En joc','En joc'];
  if(liveLabel==='Pendent de resultat'||row.iso&&row.iso<now)return ['pending','Pendent de resultat','Pendent'];
  return ['scheduled','Programat','Prog.'];
 }
@@ -4112,10 +4122,13 @@ function zonaokDuelSync(card,row,liveLabel){
  if(acta)acta.hidden=state!=='final';
  const score=card.querySelector('.score');
  if(score){
-  const val=scorePresent(row)?row.homeScore+' : '+row.awayScore:community?community.home+' : '+community.away:'— : —';
+  const provisionalStart=!scorePresent(row)&&!community&&state==='live'&&zonaokScheduledLiveCard(row);
+  const val=scorePresent(row)?row.homeScore+' : '+row.awayScore:community?community.home+' : '+community.away:provisionalStart?'0 : 0':'— : —';
   if(score.textContent!==val)score.textContent=val;
   if(community){score.dataset.zokUserScore='1';score.title=community.shared?'Marcador provisional aportat pels usuaris; no és oficial de FECAPA':'Marcador provisional de les notes privades d’aquest dispositiu';}
   else if(score.dataset.zokUserScore){delete score.dataset.zokUserScore;score.removeAttribute('title');}
+  if(provisionalStart){score.dataset.zokStartScore='1';score.title='Marcador inicial provisional; pendent de confirmació oficial';}
+  else if(score.dataset.zokStartScore){delete score.dataset.zokStartScore;if(!community)score.removeAttribute('title');}
  }
  const fouls=card.querySelector('.zok-duel-user-fouls');
  if(fouls){
@@ -5602,7 +5615,8 @@ window.ZonaOKCreateLeagueMatchCard=raw=>{
     if(window.ZonaOKCompactFavoriteSide?.(r,side))label.classList.add('zok-lligues-match-followed');
     teams.append(label);
   }
-  const score=mk('strong','zok-lligues-match-score',r.homeScore!=null&&r.awayScore!=null?r.homeScore+'–'+r.awayScore:'—');
+  const score=mk('strong','zok-lligues-match-score',r.homeScore!=null&&r.awayScore!=null?r.homeScore+'–'+r.awayScore:zonaokScheduledLiveCard(r)?'0–0':'—');
+  if(!scorePresent(r)&&zonaokScheduledLiveCard(r))score.title='En joc · Marcador inicial provisional';
   const actions=mk('div','zok-lligues-match-actions');
   if(hasActa){
     c.classList.add('zok-lligues-match-with-acta');c.title='Obrir acta del partit';

@@ -66,6 +66,8 @@ merge_live(d,{'rows':[r],'errors':[]})
 assert not d['resultats']['rows'] and d['directe']['rows'][0]['homeScore'] is None
 merge_live(d,{'rows':[{**r,'status':'EN JOC','homeScore':2,'awayScore':1}],'errors':[]})
 assert not d['resultats']['rows'] and d['directe']['rows'][0]['homeScore']==2
+merge_live(d,{'rows':[{**r,'status':'EN JOC','homeScore':None,'awayScore':None}],'errors':[]})
+assert d['directe']['rows'][0]['homeScore']==2 and d['directe']['rows'][0]['awayScore']==1
 merge_live(d,{'rows':[{**r,'status':'FINAL','homeScore':4,'awayScore':2}],'errors':[]})
 assert len(d['resultats']['rows'])==1 and d['resultats']['rows'][0]['matchId']=='12345'
 assert d['agenda']['rows'][0]['matchId']==''
@@ -138,7 +140,7 @@ s=new_state({});s['pending']['stats:3592']={'kind':'stats','id':'3592','attempts
 plan('directe',paused,s,now);assert not s['pending']
 plan('cycle',paused,s,now);assert all(task_enabled(x['kind'],x['id']) for x in s['pending'].values())
 before=copy.deepcopy(paused);merge_live(paused,{'rows':[{**pr,'status':'FINAL','homeScore':3}],'errors':[]});assert paused==before
-print('HE: Supercopes 3592/3593 congelades; set lligues vigents, historial conservat.')
+print('HE: Quatre lligues visibles; altres competicions congelades, historial conservat.')
 
 # Adaptive budgets and capture limits are conservative and bounded.
 s=new_state({})
@@ -193,16 +195,17 @@ card={**play,'event':'card','score':'','cardType':'blue'}
 assert len(union_events([card],[{**card,'eventId':'red-id','cardType':'red'}]))==2
 print('HE: relectura Live/Acta sense duplicats i jugades simultànies preservades.')
 
-# 26/12: all seven existing league IDs, no new/old cups. Offline gating.
-assert set(ACTIVE_LEAGUES)==set(REGULAR)=={'3568','3569','3571','3572','3573','3574','3575'}
-assert all(task_enabled('calendar', lid) for lid in REGULAR)
-assert not any(task_enabled('calendar', lid) for lid in ('3592','3593','9999'))
+# 26/12: four visible HE leagues, other imported historical records retained.
+assert set(ACTIVE_LEAGUES)=={'3568','3569','3574','3575'}
+assert all(task_enabled('calendar', lid) for lid in ACTIVE_REGULAR)
+assert not any(task_enabled('calendar', lid) for lid in ('3571','3572','3573','3592','3593','9999'))
 assert not scheduled_match_window([],now)
 assert not scheduled_match_window([{**f,'leagueId':'3592'}],now+timedelta(hours=1))
 assert not scheduled_match_window([f],now)
 assert scheduled_match_window([f],now+timedelta(minutes=30))
 assert scheduled_match_window([f],now+timedelta(hours=2,minutes=30))
-assert not scheduled_match_window([f],now+timedelta(hours=3))
+assert not scheduled_match_window([f],now+timedelta(hours=2,minutes=45))
+assert not scheduled_match_window([{**f,'leagueId':'3571'}],now+timedelta(minutes=30))
 late_evening={**f,'time':'22:30'}
 assert scheduled_match_window([late_evening],datetime(2026,12,6,0,30,tzinfo=MADRID))
 assert not scheduled_match_window([late_evening],datetime(2026,12,6,1,0,tzinfo=MADRID))
