@@ -55,6 +55,11 @@ class AgendaChanges(unittest.TestCase):
         self.assertEqual([x['event'] for x in prepare('HE',doc(old),doc(new),doc(new),NOW)['events']],['scheduleChange'])
         self.assertFalse(prepare('HE',doc(old),doc(new),doc({**new,'timeProvisional':True}),NOW)['events'])
         self.assertFalse(prepare('HE',doc(old),doc(new),doc(old),NOW)['events'])
-        old={**old,'leagueId':'3571'};new={**new,'leagueId':'3571'}
-        self.assertFalse(prepare('HE',doc(old),doc(new),doc(new),NOW)['events'])
+        # All seven already imported regular leagues share agenda notifications.
+        for league in ('3568','3569','3571','3572','3573','3574','3575'):
+            before={**old,'leagueId':league};after={**new,'leagueId':league}
+            self.assertEqual([x['event'] for x in prepare('HE',doc(before),doc(after),doc(after),NOW)['events']],['scheduleChange'])
+        for league in ('3592','3593'):
+            before={**old,'leagueId':league};after={**new,'leagueId':league}
+            self.assertFalse(prepare('HE',doc(before),doc(after),doc(after),NOW)['events'])
 if __name__=='__main__':unittest.main()
