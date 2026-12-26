@@ -36,7 +36,7 @@ WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
 CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 15, "he_data": 5, "ws": 5, "ws_data": 15}
-PAUSED_HE = {"3571", "3572", "3573"}
+PAUSED_HE = {"3592", "3593"}  # Historical Supercopas; seven imported regular leagues.
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
 
@@ -436,10 +436,17 @@ PAUSED_HC_DISPATCHES = frozenset({
     "zonaok-auto-directe.yml",
     "zonaok-classificacions-auto.yml",
 })
+# HE has its own thirty-minute scheduled parent and one post-match child.
+PAUSED_HE_DISPATCHES = frozenset({
+    "zonaok-he-auto.yml", "zonaok-he-data.yml",
+    "zonaok-nocturn-he-agenda.yml", "zonaok-nocturn-he-actes.yml",
+    "zonaok-nocturn-he-classificacions.yml", "zonaok-nocturn-he-jugadors.yml",
+    "zonaok-nocturn-he-rescat.yml", "zonaok-nocturn-he-coordinador.yml",
+})
 
 
 def dispatch(workflow, inputs=None):
-    if workflow in PAUSED_HC_DISPATCHES:
+    if workflow in PAUSED_HC_DISPATCHES or workflow in PAUSED_HE_DISPATCHES:
         print(f"{workflow}: en pausa; no es demana cap execució", flush=True)
         return False
     command = ["gh", "workflow", "run", workflow, "--repo", os.environ["GITHUB_REPOSITORY"], "--ref", "main"]

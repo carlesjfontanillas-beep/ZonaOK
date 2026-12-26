@@ -162,6 +162,11 @@ def append_final(d,r):
         if (old['homeScore'],old['awayScore'])==(r['homeScore'],r['awayScore']) and (not video_url(r) or video_url(old)==video_url(r)):
             archive_unidentified_finals(d,[]);return
     record=final_record(r)
+    if old and (old['homeScore'],old['awayScore'])==(r['homeScore'],r['awayScore']):
+        # Video-only changes must not restart acta and standings work.
+        for field in ('scoreUpdatedAt','finalDetectedAt'):
+            if field in old: record[field]=old[field]
+            else: record.pop(field,None)
     if old and not video_url(record) and video_url(old):record['videoUrl']=video_url(old)
     merge_rows(d,'resultats',[record],match_key)
     archive_unidentified_finals(d,[])
@@ -177,6 +182,7 @@ def merge_live(d,raw):
     known=d['agenda']['rows'];existing=d['resultats']['rows'];out=[];seen=set();eligible=0
     for r in raw['rows']:
         lid=key(r.get('leagueId'))
+        if lid and lid not in LEAGUES:continue  # Never map an explicit unimported league ID by name.
         lids=[lid] if lid in LEAGUES else [l for l in LEAGUES if norm(competition(d,l))==norm(r.get('competition'))]
         if len(lids)!=1:continue
         lid=lids[0]
@@ -613,6 +619,14 @@ def gate(mode,restored):
         # Only explicit operator confirmation of restored authorized source access.
         s.update(accessHold=False,holdReason=None,accessRestoredAt=STAMP)
     now = datetime.now(timezone.utc)
+    if os.environ.get('ZONAOK_HE_NIGHTLY_ONCE')=='1':
+        day=now.astimezone(MADRID).date().isoformat()
+        if s.get('nightAgendaAttemptDay')==day:
+            print('HE: repàs nocturn ja intentat; cap segona lectura',flush=True)
+            if os.environ.get('GITHUB_OUTPUT'):
+                with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('run=false\n')
+            return
+        s['nightAgendaAttemptDay']=day
     reuse_postmatch(d,s,peer_state())
     if DATA_LANE:
         if mode!='postmatch' or restored:raise ValueError('Invalid post-match lane request')
@@ -637,15 +651,20 @@ async def run():
     if not selected_task(s,d,datetime.now(timezone.utc)):return
     start=time.monotonic();processed=0
     max_tasks,budget=block_limits(d,s,datetime.now(timezone.utc),os.environ.get('ZONAOK_DIRECTE_ONLY')=='1')
+    nightly=os.environ.get('ZONAOK_HE_NIGHTLY_ONCE')=='1'
+    if nightly:max_tasks,budget=len(ACTIVE_REGULAR),850
+    attempted=set()
     print(json.dumps({'blockMaxTasks':max_tasks,'blockBudgetSeconds':budget,'captureTimeouts':{k:capture_timeout(s,k) for k in CAPTURE_LIMITS}},ensure_ascii=False),flush=True)
     async with async_playwright() as pw:
         browser=await asyncio.wait_for(pw.webkit.launch(headless=True),timeout=30)
         try:
             capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
             while processed<max_tasks and time.monotonic()-start<budget:
-                t=selected_task(s,d,datetime.now(timezone.utc))
+                eligible={**s,'pending':{k:v for k,v in s['pending'].items() if k not in attempted}} if nightly else s
+                t=selected_task(eligible,d,datetime.now(timezone.utc))
                 if not t:break
                 k,task=t
+                if nightly:attempted.add(k)
                 task['attempts']+=1;s['lastRunAt']=STAMP;s['inFlight']=k;write('auto-estat',s)
                 before=copy.deepcopy(d);work=copy.deepcopy(d);st=copy.deepcopy(s)
                 capture_start=time.monotonic();limit=capture_timeout(s,task['kind'])

@@ -1,14 +1,9 @@
 name: "ZonaOK - HE Dades"
 on:
-  push:
+  workflow_run:
+    workflows: ["ZonaOK - HE Import Live"]
+    types: [completed]
     branches: [main]
-    paths:
-      - '.github/workflows/zonaok-he-data.yml'
-      - 'rfep/estadistiques_rfep.py'
-      - 'rfep/auto_he_plan.py'
-      - 'rfep/auto_he.py'
-  schedule:
-    - cron: '42 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -36,12 +31,13 @@ jobs:
           fi
   dades:
     needs: pausa_nadal
-    if: ${{ needs.pausa_nadal.outputs.run == 'true' }}
+    if: ${{ needs.pausa_nadal.outputs.run == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_repository.full_name == github.repository)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 7
     env:
       PYTHONPATH: scripts:rfep
       ZONAOK_HE_DATA_LANE: "1"
+      ZONAOK_HE_SCHEDULED_POSTMATCH: ${{ github.event_name == 'workflow_run' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -57,7 +53,13 @@ jobs:
           python rfep/test_he_data_lane.py
       - name: Planificar només actes i dades de finals recents
         id: gate
-        run: python rfep/auto_he.py gate --mode postmatch
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == workflow_run ]] && ! PYTHONPATH=rfep python -c 'from datetime import datetime,timezone; from auto_he import read; from auto_he_plan import scheduled_match_window,recent_postmatch; import sys; now=datetime.now(timezone.utc); sys.exit(0 if scheduled_match_window(read("agenda")["rows"],now) or any(recent_postmatch(r,now) for r in read("resultats")["rows"]) else 1)'; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python rfep/auto_he.py gate --mode postmatch
       - name: Instal·lar lector WebKit
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -72,10 +74,10 @@ jobs:
           if [[ "$rc" != 0 && "$rc" != 124 && "$rc" != 137 ]]; then exit "$rc"; fi
           python rfep/auto_he.py validate
       - name: Reutilitzar actes i reconstruir fitxes localment (sense RFEP)
-        if: steps.gate.outcome == 'success' && !cancelled()
+        if: steps.gate.outputs.run == 'true' && !cancelled()
         run: python rfep/reconstruir_fitxes_he.py esp
       - name: Conservar cua i publicar només dades postpartit
-        if: steps.gate.outcome == 'success' && !cancelled()
+        if: steps.gate.outputs.run == 'true' && !cancelled()
         run: |
           set -euo pipefail
           python rfep/auto_he.py decision

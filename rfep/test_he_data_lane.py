@@ -9,14 +9,15 @@ def result(mid,minutes,league="3568"):
             "homeScore":3,"awayScore":2,"finalDetectedAt":(now-timedelta(minutes=minutes)).isoformat()}
 recent=result("12345",3)
 old=result("12346",30)
-paused=result("12347",3,"3571")
+paused=result("12347",3,"3592")
 d={n:{"rows":[]} for n in ("agenda","directe","actes","incidencies","clubs","plantilles","resultats")}
-d["resultats"]["rows"]=[recent,old,paused]
+d["resultats"]["rows"]=[recent,old,paused,result("12348",3,"3571")]
 s=new_state({})
 plan_postmatch(d,s,now)
 assert "acta:3568:12345" in s["pending"]
 assert "acta:3568:12346" not in s["pending"]
-assert "acta:3571:12347" not in s["pending"]
+assert "acta:3592:12347" not in s["pending"]
+assert "acta:3571:12348" in s["pending"]
 assert "standings:3568" in s["pending"]
 assert all(v["kind"] in POSTMATCH_KINDS for v in s["pending"].values())
 plan_postmatch(d,s,now+timedelta(minutes=30))
@@ -81,3 +82,8 @@ s['pending']['stats:3568'].pop('forceRefresh')
 peer['failed']=[{'task':'stats:3568','error':'partial'}]
 assert reuse_postmatch(recovery,s,peer)==[]
 print('HE: actes, classificacions i estadistiques validades reutilitzades; dades parcials preservades.')
+
+# An old final with a newly corrected score is eligible, unlike video-only metadata.
+corrected=result('12399',90)
+corrected['scoreUpdatedAt']=(now-timedelta(minutes=2)).isoformat()
+assert recent_postmatch(corrected,now)

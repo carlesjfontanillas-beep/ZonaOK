@@ -7,7 +7,7 @@ MADRID=ZoneInfo('Europe/Madrid')
 REGULAR=('3568','3569','3571','3574','3575','3572','3573')
 CUPS=('3592','3593')
 LEAGUES=REGULAR+CUPS  # Historical validation: never remove existing data.
-PAUSED_LEAGUES=frozenset(('3571','3572','3573'))
+PAUSED_LEAGUES=frozenset(CUPS)  # 26/12: only the seven already-imported regular leagues.
 ACTIVE_LEAGUES=tuple(l for l in LEAGUES if l not in PAUSED_LEAGUES)
 ACTIVE_REGULAR=tuple(l for l in REGULAR if l not in PAUSED_LEAGUES)
 def task_enabled(kind,ident):
@@ -33,6 +33,28 @@ def time_of(r):
 def active_window(r,now):
     t=time_of(r)
     return bool(t and -timedelta(minutes=15)<=now.astimezone(MADRID)-t<timedelta(minutes=180))
+def scheduled_match_window(rows, now):
+    """Offline thirty-minute HE cadence, using the sporting day across midnight."""
+    local=now.astimezone(MADRID)
+    day=local.date()
+    starts={}
+    for r in rows:
+        if key(r.get('leagueId')) not in ACTIVE_REGULAR or not r.get('home') or not r.get('away'):
+            continue
+        if r.get('dateProvisional') or r.get('timeProvisional') or r.get('time')=='00:00':
+            continue
+        t=time_of(r)
+        if t and t.date() in (day,day-timedelta(days=1)):
+            starts.setdefault(t.date(),[]).append(t)
+    for games in starts.values():
+        end=max(games)+timedelta(hours=2)
+        # Last scheduled half-hour at or after last kickoff + 120 minutes.
+        if end.minute%30 or end.second:
+            end=end.replace(second=0,microsecond=0)+timedelta(minutes=30-end.minute%30)
+        if min(games)<=local<end+timedelta(minutes=30):
+            return True
+    return False
+
 def live_incidence_targets(rows, now, final_captures):
     """Include a just-finished match once so its last incidents are not lost."""
     targets=set()
@@ -336,10 +358,10 @@ def recent_postmatch(r,now):
     if key(r.get('leagueId')) not in ACTIVE_LEAGUES or not key(r.get('matchId')).isdigit() or not scores(r) or not FINAL.search(key(r.get('status'))):
         return False
     try:
-        seen=datetime.fromisoformat(key(r.get('finalDetectedAt') or r.get('scoreUpdatedAt')).replace('Z','+00:00'))
+        seen=datetime.fromisoformat(key(r.get('scoreUpdatedAt') or r.get('finalDetectedAt')).replace('Z','+00:00'))
     except (ValueError,TypeError):
         return False
-    return bool(seen.tzinfo and timedelta(0)<=now-seen<=timedelta(minutes=10))
+    return bool(seen.tzinfo and timedelta(0)<=now-seen<=timedelta(minutes=45 if os.environ.get('ZONAOK_HE_SCHEDULED_POSTMATCH')=='1' else 10))
 
 def plan_postmatch(docs,state,now):
     """Queue recent finals and retry delayed partial rankings after a later checkpoint."""

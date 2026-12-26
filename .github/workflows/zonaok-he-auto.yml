@@ -2,8 +2,8 @@ name: "ZonaOK - HE Import Live"
 run-name: ZonaOK - HE Import Live
 on:
   schedule:
-    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 * * * *'
-    - cron: '44 * * * *'
+    - cron: '0,30 * * * *'
+    - cron: '5 0,1 * * *'  # 02:05 Madrid: one eligible UTC slot per day
   push:
     branches: [main]
     paths:
@@ -74,7 +74,7 @@ jobs:
     needs: pausa_nadal
     if: ${{ needs.pausa_nadal.outputs.run == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 18
     env:
       PYTHONPATH: scripts
       EVENT: ${{ github.event_name }}
@@ -83,11 +83,14 @@ jobs:
       MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
       ACCESS_RESTORED: ${{ inputs.confirm_access_restored || false }}
       ZONAOK_NIGHT_KINDS: ${{ inputs.nightly && inputs.night_kinds || '' }}
-      ZONAOK_HOURLY_RECOVERY: ${{ (github.event.schedule == '44 * * * *' || inputs.mode == 'recover-pending' || github.event_name == 'push') && '1' || '0' }}
+      ZONAOK_HOURLY_RECOVERY: ${{ (inputs.mode == 'recover-pending') && '1' || '0' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
-        run: echo "IMPORT_DEADLINE=$(( $(date +%s) + 420 ))" >> "$GITHUB_ENV"
+        run: |
+          duration=420
+          if [[ "$EVENT" == schedule && "$CRON" == '5 0,1 * * *' ]]; then duration=1020; fi
+          echo "IMPORT_DEADLINE=$(( $(date +%s) + duration ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
         with:
           ref: main
@@ -123,6 +126,42 @@ jobs:
             PYTHONPATH=scripts:rfep python -c 'import json,os; from auto_he import state; s=state(); assert s.get("accessHold"), "No hi ha pausa pendent"; json.dump({"holdAt":s.get("holdAt"),"request":"operator-"+os.environ["GITHUB_RUN_ID"]},open(".github/zonaok-rfep-access-check.json","w"))'
             echo "mode=access-check" >> "$GITHUB_OUTPUT"
             echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Push validates the code but does not touch RFEP. Explicit access
+          # restoration above remains available to the operator.
+          if [[ "$EVENT" == push ]]; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$EVENT" == schedule ]]; then
+            if PYTHONPATH=scripts python -c 'from zonaok_match_cycle import he_access_held; import sys; sys.exit(0 if he_access_held() else 1)'; then
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [[ "$CRON" == '5 0,1 * * *' ]]; then
+              # Only the 02:05 Madrid slot, including DST. Do not retry
+              # the other UTC candidate or the second repeated autumn hour.
+              if ! PYTHONPATH=rfep python -c 'from datetime import datetime; from auto_he_plan import MADRID; n=datetime.now(MADRID); import sys; sys.exit(0 if n.hour==2 and n.minute>=5 and not (n.fold==0 and n.utcoffset()!=n.replace(fold=1).utcoffset()) else 1)'; then
+                echo 'run=false' >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              echo 'MATCH_CYCLE_ONLY=false' >> "$GITHUB_ENV"
+              echo 'ZONAOK_NIGHT_KINDS=calendar' >> "$GITHUB_ENV"
+              echo 'ZONAOK_HE_NIGHTLY_ONCE=1' >> "$GITHUB_ENV"
+              export MATCH_CYCLE_ONLY=false ZONAOK_NIGHT_KINDS=calendar ZONAOK_HE_NIGHTLY_ONCE=1
+              echo 'mode=agenda' >> "$GITHUB_OUTPUT"
+              python rfep/auto_he.py gate --mode agenda
+              exit 0
+            fi
+            if ! PYTHONPATH=rfep python -c 'from datetime import datetime,timezone; from auto_he import read; from auto_he_plan import scheduled_match_window; import sys; sys.exit(0 if scheduled_match_window(read("agenda")["rows"],datetime.now(timezone.utc)) else 1)'; then
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo 'ZONAOK_DIRECTE_ONLY=1' >> "$GITHUB_ENV"
+            export ZONAOK_DIRECTE_ONLY=1
+            echo 'mode=directe' >> "$GITHUB_OUTPUT"
+            python rfep/auto_he.py gate --mode directe
             exit 0
           fi
           if [[ "$ZONAOK_HOURLY_RECOVERY" == 1 ]]; then

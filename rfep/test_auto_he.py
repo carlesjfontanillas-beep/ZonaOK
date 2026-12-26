@@ -88,13 +88,13 @@ s=new_state({});s['failed']=[{'task':'stats:3592','error':'partial','at':(now-ti
 s['statsFingerprints']={l:fingerprint([r for r in d['resultats']['rows'] if r['leagueId']==l]) for l in LEAGUES}
 s['statsMissingColumns']={'3575':['RJ']}
 plan('jugadors',d,s,now)
-assert 'stats:3592' in s['pending'] and 'stats:3575' in s['pending'] and 'acta:3568:12345' not in s['pending']
+assert 'stats:3592' not in s['pending'] and 'stats:3575' in s['pending'] and 'acta:3568:12345' not in s['pending']
 s=new_state({});s['failed']=[{'task':'stats:3593','error':'old schema','at':now.isoformat()}]
-plan('retry-stats',d,s,now);assert list(s['pending'])==['stats:3593']
+plan('retry-stats',d,s,now);assert not s['pending']
 tick_now=datetime(2026,12,5,16,30,tzinfo=MADRID)
 s=new_state({});plan('tick',d,s,tick_now)
 assert s['completedSlots']=={'jugadors':'2026-12-05','actes':'2026-12-05','classificacions':'2026-12-05','agenda':'2026-12-05'}
-assert 'stats:3592' in s['pending'] and 'calendar:3568' in s['pending']
+assert 'stats:3592' not in s['pending'] and 'calendar:3568' in s['pending']
 s['pending'].clear();s['livePollAt']=tick_now.isoformat();plan('tick',d,s,tick_now+timedelta(minutes=1));assert not s['pending']
 s=new_state({'deniedResponses':[{'status':403}]});plan('tick',d,s,tick_now);assert not s['pending'] and not s['completedSlots']
 print('HE: finestres, prioritats, denegació, deduplicació, marcadors, calendari, recuperació i planificador de reserva validats offline.')
@@ -132,13 +132,13 @@ print('HE: recuperació LIVE fora de franja i acumulació d’incidències verif
 
 # Historical competitions are retained but never scheduled or merged from live.
 paused=copy.deepcopy(d)
-pr={**f,'leagueId':'3571','matchId':'98765','status':'LIVE','homeScore':1,'awayScore':0}
+pr={**f,'leagueId':'3592','matchId':'98765','status':'LIVE','homeScore':1,'awayScore':0}
 paused['agenda']=packet([pr]);paused['directe']=packet([pr]);paused['resultats']=packet([])
-s=new_state({});s['pending']['stats:3571']={'kind':'stats','id':'3571','attempts':0,'queuedAt':now.isoformat()}
+s=new_state({});s['pending']['stats:3592']={'kind':'stats','id':'3592','attempts':0,'queuedAt':now.isoformat()}
 plan('directe',paused,s,now);assert not s['pending']
 plan('cycle',paused,s,now);assert all(task_enabled(x['kind'],x['id']) for x in s['pending'].values())
 before=copy.deepcopy(paused);merge_live(paused,{'rows':[{**pr,'status':'FINAL','homeScore':3}],'errors':[]});assert paused==before
-print('HE: competicions 3571, 3572 i 3573 congelades; historial conservat.')
+print('HE: Supercopes 3592/3593 congelades; set lligues vigents, historial conservat.')
 
 # Adaptive budgets and capture limits are conservative and bounded.
 s=new_state({})
@@ -192,3 +192,17 @@ assert len(union_events([play],[{**same,'period':'P1'}]))==2
 card={**play,'event':'card','score':'','cardType':'blue'}
 assert len(union_events([card],[{**card,'eventId':'red-id','cardType':'red'}]))==2
 print('HE: relectura Live/Acta sense duplicats i jugades simultànies preservades.')
+
+# 26/12: all seven existing league IDs, no new/old cups. Offline gating.
+assert set(ACTIVE_LEAGUES)==set(REGULAR)=={'3568','3569','3571','3572','3573','3574','3575'}
+assert all(task_enabled('calendar', lid) for lid in REGULAR)
+assert not any(task_enabled('calendar', lid) for lid in ('3592','3593','9999'))
+assert not scheduled_match_window([],now)
+assert not scheduled_match_window([{**f,'leagueId':'3592'}],now+timedelta(hours=1))
+assert not scheduled_match_window([f],now)
+assert scheduled_match_window([f],now+timedelta(minutes=30))
+assert scheduled_match_window([f],now+timedelta(hours=2,minutes=30))
+assert not scheduled_match_window([f],now+timedelta(hours=3))
+late_evening={**f,'time':'22:30'}
+assert scheduled_match_window([late_evening],datetime(2026,12,6,0,30,tzinfo=MADRID))
+assert not scheduled_match_window([late_evening],datetime(2026,12,6,1,0,tzinfo=MADRID))
