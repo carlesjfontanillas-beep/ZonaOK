@@ -54,8 +54,15 @@
   return;
  }
  // Memorize the physical page before the address bar is updated.
- const page=root.location.pathname.split('/').pop()||'index.html';
- if(!own(pages,page))return;
+ const tail=root.location.pathname.split('/').pop()||'index.html';
+ // Pages may serve foo.html directly at /foo before considering foo/index.html.
+ const page=own(pages,tail)?tail:own(pages,tail+'.html')?tail+'.html':'';
+ if(!page)return;
+ const directSlug=tail!==page?tail:'';
+ if(directSlug==='ajuda'||(directSlug==='torneigs'&&!new URL(root.location.href).searchParams.has('torneig')&&new URL(root.location.href).searchParams.get('app')!=='1')){
+  const entry=targetURL(directSlug,root.location.href,base);
+  if(entry&&entry.href!==root.location.href){root.location.replace(entry.href);return}
+ }
  root.ZonaOKRoutes=Object.freeze({page,cleanURL:(route)=>cleanURL(route,root.location.href,base)?.href});
  const openDialog=s=>doc.querySelector(s+'[open]');
  function current(){
