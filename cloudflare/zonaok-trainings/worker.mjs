@@ -641,6 +641,59 @@ const psWrap=p=>psB64(p,344,344); // RSA-OAEP 2048-bit encrypted 32-byte key
 const psHash=(profile,kind,id,secret)=>backupHash('ZonaOK profile v1:'+profile+':'+kind+':'+id+':'+secret);
 const psDevice=(d)=>d&&psId.test(d.id)&&psHex.test(d.hash)&&psPub(d.pub)&&psWrap(d.wrap);
 const psDDL='CREATE TABLE IF NOT EXISTS private_profiles_v1 (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, state TEXT NOT NULL)';
+// Extended encrypted profiles: one authenticated snapshot, segmented only in storage.
+// The ciphertext (including photos) is opaque; no public upload, no extra credentials.
+// Every segment is committed with the profile revision in a D1 transaction.
+const psMax=10000000,psChunkSize=480000,psStoreLimit=200000000;
+const psChunkDDL='CREATE TABLE IF NOT EXISTS private_profile_chunks_v1 (id TEXT NOT NULL REFERENCES private_profiles_v1(id) ON DELETE CASCADE,ref TEXT NOT NULL,n INTEGER NOT NULL,bytes INTEGER NOT NULL,ciphertext TEXT NOT NULL,PRIMARY KEY(id,ref,n))';
+const psIsChunk=p=>!!p&&typeof p.ref==='string';
+const psNewRef=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const psPreparePacket=p=>{
+ if(!psPacket(p,psMax))return null;
+ if(p.ciphertext.length<=1200000)return {stored:p,parts:[]};
+ const parts=[];for(let i=0;i<p.ciphertext.length;i+=psChunkSize)parts.push(p.ciphertext.slice(i,i+psChunkSize));
+ return {stored:{iv:p.iv,ref:psNewRef(),count:parts.length,bytes:p.ciphertext.length},parts};
+};
+async function psPacketRead(db,id,stored){
+ if(!psIsChunk(stored))return stored;
+ await db.prepare(psChunkDDL).run();
+ const {results}=await db.prepare('SELECT n,ciphertext FROM private_profile_chunks_v1 WHERE id=? AND ref=? ORDER BY n').bind(id,stored.ref).all();
+ if(results.length!==stored.count||results.some((r,i)=>r.n!==i||r.ciphertext.length>psChunkSize))return null;
+ const packet={iv:stored.iv,ciphertext:results.map(r=>r.ciphertext).join('')};
+ return packet.ciphertext.length===stored.bytes&&psPacket(packet,psMax)?packet:null;
+}
+async function psCommit(db,id,rev,next,previousPacket){
+ const packet=next.packet;
+ // Only an actual newly supplied ciphertext triggers a packet replacement.
+ // Existing manifest is carried forward unchanged for invites/joins.
+ const prep=psIsChunk(packet)?{stored:packet,parts:[]}:psPreparePacket(packet);
+ if(!prep)return null;
+ const state=JSON.stringify({...next,packet:prep.stored});
+ const replacing=!psIsChunk(packet)&&!!previousPacket&&psIsChunk(previousPacket);
+ if(!prep.parts.length&&!replacing){
+  const stmt=rev===0?
+    db.prepare('INSERT INTO private_profiles_v1(id,rev,state) VALUES (?,1,?) ON CONFLICT(id) DO NOTHING RETURNING rev').bind(id,state):
+    db.prepare('UPDATE private_profiles_v1 SET rev=rev+1,state=? WHERE id=? AND rev=? RETURNING rev').bind(state,id,rev);
+  return (await stmt.first())?.rev||0;
+ }
+ await db.prepare(psChunkDDL).run();
+ const ref=prep.stored.ref||null,newBytes=prep.parts.length?prep.stored.bytes:0;
+ const oldBytes=psIsChunk(previousPacket)?previousPacket.bytes:0;
+ // Global dedicated photo storage cap protects shared D1 storage. The sum
+ // uses byte lengths only and the guard runs in the same transaction.
+ const guard='COALESCE((SELECT SUM(bytes) FROM private_profile_chunks_v1),0)-?+?<=?';
+ const stmt=rev===0?
+  db.prepare('INSERT INTO private_profiles_v1(id,rev,state) SELECT ?,1,? WHERE '+guard+' ON CONFLICT(id) DO NOTHING').bind(id,state,oldBytes,newBytes,psStoreLimit):
+  db.prepare('UPDATE private_profiles_v1 SET rev=rev+1,state=? WHERE id=? AND rev=? AND '+guard).bind(state,id,rev,oldBytes,newBytes,psStoreLimit);
+ const gate='EXISTS(SELECT 1 FROM private_profiles_v1 WHERE id=? AND rev=? AND state=?)';
+ const batch=[stmt];
+ for(let i=0;i<prep.parts.length;i++)batch.push(db.prepare('INSERT INTO private_profile_chunks_v1 (id,ref,n,bytes,ciphertext) SELECT ?,?,?,?,? WHERE '+gate).bind(id,ref,i,prep.parts[i].length,prep.parts[i],id,rev+1,state));
+ // Gate includes exact state (random reference for every segmented write).
+ // A stale request cannot delete a winner's chunks even if rev now matches.
+ if(replacing)batch.push(db.prepare('DELETE FROM private_profile_chunks_v1 WHERE id=? AND ref=? AND '+gate).bind(id,previousPacket.ref,id,rev+1,state));
+ const result=await db.batch(batch);
+ return result[0].meta?.changes?rev+1:0;
+}
 async function profileSyncRoute(req,env,origin,url){
  const err=(error,status)=>reply({error},status,origin),ok=x=>reply({schema:'zonaok-profile-sync-v1',...x},200,origin);
  if(!origins.has(origin)||url.search)return err('origin',403);
@@ -649,10 +702,22 @@ async function profileSyncRoute(req,env,origin,url){
  if(env.PROFILE_SYNC_ENABLED!=='yes'||!env.TRAININGS)return err('not_enabled',503);
  const db=env.TRAININGS;
  try{
-  const p=await body(req,1350000);
+  const p=await body(req,psMax+150000);
+  const extended=p?.chunked===true, packetOK=x=>psPacket(x,extended?psMax:1200000);
   if(!p||!psId.test(p.profile)||typeof p.action!=='string')return err('payload',400);
   const a=p.action,id=p.profile,now=Date.now();
-  if(a==='availability')return ok({enabled:true});
+  if(a==='availability')return ok({enabled:true,chunked:true,maxCiphertext:psMax});
+  // Rate-limit new transport requests before loading large profile state; independent from legacy quotas.
+  if(extended){
+   const ip=await backupHash('ZonaOK profile photo quota:'+String(env.TRAINING_PUBLISH_KEY||'')+':'+(req.headers.get('CF-Connecting-IP')||'unknown'));
+   await db.prepare('CREATE TABLE IF NOT EXISTS private_profile_quota_v1 (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)').run();
+   const min=Math.floor(now/60000);
+   for(const [bucket,max] of [['photo:'+ip+':'+min,60],['photo:global:'+min,2000]]){
+    const quota=await db.prepare('INSERT INTO private_profile_quota_v1 (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,(min+2)*60000,max).run();
+    if(!quota.meta?.changes)return err('rate',429);
+   }
+   await db.prepare('DELETE FROM private_profile_quota_v1 WHERE expires<?').bind(now).run();
+  }
   // Creation and unauthenticated probes are rate limited using independent quota table.
   if(['create','invite-read','join','recover-read','recover'].includes(a)){
    const ip=await backupHash('ZonaOK profile quota:'+String(env.TRAINING_PUBLISH_KEY||'')+':'+(req.headers.get('CF-Connecting-IP')||'unknown'));
@@ -672,10 +737,10 @@ async function profileSyncRoute(req,env,origin,url){
   await db.prepare(psDDL).run();
   if(a==='create'){
    const d=p.device,r=p.recovery;
-   if(!psDevice(d)||!r||!psHex.test(r.hash)||!psPub(r.pub)||!psWrap(r.wrap)||!psPacket(r.sealed,12000)||!psPacket(p.packet))return err('payload',422);
-   const state={epoch:1,packet:p.packet,devices:{[d.id]:{hash:d.hash,pub:d.pub,wrap:d.wrap,added:now}},recovery:{hash:r.hash,pub:r.pub,wrap:r.wrap,sealed:r.sealed},invite:null};
-   const row=await db.prepare('INSERT INTO private_profiles_v1(id,rev,state) VALUES (?,1,?) ON CONFLICT(id) DO NOTHING RETURNING rev').bind(id,JSON.stringify(state)).first();
-   return row?ok({rev:1,epoch:1}):err('conflict',409);
+   if(!psDevice(d)||!r||!psHex.test(r.hash)||!psPub(r.pub)||!psWrap(r.wrap)||!psPacket(r.sealed,12000)||!packetOK(p.packet))return err('payload',422);
+   const state={epoch:1,...(extended?{transport:2}:{}),packet:p.packet,devices:{[d.id]:{hash:d.hash,pub:d.pub,wrap:d.wrap,added:now}},recovery:{hash:r.hash,pub:r.pub,wrap:r.wrap,sealed:r.sealed},invite:null};
+   const created=await psCommit(db,id,0,state,null);
+   return created?ok({rev:1,epoch:1}):err('conflict',409);
   }
   const row=await db.prepare('SELECT rev,state FROM private_profiles_v1 WHERE id=?').bind(id).first();
   if(!row)return err('permission',401);
@@ -685,43 +750,50 @@ async function profileSyncRoute(req,env,origin,url){
   const d=auth&&s.devices[auth[1]];
   const authorized=!!d&&d.hash===hash;
   const own=auth?.[1];
-  const info=dev=>({rev,epoch:s.epoch,packet:s.packet,wrap:s.devices[dev].wrap,devices:Object.entries(s.devices).map(([id,v])=>({id,pub:v.pub,added:v.added})),recoveryPub:s.recovery.pub});
+  const info=dev=>({rev,epoch:s.epoch,wrap:s.devices[dev].wrap,devices:Object.entries(s.devices).map(([id,v])=>({id,pub:v.pub,added:v.added})),recoveryPub:s.recovery.pub});
   const save=async next=>{
-   const hit=await db.prepare('UPDATE private_profiles_v1 SET rev=rev+1,state=? WHERE id=? AND rev=? RETURNING rev').bind(JSON.stringify(next),id,rev).first();
-   return hit?ok({rev:hit.rev,epoch:next.epoch}):err('conflict',409);
+   const hit=await psCommit(db,id,rev,next,s.packet);
+   return hit?ok({rev:hit,epoch:next.epoch}):err('conflict',409);
   };
   if(a==='invite-read'||a==='join'){
    const i=s.invite;
    if(!i||i.expires<=now||!psId.test(p.invite)||p.invite!==i.id||!psSecret.test(p.secret)||await psHash(id,'invite',i.id,p.secret)!==i.hash)return err('permission',401);
+   if((s.transport===2||psIsChunk(s.packet))&&!extended)return err('upgrade_required',409);
    if(a==='invite-read')return ok({rev,epoch:s.epoch,sealed:i.sealed});
    if(p.rev!==rev||p.epoch!==s.epoch)return err('conflict',409);
    if(!psDevice(p.device)||s.devices[p.device.id]||Object.keys(s.devices).length>=12)return err('device',422);
-   const n=p.device;return save({...s,invite:null,devices:{...s.devices,[n.id]:{hash:n.hash,pub:n.pub,wrap:n.wrap,added:now}}});
+   const n=p.device;return await save({...s,invite:null,devices:{...s.devices,[n.id]:{hash:n.hash,pub:n.pub,wrap:n.wrap,added:now}}});
   }
   if(a==='recover-read'||a==='recover'){
    if(!psSecret.test(p.secret)||await psHash(id,'recovery','',p.secret)!==s.recovery.hash)return err('permission',401);
+   if((s.transport===2||psIsChunk(s.packet))&&!extended)return err('upgrade_required',409);
    if(a==='recover-read')return ok({rev,epoch:s.epoch,sealed:s.recovery.sealed,wrap:s.recovery.wrap,pub:s.recovery.pub});
    if(p.rev!==rev||p.epoch!==s.epoch)return err('conflict',409);
    if(!psDevice(p.device)||s.devices[p.device.id]||Object.keys(s.devices).length>=12)return err('device',422);
-   const n=p.device;return save({...s,invite:null,devices:{...s.devices,[n.id]:{hash:n.hash,pub:n.pub,wrap:n.wrap,added:now}}});
+   const n=p.device;return await save({...s,invite:null,devices:{...s.devices,[n.id]:{hash:n.hash,pub:n.pub,wrap:n.wrap,added:now}}});
   }
   if(!authorized)return err('permission',401);
-  if(a==='read')return ok(info(own));
+  if((s.transport===2||psIsChunk(s.packet))&&!extended)return err('upgrade_required',409);
+  if(a==='read'){
+   if(extended&&p.ifRev===rev&&p.ifEpoch===s.epoch)return ok({...info(own),unchanged:true});
+   const packet=await psPacketRead(db,id,s.packet);
+   return packet?ok({...info(own),packet}):err('conflict',409);
+  }
   if(p.rev!==rev||p.epoch!==s.epoch)return err('conflict',409);
-  if(a==='write'&&psPacket(p.packet))return save({...s,packet:p.packet});
-  if(a==='invite'&&psId.test(p.invite)&&psHex.test(p.hash)&&psPacket(p.sealed,3000))return save({...s,invite:{id:p.invite,hash:p.hash,sealed:p.sealed,expires:now+5*60000}});
+  if(a==='write'&&packetOK(p.packet))return await save({...s,...(extended?{transport:2}:{}),packet:p.packet});
+  if(a==='invite'&&psId.test(p.invite)&&psHex.test(p.hash)&&psPacket(p.sealed,3000))return await save({...s,invite:{id:p.invite,hash:p.hash,sealed:p.sealed,expires:now+5*60000}});
   // Revocation and key rotation use one atomic revision, invalidating any pending invitation.
-  if(a==='revoke'&&psId.test(p.target)&&s.devices[p.target]&&psPacket(p.packet)&&psWrap(p.recoveryWrap)){
+  if(a==='revoke'&&psId.test(p.target)&&s.devices[p.target]&&packetOK(p.packet)&&psWrap(p.recoveryWrap)){
    const remaining=Object.keys(s.devices).filter(id=>id!==p.target);
    if(!p.wraps||Object.keys(p.wraps).length!==remaining.length||!remaining.every(id=>psWrap(p.wraps[id])))return err('wraps',422);
    const devices=Object.fromEntries(remaining.map(id=>[id,{...s.devices[id],wrap:p.wraps[id]}]));
-   return save({...s,epoch:s.epoch+1,devices,invite:null,packet:p.packet,recovery:{...s.recovery,wrap:p.recoveryWrap}});
+   return await save({...s,...(extended?{transport:2}:{}),epoch:s.epoch+1,devices,invite:null,packet:p.packet,recovery:{...s.recovery,wrap:p.recoveryWrap}});
   }
-  if(a==='rotate-recovery'&&psPacket(p.packet)&&p.recovery&&psHex.test(p.recovery.hash)&&psPub(p.recovery.pub)&&psWrap(p.recovery.wrap)&&psPacket(p.recovery.sealed,12000)){
+  if(a==='rotate-recovery'&&packetOK(p.packet)&&p.recovery&&psHex.test(p.recovery.hash)&&psPub(p.recovery.pub)&&psWrap(p.recovery.wrap)&&psPacket(p.recovery.sealed,12000)){
    const ids=Object.keys(s.devices);
    if(!p.wraps||Object.keys(p.wraps).length!==ids.length||!ids.every(id=>psWrap(p.wraps[id])))return err('wraps',422);
    const devices=Object.fromEntries(ids.map(id=>[id,{...s.devices[id],wrap:p.wraps[id]}]));
-   return save({...s,epoch:s.epoch+1,devices,invite:null,packet:p.packet,recovery:{hash:p.recovery.hash,pub:p.recovery.pub,wrap:p.recovery.wrap,sealed:p.recovery.sealed}});
+   return await save({...s,...(extended?{transport:2}:{}),epoch:s.epoch+1,devices,invite:null,packet:p.packet,recovery:{hash:p.recovery.hash,pub:p.recovery.pub,wrap:p.recovery.wrap,sealed:p.recovery.sealed}});
   }
   return err('action',400);
  }catch{return err('storage_unavailable',503);}
@@ -932,5 +1004,6 @@ export default {async fetch(req,env){
    return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data).record},200,origin);
  }catch(e){if(String(e?.message).includes('UNIQUE constraint failed'))return err('duplicate',409);return err('storage',503);}
 }};
+
 
 
