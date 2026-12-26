@@ -1,10 +1,8 @@
 name: "ZonaOK · Browse AI · Prova de connexió"
+# Pausat per Carles el 26/12: no reiniciar fins que la configuració estigui validada.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/browse-ai-connection-test.yml'
+
 permissions: {}
 jobs:
   pausa_nadal:
@@ -15,16 +13,12 @@ jobs:
     outputs:
       run: ${{ steps.termini.outputs.run }}
     steps:
-      - name: Reactivació automàtica 28/12/2026 a les 00:00 (Europe/Madrid)
+      - name: Browse AI en pausa fins a validació explícita
         id: termini
         shell: bash
         run: |
-          if (( $(date -u +%s) >= $(date -u -d '2026-12-27 23:00:00 UTC' +%s) )); then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Importacions en pausa fins al 28/12/2026 a les 00:00 Europe/Madrid."
-          fi
+          echo "run=false" >> "$GITHUB_OUTPUT"
+          echo "Browse AI en pausa per decisió de Carles (26/12/2026)."
   check:
     needs: pausa_nadal
     if: ${{ needs.pausa_nadal.outputs.run == 'true' }}

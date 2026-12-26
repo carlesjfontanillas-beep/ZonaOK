@@ -419,13 +419,22 @@ def runs(workflow):
     return api(f"actions/workflows/{workflow}/runs?branch=main&per_page=30")["workflow_runs"]
 
 
-# Pausa operativa: no demanis execucions de fluxos HC desactivats a Actions.
-# Retira només l'entrada corresponent quan es decideixi reactivar el flux.
+# 26/12: lectura HC concentrada en un únic control adaptatiu i una agenda nocturna.
+# Els supervisors compartits no poden disparar lectures HC addicionals.
+# No afecta Push (dades publicades), HE, WS ni les execucions manuals explícites.
 PAUSED_HC_DISPATCHES = frozenset({
     "zonaok-hc-import-live.yml",
     "zonaok-hc-agenda-recovery.yml",
     "zonaok-hc-data.yml",
     "zonaok-nocturn-hc-agenda.yml",
+    "zonaok-nocturn-hc-actes.yml",
+    "zonaok-nocturn-hc-classificacions.yml",
+    "zonaok-nocturn-hc-jugadors.yml",
+    "zonaok-auto-agenda.yml",
+    "zonaok-auto-actes.yml",
+    "zonaok-actes-live.yml",
+    "zonaok-auto-directe.yml",
+    "zonaok-classificacions-auto.yml",
 })
 
 
