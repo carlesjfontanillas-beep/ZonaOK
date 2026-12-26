@@ -33,6 +33,10 @@ def plan(rows, day):
     while slots[-1]+timedelta(hours=2)<last:
         slots.append(slots[-1]+timedelta(hours=2))
     if last!=slots[-1]:
+        # Avoid a redundant ordinary pass very close to the mandatory closure.
+        # Keep the first control even when a single match makes the gap short.
+        if len(slots)>1 and last-slots[-1]<=timedelta(minutes=30):
+            slots.pop()
         slots.append(last)
     return [{"at": t.isoformat(),"day":day.isoformat(),"closing":t==last} for t in slots]
 

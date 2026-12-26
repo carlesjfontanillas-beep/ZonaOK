@@ -20,6 +20,9 @@ class Slots(unittest.TestCase):
         self.assertEqual(plan(rows,D),[])
     def test_final_preserves_start(self):
         self.assertEqual(plan([fixture('20:00')],D),plan([dict(fixture('20:00'),status='FINAL')],D))
+    def test_remove_near_duplicate_closing(self):
+        rows=[fixture('09:00'),fixture('20:45')]
+        self.assertEqual([x['at'][11:16] for x in plan(rows,D)],['10:30','12:30','14:30','16:30','18:30','20:30','22:45'])
     def test_closing_exact_no_duplicate(self):
         r=plan([fixture('10:00'),fixture('11:30')],D)
         self.assertEqual([x['at'][11:16] for x in r],['11:30','13:30'])
