@@ -50,9 +50,9 @@ function auth(request, env) {
   let diff=0; for(let i=0;i<token.length;i++) diff |= token.charCodeAt(i)^supplied.charCodeAt(i);
   return diff===0;
 }
-export default { async scheduled(controller, env) { if (!env.DB) return; await env.DB.prepare("DELETE FROM daily_opens WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_sketch WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_visits WHERE day < date('now', '-13 months')").run(); }, async fetch(request, env) {
+const statsWorker = { async scheduled(controller, env) { if (!env.DB) return; await env.DB.prepare("DELETE FROM daily_opens WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_sketch WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_visits WHERE day < date('now', '-13 months')").run(); }, async fetch(request, env) {
   const origin=request.headers.get("origin") || "";
-  if (origin && origin !== ORIGIN) return response({error:"forbidden"},403,ORIGIN);
+  if (origin && origin !== ORIGIN && origin !== "https://zonaok.github.io") return response({error:"forbidden"},403,ORIGIN);
   if (request.method === "OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":ORIGIN,"access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type, authorization","access-control-max-age":"86400","vary":"Origin"}});
   const url=new URL(request.url);
   if (url.pathname === "/health" && request.method === "GET") return response({ok:true,service:"zonaok-stats"});
@@ -101,3 +101,14 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
   }
   return response({error:"not_found"},404);
 }};
+
+// Parallel deployment: only the two ZonaOK origins, preserving all handler checks and bindings.
+const originalZonaOKFetch = statsWorker.fetch.bind(statsWorker);
+statsWorker.fetch = async (request, env, ctx) => {
+  const res = await originalZonaOKFetch(request, env, ctx);
+  if (request.headers.get("Origin") !== "https://zonaok.github.io" || res.headers.get("Access-Control-Allow-Origin") !== ORIGIN) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Access-Control-Allow-Origin", "https://zonaok.github.io");
+  return new Response(res.body, {status:res.status,statusText:res.statusText,headers});
+};
+export default statsWorker;
