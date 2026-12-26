@@ -1396,7 +1396,13 @@
       "lat": 41.446656,
       "lon": 2.232948,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i"
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "email": "info@hoqueibadalona.cat",
+      "emailSource": "https://hoqueibadalona.cat/contacte/",
+      "contactSource": "https://hoqueibadalona.cat/contacte/",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://hoqueibadalona.cat/",
+      "websiteSource": "https://hoqueibadalona.cat/contacte/"
     },
     {
       "id": "332",
@@ -1700,7 +1706,7 @@
         {
           "name": "PISTA 2 LA SEU D URGELL",
           "addressHint": "Avinguda del Camí Ral de Cerdanya, 36, 25700 La Seu d'Urgell, Lleida",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-2-la-seu-d-urgell-168",
+          "addressSource": "https://hoqueicadi.cat/contacte/",
           "federations": [
             "HC"
           ],
@@ -1723,7 +1729,9 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "address": "Av. del Camí Ral de Cerdanya, 36, La Seu d’Urgell",
+          "location": "La Seu d’Urgell"
         }
       ],
       "homeVenueStatus": "verified",
@@ -1734,7 +1742,13 @@
       "lat": 42.359528,
       "lon": 1.466704,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i"
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "email": "comunicacio@hoqueicadi.cat",
+      "emailSource": "https://www.laseu.cat/viure-a-la-seu/esports/clubs-i-entitats/chpa-cadi",
+      "contactSource": "https://hoqueicadi.cat/contacte/",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://hoqueicadi.cat/",
+      "websiteSource": "https://hoqueicadi.cat/contacte/"
     },
     {
       "id": "238",
@@ -1893,7 +1907,7 @@
         {
           "name": "PISTA LA CLOTA",
           "addressHint": "Carrer de la Granja Vella, 1, Horta-Guinardó, 08035 Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-la-clota-131",
+          "addressSource": "https://beteve.cat/societat/aigua-freda-robatoris-queixes-mal-estat-pista-poliesportiva-clota/",
           "federations": [
             "HC"
           ],
@@ -1916,7 +1930,9 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "address": "Carrer de la Granja Vella, Barcelona",
+          "location": "Barcelona"
         },
         {
           "name": "ESCOLA CLARET",
@@ -1985,7 +2001,9 @@
       "homeVenueStatus": "verified",
       "venue": "PISTA LA CLOTA",
       "venueLabel": "PISTA LA CLOTA",
-      "locationType": "Pista habitual · partits locals recurrents · ubicació pendent"
+      "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+      "venueAddress": "Carrer de la Granja Vella, Barcelona",
+      "venueLocation": "Barcelona"
     },
     {
       "id": "310",
@@ -2193,7 +2211,13 @@
       "lat": 41.669362,
       "lon": 2.328129,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i"
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "email": "chfranqueses@hotmail.com",
+      "emailSource": "https://www.hoqueilesfranqueses.cat/el-club/",
+      "contactSource": "https://www.hoqueilesfranqueses.cat/el-club/",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://www.hoqueilesfranqueses.cat/",
+      "websiteSource": "https://www.hoqueilesfranqueses.cat/el-club/"
     },
     {
       "id": "313",
@@ -2474,7 +2498,13 @@
       "lon": 2.02041,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "okmolins@gmail.com",
+      "emailSource": "https://clubhoqueimolins.cat/casal/",
+      "contactSource": "https://clubhoqueimolins.cat/casal/",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://clubhoqueimolins.cat/",
+      "websiteSource": "https://clubhoqueimolins.cat/casal/"
     },
     {
       "id": "340",
@@ -2923,13 +2953,13 @@
         {
           "name": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
           "addressHint": "30, Carrer Sebastià Juan Arbó, 10, 43870 Amposta, Tarragona",
-          "addressSource": "https://hoqueicat.cat/pistes/pavello-municipal-d-esports-d-amposta-41",
+          "addressSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
           "federations": [
             "HC"
           ],
           "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
           "homeMatches": 62,
-          "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+          "locationType": "Pista habitual · partits locals recurrents",
           "actaVerification": {
             "leagueId": "4821",
             "matchId": "161510",
@@ -2946,17 +2976,32 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "lat": 40.706064,
+          "lon": 0.58249,
+          "location": "Amposta",
+          "address": "C. Sebastià Juan Arbó, 2, Amposta",
+          "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+          "coordinateSourceDate": "2026-12-26",
+          "coordinateVerificationSource": "https://www.amposta.cat/cataleg/cs.php?id=10",
+          "coordinateVerifiedAt": "2026-12-26"
         }
       ],
       "homeVenueStatus": "verified",
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
       "venueLabel": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
-      "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+      "locationType": "Pista habitual · partits locals recurrents",
       "email": "clubhoqueipatinsamposta@gmail.com",
       "emailSource": "https://amposta.cat/participacio/directori-associacions-i-entitats/",
       "contactSourceDate": "2026-12-26",
-      "contactSource": "https://amposta.cat/participacio/directori-associacions-i-entitats/"
+      "contactSource": "https://amposta.cat/participacio/directori-associacions-i-entitats/",
+      "venueAddress": "C. Sebastià Juan Arbó, 2, Amposta",
+      "venueLocation": "Amposta",
+      "lat": 40.706064,
+      "lon": 0.58249,
+      "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "pinSourceDate": "2026-12-26"
     },
     {
       "id": "520",
@@ -3179,7 +3224,13 @@
       "lon": 2.083381,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "info.clubhoqueiprat@gmail.com",
+      "emailSource": "https://www.barcelona.cat/barcelonainclusiva/ca/fitxa_club_hoquei_prat_660.html",
+      "contactSource": "https://www.clubhoqueiprat.com/",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://www.clubhoqueiprat.com/",
+      "websiteSource": "https://www.clubhoqueiprat.com/"
     },
     {
       "id": "276",
@@ -3243,7 +3294,11 @@
       "lat": 41.496471,
       "lon": 2.352143,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i"
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "email": "chpremia@gmail.com",
+      "emailSource": "https://premiademar.cat/fitxa.php?id=10532",
+      "contactSource": "https://premiademar.cat/fitxa.php?id=10532",
+      "contactSourceDate": "2026-12-26"
     },
     {
       "id": "278",
@@ -3730,7 +3785,11 @@
       "lon": 0.771987,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "cpbell-lloc@gmail.com",
+      "emailSource": "https://www.bell-lloc.cat/esdeveniments/hoquei-patins",
+      "contactSource": "https://www.bell-lloc.cat/esdeveniments/hoquei-patins",
+      "contactSourceDate": "2026-12-26"
     },
     {
       "id": "517",
@@ -4038,7 +4097,13 @@
       "lat": 41.796015,
       "lon": 2.225848,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i"
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "email": "informacio@cpcentelles.cat",
+      "emailSource": "https://www.centelles.cat/coneixer/entitats/entitats-esportives",
+      "contactSource": "https://www.centelles.cat/coneixer/entitats/entitats-esportives",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://www.cpcentelles.cat/",
+      "websiteSource": "https://www.centelles.cat/coneixer/entitats/entitats-esportives"
     },
     {
       "id": "360",
@@ -4179,13 +4244,13 @@
         {
           "name": "PISTA MUNICIPAL FOLGUEROLES",
           "addressHint": "Carrer Font de la Sala, 1, 08519 Folgueroles, Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-municipal-folgueroles-161",
+          "addressSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
           "federations": [
             "HC"
           ],
           "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
           "homeMatches": 7,
-          "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+          "locationType": "Pista habitual · partits locals recurrents",
           "homeEvidence": {
             "playedHomeMatches": 6,
             "verifiedActHomeMatches": 6,
@@ -4196,7 +4261,15 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "lat": 41.93727,
+          "lon": 2.318449,
+          "location": "Folgueroles",
+          "address": "C. Font de la Sala, s/n, Folgueroles",
+          "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+          "coordinateSourceDate": "2026-12-26",
+          "coordinateVerificationSource": "https://www.folgueroles.cat/municipi/equipaments/pista-municipal-.html",
+          "coordinateVerifiedAt": "2026-12-26"
         }
       ],
       "homeVenueStatus": "verified",
@@ -4207,7 +4280,11 @@
       "lat": 41.939548,
       "lon": 2.321344,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i"
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "email": "clubpatifolgueroles@fecapa.cat",
+      "emailSource": "https://www.folgueroles.cat/municipi/entitats-i-associacions/club-pati-folgueroles.html?lang=ca",
+      "contactSource": "https://www.folgueroles.cat/municipi/entitats-i-associacions/club-pati-folgueroles.html?lang=ca",
+      "contactSourceDate": "2026-12-26"
     },
     {
       "id": "314",
@@ -4341,7 +4418,11 @@
       "lon": 2.735317,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "clubpatimalgrat@gmail.com",
+      "emailSource": "https://www.ajmalgrat.cat/adreces-i-telefons/club-pati-malgrat-hoquei.html",
+      "contactSource": "https://www.ajmalgrat.cat/adreces-i-telefons/club-pati-malgrat-hoquei.html",
+      "contactSourceDate": "2026-12-26"
     },
     {
       "id": "260",
@@ -4555,13 +4636,13 @@
         {
           "name": "PISTA POLIESPORTIVA MONJOS",
           "addressHint": "Avinguda de Cal Rubió, 0 S N, 08730 Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-poliesportiva-monjos-130",
+          "addressSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
           "federations": [
             "HC"
           ],
           "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
           "homeMatches": 27,
-          "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+          "locationType": "Pista habitual · partits locals recurrents",
           "homeEvidence": {
             "playedHomeMatches": 23,
             "verifiedActHomeMatches": 22,
@@ -4572,7 +4653,15 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "lat": 41.322392,
+          "lon": 1.665167,
+          "location": "Santa Margarida i els Monjos",
+          "address": "Av. Catalunya, 13-15, Santa Margarida i els Monjos",
+          "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+          "coordinateSourceDate": "2026-12-26",
+          "coordinateVerificationSource": "https://www.santamargaridaielsmonjos.cat/directori/equipaments-esportius/pistes-d-esport-municipal",
+          "coordinateVerifiedAt": "2026-12-26"
         }
       ],
       "homeVenueStatus": "verified",
@@ -4828,7 +4917,13 @@
       "lon": 2.312618,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "cprodahoquei@gmail.com",
+      "emailSource": "https://www.cproda.cat/patrocinadors/",
+      "contactSource": "https://www.cproda.cat/patrocinadors/",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://www.cproda.cat/",
+      "websiteSource": "https://www.cproda.cat/patrocinadors/"
     },
     {
       "id": "289",
@@ -6564,7 +6659,7 @@
         {
           "name": "PISTA LA CLOTA",
           "addressHint": "Carrer de la Granja Vella, 1, Horta-Guinardó, 08035 Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-la-clota-131",
+          "addressSource": "https://beteve.cat/societat/aigua-freda-robatoris-queixes-mal-estat-pista-poliesportiva-clota/",
           "federations": [
             "HC"
           ],
@@ -6587,7 +6682,9 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "address": "Carrer de la Granja Vella, Barcelona",
+          "location": "Barcelona"
         }
       ],
       "homeVenueStatus": "verified",
@@ -6599,7 +6696,15 @@
       "lon": 2.173634,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "fcmartinenc@fcmartinenc.cat",
+      "emailSource": "https://fcmartinenc.cat/contacte/",
+      "contactSource": "https://fcmartinenc.cat/contacte/",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://fcmartinenc.cat/",
+      "websiteSource": "https://fcmartinenc.cat/contacte/",
+      "phone": "+34 934 364 746",
+      "phoneSource": "https://fcmartinenc.cat/contacte/"
     },
     {
       "id": "311",
@@ -6781,7 +6886,13 @@
       "lon": 2.819342,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "info.gironaclubhoquei@gmail.com",
+      "emailSource": "https://web.girona.cat/esports/inscripcions/tast-esportiu",
+      "contactSource": "https://www.girona-ch.cat/contact",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://www.girona-ch.cat/contact",
+      "websiteSource": "https://www.girona-ch.cat/contact"
     },
     {
       "id": "271",
@@ -6867,7 +6978,7 @@
         {
           "name": "PISTA PALAU 2",
           "addressHint": "Passeig de la Carrerada, 55, 08184 Palau-solità i Plegamans, Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-palau-2-155",
+          "addressSource": "https://www.palauplegamans.cat/descobrir/espais?pg=5&pl=124",
           "federations": [
             "HC"
           ],
@@ -6890,7 +7001,9 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "address": "Passeig de la Carrerada, 55, Palau-solità i Plegamans",
+          "location": "Palau-solità i Plegamans"
         }
       ],
       "homeVenueStatus": "verified",
@@ -7251,7 +7364,7 @@
           ],
           "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
           "homeMatches": 17,
-          "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+          "locationType": "Pista habitual · partits locals recurrents",
           "actaVerification": {
             "leagueId": "4790",
             "matchId": "159241",
@@ -7268,7 +7381,15 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "lat": 41.66983,
+          "lon": 0.55097,
+          "address": "Parc del Graó, Alpicat",
+          "location": "Alpicat",
+          "coordinateSource": "https://www.openstreetmap.org/way/1340837299",
+          "coordinateEvidence": "https://mapcarta.com/W1340837299",
+          "coordinateVerificationSource": "https://www.alpicat.cat/noticies/alpicat-inaugura-el-nou-pavello-polivalent-del-parc-del-grao-un-dels-mes-grans-de-lleida-pel-que-fa-a-superficie-de-pista",
+          "coordinateVerifiedAt": "2026-12-26"
         },
         {
           "name": "PAVELLÓ POLIESPORTIU MUNICIPAL · Vila-sana",
@@ -7555,13 +7676,13 @@
         {
           "name": "POLIESPORTIU PIERA",
           "addressHint": "Pg. del Prat, 22, 08784 Piera, Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/poliesportiu-piera-91",
+          "addressSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
           "federations": [
             "HC"
           ],
           "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
           "homeMatches": 12,
-          "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+          "locationType": "Pista habitual · partits locals recurrents",
           "actaVerification": {
             "leagueId": "4790",
             "matchId": "149232",
@@ -7578,17 +7699,34 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "lat": 41.522418,
+          "lon": 1.745308,
+          "location": "Piera",
+          "address": "C. Calderón de la Barca, 3-5, Piera",
+          "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+          "coordinateSourceDate": "2026-12-26",
+          "coordinateVerificationSource": "https://www.viladepiera.cat/adreces-i-telefons/hoquei-club-piera.html",
+          "coordinateVerifiedAt": "2026-12-26"
         }
       ],
       "homeVenueStatus": "verified",
       "venue": "POLIESPORTIU PIERA",
       "venueLabel": "POLIESPORTIU PIERA",
-      "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+      "locationType": "Pista habitual · partits locals recurrents",
       "website": "https://www.hcpiera.com/",
       "websiteSource": "https://www.viladepiera.cat/adreces-i-telefons/hoquei-club-piera.html",
       "contactSourceDate": "2026-12-26",
-      "contactSource": "https://www.viladepiera.cat/adreces-i-telefons/hoquei-club-piera.html"
+      "contactSource": "https://www.viladepiera.cat/adreces-i-telefons/hoquei-club-piera.html",
+      "email": "hoqueiclubpiera@gmail.com",
+      "emailSource": "https://www.viladepiera.cat/adreces-i-telefons/hoquei-club-piera.html",
+      "venueAddress": "C. Calderón de la Barca, 3-5, Piera",
+      "venueLocation": "Piera",
+      "lat": 41.522418,
+      "lon": 1.745308,
+      "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "pinSourceDate": "2026-12-26"
     },
     {
       "id": "319",
@@ -7730,7 +7868,13 @@
       "lon": 2.782299,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "hoqueisalt@gmail.com",
+      "emailSource": "https://sites.google.com/view/hoqueiclubsalt/club/junta",
+      "contactSource": "https://sites.google.com/view/hoqueiclubsalt/club/junta",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://sites.google.com/view/hoqueiclubsalt/",
+      "websiteSource": "https://sites.google.com/view/hoqueiclubsalt/club/junta"
     },
     {
       "id": "292",
@@ -7835,7 +7979,13 @@
       "lat": 41.604674,
       "lon": 2.137931,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i"
+      "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+      "email": "hcsentmenat.junta@gmail.com",
+      "emailSource": "https://hcsentmenat.cat/about.html",
+      "contactSource": "https://hcsentmenat.cat/about.html",
+      "contactSourceDate": "2026-12-26",
+      "website": "https://hcsentmenat.cat/",
+      "websiteSource": "https://hcsentmenat.cat/about.html"
     },
     {
       "id": "493",
@@ -7979,7 +8129,11 @@
       "lon": 2.218667,
       "coordinateSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
       "pinSource": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
-      "pinSourceDate": "2026-12-17"
+      "pinSourceDate": "2026-12-17",
+      "email": "hoquei.patins.tona@gmail.com",
+      "emailSource": "https://www.tona.cat/viure-a-tona/entitats-i-associacions/hoquei-patins-tona.html",
+      "contactSource": "https://www.tona.cat/viure-a-tona/entitats-i-associacions/hoquei-patins-tona.html",
+      "contactSourceDate": "2026-12-26"
     },
     {
       "id": "474",
@@ -9516,7 +9670,7 @@
         {
           "name": "PISTA LA CLOTA",
           "addressHint": "Carrer de la Granja Vella, 1, Horta-Guinardó, 08035 Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-la-clota-131",
+          "addressSource": "https://beteve.cat/societat/aigua-freda-robatoris-queixes-mal-estat-pista-poliesportiva-clota/",
           "federations": [
             "HC"
           ],
@@ -9533,7 +9687,9 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "address": "Carrer de la Granja Vella, Barcelona",
+          "location": "Barcelona"
         }
       ],
       "homeVenueStatus": "verified",
@@ -13183,7 +13339,7 @@
           ],
           "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
           "homeMatches": 17,
-          "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+          "locationType": "Pista habitual · partits locals recurrents",
           "actaVerification": {
             "leagueId": "4790",
             "matchId": "159241",
@@ -13200,7 +13356,15 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "lat": 41.66983,
+          "lon": 0.55097,
+          "address": "Parc del Graó, Alpicat",
+          "location": "Alpicat",
+          "coordinateSource": "https://www.openstreetmap.org/way/1340837299",
+          "coordinateEvidence": "https://mapcarta.com/W1340837299",
+          "coordinateVerificationSource": "https://www.alpicat.cat/noticies/alpicat-inaugura-el-nou-pavello-polivalent-del-parc-del-grao-un-dels-mes-grans-de-lleida-pel-que-fa-a-superficie-de-pista",
+          "coordinateVerifiedAt": "2026-12-26"
         },
         {
           "name": "PAVELLÓ POLIESPORTIU MUNICIPAL · Vila-sana",
@@ -13366,7 +13530,7 @@
         {
           "name": "PISTA PALAU 2",
           "addressHint": "Passeig de la Carrerada, 55, 08184 Palau-solità i Plegamans, Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-palau-2-155",
+          "addressSource": "https://www.palauplegamans.cat/descobrir/espais?pg=5&pl=124",
           "federations": [
             "HC"
           ],
@@ -13389,7 +13553,9 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "address": "Passeig de la Carrerada, 55, Palau-solità i Plegamans",
+          "location": "Palau-solità i Plegamans"
         }
       ],
       "location": "Palau-solità i Plegamans",
@@ -16375,7 +16541,7 @@
         {
           "name": "PISTA PALAU 2",
           "addressHint": "Passeig de la Carrerada, 55, 08184 Palau-solità i Plegamans, Barcelona",
-          "addressSource": "https://hoqueicat.cat/pistes/pista-palau-2-155",
+          "addressSource": "https://www.palauplegamans.cat/descobrir/espais?pg=5&pl=124",
           "federations": [
             "HC"
           ],
@@ -16398,7 +16564,9 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "address": "Passeig de la Carrerada, 55, Palau-solità i Plegamans",
+          "location": "Palau-solità i Plegamans"
         }
       ],
       "homeVenueStatus": "verified",
