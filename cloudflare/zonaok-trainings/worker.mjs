@@ -226,23 +226,23 @@ function tournament(x){
  const day=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T12:00Z').toISOString().slice(0,10)===d;
  const goal=n=>Number.isInteger(n)&&n>=0&&n<=99;
  const ident=q=>typeof q==='string'&&tournamentId.test(q);
- const is3=x?.kind==='ok3x3';
- if(!object(x,['id','name','location','categories','cardColors',...(is3?['kind']:[])])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
+ const is3=x?.kind==='ok3x3',is4=x?.kind==='ok4x4',custom=is3||is4;
+ if(!object(x,['id','name','location','categories','cardColors',...(custom?['kind']:[])])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
     !Array.isArray(x.categories)||x.categories.length<1||x.categories.length>8)return null;
  let count=0;const cs=new Set();
  for(const c of x.categories){
-   if(!object(c,['id','label','groups','ranks','points','fixtures',...(is3?['rosters']:[])])||!ident(c.id)||cs.has(c.id)||!text(c.label,80)||
+   if(!object(c,['id','label','groups','ranks','points','fixtures',...(custom?['rosters']:[])])||!ident(c.id)||cs.has(c.id)||!text(c.label,80)||
       !object(c.groups,['A','B'])||!Array.isArray(c.fixtures)||(count+=c.fixtures.length)>100)return null;
    cs.add(c.id);
    const names=new Set();
    if(c.ranks!==undefined&&!object(c.ranks,['A','B']))return null;
-   if(c.points!==undefined&&(!object(c.points,['win','draw','loss'])||!['win','draw','loss'].every(k=>goal(c.points[k]))))return null;
+   if(c.points!==undefined&&(!object(c.points,['win','draw','loss'])||!['win','draw','loss'].every(k=>goal(c.points[k])||(is4&&c.points[k]===null))))return null;
    for(const g of ['A','B']){
      const team=c.groups[g];if(!Array.isArray(team)||team.length>16)return null;
      for(const t of team){if(!text(t,120)||t.startsWith('@')||names.has(normalize(t)))return null;names.add(normalize(t));}
      const rank=c.ranks?.[g];if(rank!==undefined&&(!Array.isArray(rank)||rank.length>team.length||rank.some(t=>!team.includes(t))||new Set(rank).size!==rank.length))return null;
    }
-   if(is3&&c.rosters!==undefined){
+   if(custom&&c.rosters!==undefined){
      const teams=[...c.groups.A,...c.groups.B],used=new Set();
      if(!object(c.rosters,teams)||Object.keys(c.rosters).length>32)return null;
      for(const [team,players] of Object.entries(c.rosters)){
@@ -298,7 +298,7 @@ const cnRevision=x=>Number.isSafeInteger(x)&&x>=0&&x<1000000000;
 const cnText=(x,max,empty=false)=>typeof x==='string'&&x.length<=max&&(empty||!!x.trim())&&!/[<>\p{Cc}\p{Cf}]/u.test(x);
 const cnDate=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x;
 function cnUnique(rows,max){
- return Array.isArray(rows)&&rows.length<=max&&rows.every(r=>cnObject(r)&&cnId(r.id))&&new Set(rows.map(r=>r.id)).size===rows.length;
+ return Array.isArray(rows)&&rows.length<=max&&rows.every(r=>cnObject(r)&&cnId(r.id))&&new Set(rows.map(r=>r.id.toLowerCase())).size===rows.length;
 }
 function canonicalPacket(p,seed=false){
  if(!shape(p,['schema','revision','tournaments'])||p.schema!==canonicalSchema||!(seed?p.revision===undefined||p.revision===0:cnRevision(p.revision))||!cnUnique(p.tournaments,100)||!p.tournaments.length)return null;
@@ -371,6 +371,155 @@ function mergeCanonical(old,edit){
  }
  return next;
 }
+
+const canonicalOwnerDDL='CREATE TABLE IF NOT EXISTS canonical_tournament_owners (id TEXT PRIMARY KEY NOT NULL, owner TEXT NOT NULL)';
+async function canonicalOwner(db,id){
+ try{return (await db.prepare('SELECT owner FROM canonical_tournament_owners WHERE id=?').bind(id).first())?.owner||'admin';}
+ catch(e){if(/no such table: canonical_tournament_owners\b/i.test(String(e)))return 'admin';throw e;}
+}
+async function canEditProgramme(db,auth,id){return auth.role==='admin'||auth.role==='creator'&&await canonicalOwner(db,id)===auth.owner;}
+const cnEqual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const cnGoal=n=>Number.isSafeInteger(n)&&n>=0&&n<=99;
+const cnTime=t=>typeof t==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t);
+const cnFixtureKey=(t,c,f)=>{
+ if(t==='vi-nadal-horta-2027'&&/^amistos-horta-[a-z0-9-]+$/.test(f))return f;
+ let hash=2166136261;
+ for(const ch of JSON.stringify([t,c,f]))hash=Math.imul(hash^ch.charCodeAt(0),16777619);
+ return 'torneig-'+t.slice(0,30)+'-'+(hash>>>0).toString(36);
+};
+async function canonicalSharedMatches(db,old){
+ const keys=old.categories.flatMap(c=>c.fixtures.map(f=>'friend:'+cnFixtureKey(old.id,c.id,f.id)));
+ const protectedIds=new Set();
+ try{
+  for(let i=0;i<keys.length;i+=75){
+   const part=keys.slice(i,i+75);
+   const {results}=await db.prepare('SELECT id FROM public_trainings WHERE id IN ('+part.map(()=>'?').join(',')+')').bind(...part).all();
+   for(const r of results)protectedIds.add(r.id);
+  }
+ }catch(e){if(!/no such table: public_trainings\b/i.test(String(e)))throw e;}
+ return protectedIds;
+}
+function canonicalProtected(old,c,f,shared){
+ // Once a fixture has kicked off or has a shared/official record, also protect
+ // its identity and participants from a programme edit. Results stay in Acta.
+ return f.resultSource!==undefined||f.homeScore!=null||f.awayScore!=null||!!f.lockedSides||!!f.winner||
+  !!f.matchLog?.length||!!f.playerStats||!!f.lineups||
+  (cnDate(f.date)&&cnTime(f.time)&&f.date+' '+f.time<=tzNow())||
+  (old.id==='vi-nadal-horta-2027'&&(/^amistos-horta-/.test(f.id)||(old.officialResults?.rows||[]).some(r=>r.id===f.id)))||
+  shared.has('friend:'+cnFixtureKey(old.id,c.id,f.id));
+}
+function validatedProgramme(old,edit,shared){
+ if(!shape(edit,['id','name','location','directory','categories','cardColors'])||edit.id!==old.id||!cnText(edit.name,120)||!cnText(edit.location,160,true)||!cnUnique(edit.categories,40)||!edit.categories.length)return null;
+ const oldCats=new Map(old.categories.map(c=>[c.id,c]));
+ const updated=[];
+ for(const category of edit.categories){
+  const before=oldCats.get(category.id);
+  if(!shape(category,['id','label','groups','points','ranks','rosters','fixtures'])||!cnText(category.label,80)||!shape(category.groups,['A','B'])||!cnUnique(category.fixtures,300))return null;
+  const protectedFixtures=(before?.fixtures||[]).filter(f=>canonicalProtected(old,before,f,shared));
+  const protectBracket=protectedFixtures.some(f=>[f.home,f.away].some(ref=>typeof ref==='string'&&ref.startsWith('@')));
+  if(protectedFixtures.length&&before.label!==category.label)return null;
+  if(protectBracket&&(!cnEqual(before.groups,category.groups)||!cnEqual(before.ranks,category.ranks)||!cnEqual(before.points,category.points)))return null;
+  const names=new Set();
+  for(const g of ['A','B']){
+   const list=category.groups[g];
+   if(!Array.isArray(list)||list.length>32)return null;
+   for(const name of list){if(!cnText(name,120)||name.startsWith('@')||names.has(normalize(name)))return null;names.add(normalize(name));}
+   if(category.ranks?.[g]!==undefined){
+    const rank=category.ranks[g];if(!Array.isArray(rank)||rank.some(n=>!list.includes(n))||new Set(rank).size!==rank.length)return null;
+   }
+  }
+  if(category.ranks!==undefined&&!shape(category.ranks,['A','B']))return null;
+  const custom=old.kind==='ok3x3'||old.kind==='ok4x4';
+  if(category.points!==undefined&&(!shape(category.points,['win','draw','loss'])||!['win','draw','loss'].every(k=>cnGoal(category.points[k])||old.kind==='ok4x4'&&category.points[k]===null)))return null;
+  if(category.rosters!==undefined){
+   if(!custom||!cnObject(category.rosters)||Object.keys(category.rosters).length>64)return null;
+   const teams=[...category.groups.A,...category.groups.B],used=new Set();
+   for(const [name,players] of Object.entries(category.rosters)){
+    if(!teams.includes(name)||['__proto__','constructor','prototype'].includes(name)||!Array.isArray(players)||players.length>32)return null;
+    for(const player of players){
+     if(!shape(player,['id','name','club','scope'])||typeof player.id!=='string'||!/^\d{1,14}$/.test(player.id)||!cnText(player.name,120)||!cnText(player.club,150,true)||!['HC','HE','WS'].includes(player.scope))return null;
+     const key=player.scope+'|'+player.id;if(used.has(key))return null;used.add(key);
+    }
+   }
+  }
+  const oldFixtures=new Map((before?.fixtures||[]).map(f=>[f.id,f]));
+  const fixtures=new Map();
+  for(const fixture of category.fixtures){
+   if(!shape(fixture,['id','phase','date','time','venue','home','away']))return null;
+   const was=oldFixtures.get(fixture.id),next={...(was||{}),id:fixture.id};
+   for(const field of ['phase','date','time','venue','home','away']){
+    if(!Object.hasOwn(fixture,field))return null;
+    const value=fixture[field];
+    // Tolerate an unchanged archived placeholder, never fabricate a value.
+    if(was&&value===was[field])continue;
+    if(!(field==='date'?cnDate(value):field==='time'?cnTime(value):cnText(value,field==='phase'?80:180,field==='venue')))return null;
+    if(was&&canonicalProtected(old,before,was,shared)&&['phase','home','away'].includes(field))return null;
+    next[field]=value;
+    if(was&&['date','time','venue'].includes(field))next.canonicalSchedule={...next.canonicalSchedule,[field]:true};
+   }
+   if((next.home&&next.away)&&normalize(next.home)===normalize(next.away))return null;
+   fixtures.set(next.id,next);
+  }
+  if(protectedFixtures.some(f=>!fixtures.has(f.id)))return null;
+  // Do not change any already-published identity by renaming it implicitly.
+  // Deleted unplayed fixtures are allowed, but no dangling or circular references.
+  const visited=new Set(),pending=new Set();
+  const visit=id=>{
+   if(visited.has(id))return true;if(!fixtures.has(id)||pending.has(id))return false;
+   pending.add(id);const f=fixtures.get(id),was=oldFixtures.get(id);
+   for(const ref of [f.home,f.away]){
+    if(typeof ref!=='string'||!ref){if(was&&(ref===was.home||ref===was.away))continue;return false;}
+    if(!ref.startsWith('@')){
+     if(!names.has(normalize(ref))&&!(was&&[was.home,was.away].includes(ref)&&cnEqual(category.groups,before.groups)))return false;continue;
+    }
+    const place=/^@([AB])([1-9]\d?)$/.exec(ref);
+    if(place){if(+place[2]>category.groups[place[1]].length&&!(was&&[was.home,was.away].includes(ref)&&cnEqual(category.groups,before.groups)))return false;continue;}
+    const dep=/^@(guany|perd):(.+)$/.exec(ref);if(!dep||!visit(dep[2]))return false;
+   }
+   pending.delete(id);visited.add(id);return true;
+  };
+  if([...fixtures.keys()].some(id=>!visit(id)))return null;
+  const result={...before,id:category.id,label:category.label,groups:category.groups,fixtures:[...fixtures.values()]};
+  for(const field of ['points','ranks','rosters']){if(Object.hasOwn(category,field))result[field]=category[field];else delete result[field];}
+  updated.push(result);
+ }
+ // An existing category with an official context or already-linked fixtures
+ // cannot silently disappear (stable favourite and match IDs).
+ for(const c of old.categories)if(!updated.some(x=>x.id===c.id)&&(c.qualifierSlots!==undefined||c.fixtures.some(f=>canonicalProtected(old,c,f,shared))))return null;
+ const next={...old,name:edit.name.trim(),location:edit.location.trim(),categories:updated,directory:{...old.directory,...(edit.location!==old.location?{location:edit.location.trim()||'Ubicació per confirmar'}:{})},canonicalProgramme:true};
+ const dates=updated.flatMap(c=>c.fixtures.map(f=>f.date)).filter(cnDate).sort();
+ if(dates.length){
+  // Official date ranges seed the tournament; only widen if a newly scheduled
+  // match falls outside them. Explicit published-date editing remains separate.
+  const start=[old.directory.startDate,dates[0]].sort()[0],end=[old.directory.endDate,dates.at(-1)].sort().at(-1);
+  if(start!==old.directory.startDate||end!==old.directory.endDate){
+   const fmt=new Intl.DateTimeFormat('ca-ES',{dateStyle:'long',timeZone:'UTC'}),day=x=>fmt.format(new Date(x+'T00:00:00Z'));
+   next.directory={...next.directory,startDate:start,endDate:end,dates:start===end?day(start):day(start)+' – '+day(end)};
+   next.startDate=start;next.endDate=end;
+  }
+  if(next.directory.pending||next.directory.example||next.programPending||next.isExample){next.directory.pending=false;next.directory.example=false;next.programPending=false;next.isExample=false;}
+ }
+ if(edit.directory!==undefined){
+  if(!shape(edit.directory,['startDate','endDate','dates'])||!cnDate(edit.directory.startDate)||!cnDate(edit.directory.endDate)||!cnText(edit.directory.dates,240)||edit.directory.startDate>edit.directory.endDate||dates.some(d=>d<edit.directory.startDate||d>edit.directory.endDate))return null;
+  next.directory={...next.directory,...edit.directory};
+  if(edit.directory.startDate!==old.directory.startDate)next.startDate=edit.directory.startDate;
+  if(edit.directory.endDate!==old.directory.endDate)next.endDate=edit.directory.endDate;
+ }
+ const colors=tournamentColors(next,edit.cardColors??old.cardColors??{});
+ if(!colors)return null;
+ if(Object.hasOwn(edit,'cardColors')||Object.hasOwn(old,'cardColors'))next.cardColors=colors;
+ return next;
+}
+async function saveCanonicalProgramme(db,p,initial,auth){
+ const old=initial.tournaments.find(t=>t.id===p.id);if(!old)return {error:'not_found',status:404};
+ if(!await canEditProgramme(db,auth,p.id))return {error:'permission',status:403};
+ if(old.revision!==p.revision)return {error:'conflict',status:409};
+ const updated=validatedProgramme(old,p.tournament,await canonicalSharedMatches(db,old));
+ if(!updated)return {error:'invalid_programme',status:400};
+ updated.revision++;
+ const changed={...initial,revision:initial.revision+1,tournaments:initial.tournaments.map(t=>t.id===updated.id?updated:t)};
+ return persistCanonical(db,initial,changed,updated,'save-canonical-programme');
+}
 async function saveCanonical(db,p,initial){
  const base=initial.tournaments.find(t=>t.id===p.id);if(!base)return {error:'not_found',status:404};
  if(base.revision!==p.revision)return {error:'conflict',status:409};
@@ -387,8 +536,8 @@ async function saveCanonicalColors(db,p,initial){
  const changed={...initial,revision:initial.revision+1,tournaments:initial.tournaments.map(t=>t.id===updated.id?updated:t)};
  return persistCanonical(db,initial,changed,updated,'save-canonical-colors');
 }
-async function createCanonical(db,p,initial){
- const t=tournament(p.tournament);if(!t)return {error:'invalid_tournament',status:400};
+async function createCanonical(db,p,initial,auth=null,programme=false){
+ const t=tournament(p.tournament);if(!t||programme&&t.id!==t.id.toLowerCase())return {error:'invalid_tournament',status:400};
  if(initial.tournaments.some(x=>x.id.toLowerCase()===t.id.toLowerCase()))return {error:'conflict',status:409};
  // Refuse to shadow a previously shared legacy tournament. The legacy store remains untouched.
  try{if(await db.prepare('SELECT id FROM public_tournaments WHERE lower(id)=lower(?)').bind(t.id).first())return {error:'conflict',status:409};}
@@ -398,17 +547,23 @@ async function createCanonical(db,p,initial){
  const startDate=dates[0],endDate=dates.at(-1),loc=t.location.trim()||'Ubicació per confirmar';
  const fmt=new Intl.DateTimeFormat('ca-ES',{dateStyle:'long',timeZone:'UTC'}), day=x=>fmt.format(new Date(x+'T00:00:00Z'));
  const directory={dates:startDate===endDate?day(startDate):day(startDate)+' – '+day(endDate),startDate,endDate,location:loc};
- const created={...t,directory,revision:1};
+ const created={...t,directory,revision:1,...(programme?{canonicalProgramme:true}:{})};
  const changed={...initial,revision:initial.revision+1,tournaments:[...initial.tournaments,created]};
- return persistCanonical(db,initial,changed,created,'create-canonical');
+ return persistCanonical(db,initial,changed,created,programme?'publish-programme':'create-canonical',auth?.role==='creator'?auth.owner:null);
 }
-async function persistCanonical(db,initial,changed,updated,action){
+async function persistCanonical(db,initial,changed,updated,action,owner=null){
  if(!canonicalPacket(changed))return {error:'invalid_tournament',status:400};
  const data=JSON.stringify(changed);if(new TextEncoder().encode(data).length>600000)return {error:'too_large',status:413};
  await db.prepare(canonicalDDL).run();
- const row=initial.revision===0?
-  await db.prepare('INSERT INTO canonical_tournaments(id,revision,data) VALUES(1,?,?) ON CONFLICT(id) DO NOTHING RETURNING revision').bind(changed.revision,data).first():
-  await db.prepare('UPDATE canonical_tournaments SET revision=?,data=? WHERE id=1 AND revision=? RETURNING revision').bind(changed.revision,data,initial.revision).first();
+ const update=initial.revision===0?
+  db.prepare('INSERT INTO canonical_tournaments(id,revision,data) VALUES(1,?,?) ON CONFLICT(id) DO NOTHING RETURNING revision').bind(changed.revision,data):
+  db.prepare('UPDATE canonical_tournaments SET revision=?,data=? WHERE id=1 AND revision=? RETURNING revision').bind(changed.revision,data,initial.revision);
+ let row;
+ if(owner){
+  await db.prepare(canonicalOwnerDDL).run();
+  const results=await db.batch([update,db.prepare('INSERT INTO canonical_tournament_owners(id,owner) SELECT ?,? WHERE changes()=1').bind(updated.id,owner)]);
+  row=results[0]?.results?.[0];
+ }else row=await update.first();
  return row?{confirmed:true,action,id:updated.id,revision:updated.revision}: {error:'conflict',status:409};
 }
 async function tournamentRoute(req,env,origin,url){
@@ -428,13 +583,24 @@ async function tournamentRoute(req,env,origin,url){
         return row?ok({schema:tournamentSchema,tournament:JSON.parse(row.data),revision:row.revision}):err('not_found',404);
       }
       const {results}=await db.prepare("SELECT id,revision,json_extract(data,'$.name') AS name,json_extract(data,'$.location') AS location,json_extract(data,'$.kind') AS kind FROM public_tournaments ORDER BY updated DESC,id LIMIT 200").all();
-      return ok({schema:tournamentSchema,capabilities:{ok3x3:true},rows:results.map(({kind,...row})=>kind==='ok3x3'?{...row,kind}:row)});
-    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return wanted===null?ok({schema:tournamentSchema,capabilities:{ok3x3:true},rows:[]}):err('not_found',404)}
+      return ok({schema:tournamentSchema,capabilities:{ok3x3:true,canonicalProgramme:canonicalEnabled(env)},rows:results.map(({kind,...row})=>kind==='ok3x3'?{...row,kind}:row)});
+    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return wanted===null?ok({schema:tournamentSchema,capabilities:{ok3x3:true,canonicalProgramme:canonicalEnabled(env)},rows:[]}):err('not_found',404)}
   }
   if(url.search||!origins.has(origin))return err('origin_or_query',403);
   const auth=await authenticate(req,env);if(!auth)return err('permission',401);
   if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
-  const p=await body(req,32768);if(!p||typeof p!=='object'||Array.isArray(p))return err('payload',400);
+  const p=await body(req,160000);if(!p||typeof p!=='object'||Array.isArray(p))return err('payload',400);
+  if(p.action==='publish-programme'){
+    if(!canonicalEnabled(env))return err('canonical_disabled',503);
+    if(!shape(p,['action','tournament'])||!cnObject(p.tournament))return err('payload',400);
+    if(p.tournament.kind==='ok3x3'&&auth.role!=='admin')return err('permission',403);
+    const result=await createCanonical(db,p,await loadCanonical(db),auth,true);return result.error?err(result.error,result.status):ok(result);
+  }
+  if(p.action==='save-canonical-programme'){
+    if(!canonicalEnabled(env))return err('canonical_disabled',503);
+    if(!shape(p,['action','id','revision','tournament'])||!cnId(p.id)||!cnRevision(p.revision)||!cnObject(p.tournament))return err('payload',400);
+    const result=await saveCanonicalProgramme(db,p,await loadCanonical(db),auth);return result.error?err(result.error,result.status):ok(result);
+  }
   if(p.action==='create-canonical'){
     if(auth.role!=='admin')return err('permission',403);
     if(!canonicalEnabled(env))return err('canonical_disabled',503);
@@ -456,14 +622,23 @@ async function tournamentRoute(req,env,origin,url){
   }
   if(p.action==='mine'&&Object.keys(p).length===1){
     const capabilities={ok3x3:auth.role==='admin',canonicalColors:auth.role==='admin'};
-    if(auth.role==='admin'&&canonicalEnabled(env)){try{if(await loadCanonical(db))capabilities.canonicalTournaments=true;}catch{}}
+    let canonicalIds=[];
+    if(canonicalEnabled(env)){
+     try{
+      const catalogue=await loadCanonical(db);
+      if(auth.role==='admin'){capabilities.canonicalTournaments=true;canonicalIds=catalogue.tournaments.map(t=>t.id);}
+      else canonicalIds=(await Promise.all(catalogue.tournaments.map(async t=>await canEditProgramme(db,auth,t.id)?t.id:null))).filter(Boolean);
+      capabilities.canonicalProgramme=true;
+     }catch{}
+    }
 
     try{
      const {results}=await db.prepare('SELECT id FROM public_tournaments WHERE ?=1 OR owner=? ORDER BY updated DESC LIMIT 200').bind(+(auth.role==='admin'),auth.owner).all();
-     return ok({confirmed:true,ids:results.map(r=>r.id),capabilities});
-    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return ok({confirmed:true,ids:[],capabilities})}
+     return ok({confirmed:true,ids:[...new Set([...results.map(r=>r.id),...canonicalIds])],canonicalIds,capabilities});
+    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return ok({confirmed:true,ids:canonicalIds,canonicalIds,capabilities})}
   }
   if(p.action!=='upsert'||Object.keys(p).length!==3||!Object.hasOwn(p,'revision')||!(p.revision===null||Number.isSafeInteger(p.revision)&&p.revision>=1&&p.revision<1000000000))return err('action',400);
+  if(canonicalEnabled(env))return err('canonical_required',409);
   const t=tournament(p.tournament);if(!t||(t.id==='vi-nadal-horta-2027'||t.id==='copa-ok-3x3-2027'&&t.kind!=='ok3x3'))return err('invalid_tournament',400);
   if(t.kind==='ok3x3'&&auth.role!=='admin')return err('permission',403);
   await db.prepare(tournamentDDL).run();

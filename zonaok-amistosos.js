@@ -430,7 +430,7 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     const catalogTeam=(side,raw)=>{
      const tournamentName=typeof raw==='string'&&!raw.startsWith('@')?raw:side.name;
      side={...side,tournamentName};
-     if(p.kind==='ok3x3'){const {catalog:_catalog,...personal}=side;return {...personal,roster:ok3x3Roster(c,tournamentName)};}
+     if(['ok3x3','ok4x4'].includes(p.kind)){const {catalog:_catalog,...personal}=side;return {...personal,roster:ok3x3Roster(c,tournamentName)};}
      const ref=tournamentTeamRef(teamLinks,p.id,c.id,side.name)||
       (!String(raw||'').startsWith('@')?tournamentTeamRef(teamLinks,p.id,c.id,raw):null);
      return ref?{...side,catalog:ref}:side;
@@ -471,7 +471,7 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     const row={...basis,id,category:basis?.category||c.label,home:catalogTeam(resolvedHome,f.home),away:catalogTeam(resolvedAway,f.away),
       date:f.canonicalSchedule?.date?f.date:basis?.date||f.date,time:(f.canonicalSchedule?.time?f.time:basis?.time||f.time)||'',venue:f.canonicalSchedule?.venue?venue:basis?.venue??venue,homeScore:result?.homeScore??null,awayScore:result?.awayScore??null,
       ...(basisMatches?{}:{playerStats:undefined,matchLog:undefined,detail:undefined}),tournamentWinner:manualWinner||undefined,
-      visibility:'public',tournament:{id:p.id,name:p.name,...(p.kind==='ok3x3'?{kind:'ok3x3'}:{}),phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,cardColors:p.cardColors||{},shared:!!existing,publicScore:!!publishedScore||!!off&&result===off,officialScore:!!off&&result===off,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(f.canonicalSchedule?.time?f.time:basis?.time||f.time),
+      visibility:'public',tournament:{id:p.id,name:p.name,...(['ok3x3','ok4x4'].includes(p.kind)?{kind:p.kind}:{}),phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,cardColors:p.cardColors||{},shared:!!existing,publicScore:!!publishedScore||!!off&&result===off,officialScore:!!off&&result===off,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(f.canonicalSchedule?.time?f.time:basis?.time||f.time),
         homeResolved:!refs.home||!!basis&&!f.home?.startsWith('@'),awayResolved:!refs.away||!!basis&&!f.away?.startsWith('@'),finished,...(bracket?{bracket:true,candidates:candidateSides}:{})},
       winner:outcome==='home'?resolvedHome.name:outcome==='away'?resolvedAway.name:null,
       loser:outcome==='home'?resolvedAway.name:outcome==='away'?resolvedHome.name:null};
@@ -1921,15 +1921,15 @@ function refreshTournamentPrograms(){
     for(const p of catalog.value.tournaments){
      canonicalTournamentIds.add(p.id);
      publicProgramMetadata.set(p.id,{startDate:p.directory.startDate,endDate:p.directory.endDate,location:p.location});
-     if(p.id===OK3X3_PROGRAM_ID){ok3x3Overlay.fallback(p);continue;}
+     if(p.id===OK3X3_PROGRAM_ID){ok3x3Overlay.fallback(p);if(p.canonicalProgramme)ok3x3Overlay.publication(p);continue;}
      if(p.id===TOURNAMENT_HORTA)hortaResults=p.officialResults?.schema==='zonaok-torneig-resultats-v1'?p.officialResults:null;
      tournamentPrograms.set(p.id,p);
     }
    }
    const index=registry.status==='fulfilled'?registry.value:null;
    if(index?.schema!=='zonaok-torneigs-v1'||!Array.isArray(index.rows))return;
-   const ids=[...new Set(index.rows.map(t=>t?.id))].filter(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(id)&&(id===OK3X3_PROGRAM_ID||!canonicalTournamentIds.has(id)));
-   if(!ids.includes(OK3X3_PROGRAM_ID))ok3x3Overlay.missingFromRegistry();
+   const ids=[...new Set(index.rows.map(t=>t?.id))].filter(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(id)&&(id===OK3X3_PROGRAM_ID?!tournamentPrograms.get(id)?.canonicalProgramme:!canonicalTournamentIds.has(id)));
+   if(!ids.includes(OK3X3_PROGRAM_ID)&&!tournamentPrograms.get(OK3X3_PROGRAM_ID)?.canonicalProgramme)ok3x3Overlay.missingFromRegistry();
    for(const id of tournamentPrograms.keys())if(!ids.includes(id)&&!canonicalTournamentIds.has(id))tournamentPrograms.delete(id);
    for(let i=0;i<ids.length;i+=6)await Promise.allSettled(ids.slice(i,i+6).map(async id=>{
     const p=await getJSON(tournamentRegistry+'?id='+encodeURIComponent(id));
@@ -1957,7 +1957,7 @@ function tournamentPublicMeta(program){
 async function publicPrograms(){
  await refreshTournamentPrograms();
  return [...tournamentPrograms.values()].filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.categories)).map(p=>({
-  id:p.id,name:p.name,kind:p.kind==='ok3x3'?'ok3x3':'hockey',...tournamentPublicMeta(p),
+  id:p.id,name:p.name,kind:['ok3x3','ok4x4'].includes(p.kind)?p.kind:'hockey',...tournamentPublicMeta(p),
   categories:p.categories.filter(c=>typeof c?.id==='string'&&typeof c.label==='string').map(c=>({id:c.id,label:c.label,teams:tournamentCategoryTeams(c)}))
  }));
 }
