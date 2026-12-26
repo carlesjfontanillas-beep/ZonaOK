@@ -31,7 +31,7 @@ async function smallJson(req) {
   } catch(e) {throw e.status?e:error(400,'invalid_json');}
   finally {reader.releaseLock();}
 }
-export default {async fetch(req,env) {
+const communityWorker = {async fetch(req,env) {
   try {
     const url=new URL(req.url);
     if(url.pathname==='/health' && req.method==='GET') return respond({service:'zonaok-community',publicMatchArchive:1});
@@ -59,7 +59,7 @@ export default {async fetch(req,env) {
       let id;try{id=decodeURIComponent(url.pathname.slice('/v1/keepers/'.length));}catch{throw error(404,'unknown_match');}
       const config=await keeperFixture(id,env),stub=env.MATCH_EVENTS.getByName('keepers:'+id);
       if(req.method==='GET')return respond(await stub.readKeepers(id,config));
-      if(req.headers.get('Origin')!==origin) return respond({error:'origin_not_allowed'},403);
+      if(req.headers.get('Origin')!==origin && req.headers.get('Origin')!=='https://zonaok.github.io') return respond({error:'origin_not_allowed'},403);
       if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{
         'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS',
         'Access-Control-Allow-Headers':'Content-Type,X-ZonaOK-Editor','Vary':'Origin'
@@ -98,7 +98,7 @@ export default {async fetch(req,env) {
     if(id!=='demo' && Date.now()<config.open) return respond({error:'unknown_match'},404);
     const stub=env.MATCH_EVENTS.getByName(config.id);
     if(req.method==='GET') return respond(await stub.read(config.id,automaticPattern.test(id)?config:null));
-    if(req.headers.get('Origin')!==origin) return respond({error:'origin_not_allowed'},403);
+    if(req.headers.get('Origin')!==origin && req.headers.get('Origin')!=='https://zonaok.github.io') return respond({error:'origin_not_allowed'},403);
     if(req.method==='OPTIONS') return new Response(null,{status:204,headers:{
       'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS',
       'Access-Control-Allow-Headers':'Content-Type,X-ZonaOK-Editor','Vary':'Origin'
@@ -151,3 +151,14 @@ export class MatchEvents extends DurableObject {
     } catch(e) {return {error:e.status?e.message:'unavailable',status:e.status??503};}
   }
 }
+
+// Parallel deployment: only the two ZonaOK origins, preserving all handler checks and bindings.
+const originalZonaOKFetch = communityWorker.fetch.bind(communityWorker);
+communityWorker.fetch = async (request, env, ctx) => {
+  const res = await originalZonaOKFetch(request, env, ctx);
+  if (request.headers.get("Origin") !== "https://zonaok.github.io" || res.headers.get("Access-Control-Allow-Origin") !== origin) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Access-Control-Allow-Origin", "https://zonaok.github.io");
+  return new Response(res.body, {status:res.status,statusText:res.statusText,headers});
+};
+export default communityWorker;
