@@ -142,7 +142,7 @@
  }
  let alertsModule=null;
  function loadAlerts(){if(!alertsModule)alertsModule=import('./zonaok-alerts.js?v=20261224-alert-seen1').catch(e=>{alertsModule=null;throw e});return alertsModule;}
- function openAlerts(){loadAlerts().then(()=>window.ZonaOKAlerts?.open()).catch(()=>alert('No s’han pogut obrir les alertes. Torna-ho a provar.'));}
+ function openAlerts(){loadAlerts().then(()=>{if(!window.ZonaOKAlerts?.open)throw Error('Alertes no disponibles');window.ZonaOKAlerts.open();window.dispatchEvent(new Event('zonaok:alerts-opened'));}).catch(()=>alert('No s’han pogut obrir les alertes. Torna-ho a provar.'));}
  // Refresh personalized alert counts on Home and resume, without fetching on
  // every subpage or for people with no followed clubs, teams or players.
  function foregroundAlerts(){
@@ -618,6 +618,11 @@
  visitClubs();
  window.addEventListener('storage',e=>{if(e.key===clubsNewsKey||e.key===null){try{clubsSeen=localStorage.getItem(clubsNewsKey)==='seen'}catch{}visitClubs();paint()}});
  window.addEventListener('pageshow',()=>{try{clubsSeen=localStorage.getItem(clubsNewsKey)==='seen'}catch{}visitClubs();paint()});
+ const alertNewsKey='zok.alerts.new.feature.v1';
+ let alertsSeen=false;try{alertsSeen=localStorage.getItem(alertNewsKey)==='seen'}catch{}
+ window.addEventListener('zonaok:alerts-opened',()=>{alertsSeen=true;try{localStorage.setItem(alertNewsKey,'seen')}catch{}paint()});
+ window.addEventListener('storage',e=>{if(e.key===alertNewsKey||e.key===null){try{alertsSeen=localStorage.getItem(alertNewsKey)==='seen'}catch{}paint()}});
+ window.addEventListener('pageshow',()=>{try{alertsSeen=localStorage.getItem(alertNewsKey)==='seen'}catch{}paint()});
  const prefsNewsKey='zok.preferences.new.private-profile.v1';
  let prefsSeen=false;try{prefsSeen=localStorage.getItem(prefsNewsKey)==='seen'}catch{}
  function preferenceBadge(){
@@ -643,10 +648,11 @@
    for(const item of introductions)showBadge(item.link,item.badge,+first.includes(item),item.label,'1 pendent de llegir');
    preferenceBadge();clubDirectoryBadge();const contactCount=window.ZonaOKContact?.count?.()||0,contact=profile?.querySelector('[data-zok-shortcut="contacte"]');
    if(contact){let b=contact.querySelector('.zok-contact-count');if(!b){b=badge(contact);b.classList.add('zok-contact-count')}showBadge(contact,b,contactCount,'Contacte',contactCount+' missatges o respostes privades pendents');}
-   const alertCount=window.ZonaOKAlerts?.count?.()||0,alertTile=profile?.querySelector('[data-zok-shortcut="alertes"]');
-   if(alertTile){let b=alertTile.querySelector('.zok-alert-count');if(!b){b=badge(alertTile);b.classList.add('zok-alert-count')}showBadge(alertTile,b,alertCount,'Alertes',alertCount+' alertes noves dels teus favorits');}
-   const personal=window.ZonaOKMenuNews?.summaryCount?.()||0,base=n+f+first.length+Number(!prefsSeen)+Number(!clubsSeen)+contactCount+alertCount;
-   showBadge(summary,summaryBadge,base+personal,'Menú',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',personal?personal+' novetats dels teus accessos':'',contactCount?contactCount+' missatges o respostes privades pendents':'',alertCount?alertCount+' alertes noves dels teus favorits':'',!prefsSeen?'1 novetat a Preferències':'',!clubsSeen?'1 novetat a Clubs':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
+   const alertCount=window.ZonaOKAlerts?.count?.()||0,alertTile=profile?.querySelector('[data-zok-shortcut="alertes"]'),alertBadgeCount=Number(!alertsSeen||alertCount>0);
+   const alertDetail=alertCount?alertCount+' alertes noves dels teus favorits':'1 novetat: Alertes';
+   if(alertTile){let b=alertTile.querySelector('.zok-alert-count');if(!b){b=badge(alertTile);b.classList.add('zok-alert-count')}showBadge(alertTile,b,alertBadgeCount,'Alertes',alertDetail);}
+   const personal=window.ZonaOKMenuNews?.summaryCount?.()||0,base=n+f+first.length+Number(!prefsSeen)+Number(!clubsSeen)+contactCount+alertBadgeCount;
+   showBadge(summary,summaryBadge,base+personal,'Menú',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',personal?personal+' novetats dels teus accessos':'',contactCount?contactCount+' missatges o respostes privades pendents':'',alertBadgeCount?alertDetail:'',!prefsSeen?'1 novetat a Preferències':'',!clubsSeen?'1 novetat a Clubs':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
    window.ZonaOKMenuNews?.setBaseCount?.(base);
    showBadge(menu,circularBadge,n,'Circulars',n+' circulars noves');
    showBadge(fav,favBadge,f,'Favorits','2 novetats: Torneigs i Entrenaments');

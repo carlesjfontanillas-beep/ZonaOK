@@ -14,6 +14,9 @@ const live=/EN JOC|EN DIRECTE|(?:^| )LIVE(?: |$)|IN PROGRESS|PLAYING|DESCANS|PRI
 const cancelled=/AJORNAT|APLAZ|CANCEL|SUSPES|SUSPEND|ANUL|POSTPON|ABANDON/;
 const final=/\b(?:FINAL|FINALITZAT|FINALIZADO|ACABAT|TERMINAT|TERMINADO|FINISHED|FULL TIME)\b/;
 const PUBLIC_KEYS=['shortcut:amistos','shortcut:torneigs','shortcut:entrenament'];
+// La importació inicial d'entrenaments pot ser molt gran: només limitem l'indicador visual.
+const badgeCount=(key,n)=>key==='shortcut:entrenament'?Math.min(n,5):n;
+function visibleTotal(engine){const n=engine.counts()['shortcut:entrenament']||0;return engine.total()-n+badgeCount('shortcut:entrenament',n);}
 const validScope=k=>typeof k==='string'&&(PUBLIC_KEYS.includes(k)||/^(club|team):.{1,350}$/.test(k));
 const empty=()=>({version:1,sources:{},scopes:{}});
 function validState(s){return s&&s.version===1&&s.sources&&typeof s.sources==='object'&&s.scopes&&typeof s.scopes==='object'}
@@ -169,7 +172,7 @@ function elementKey(node){
  for(const x of [d.zokNavOrderId,d.navOrderId,d.zokMenuOrder,d.zokMenuNewsKey])if(validScope(x))return x;
  const key=d.zokShortcut||d.zokMenuOrder;return ['amistos','torneigs','entrenament'].includes(key)?'shortcut:'+key:'';
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={createEngine,matchEvent,favorites,matchScopes,aliasMeta,publicEvents,tournamentEvents,elementKey};return}
+if(typeof module!=='undefined'&&module.exports){module.exports={createEngine,matchEvent,favorites,matchScopes,aliasMeta,publicEvents,tournamentEvents,elementKey,badgeCount,visibleTotal};return}
 if(!root?.document)return;
 const doc=root.document;
 let storage;try{storage=root.localStorage}catch{}
@@ -181,7 +184,7 @@ function updateBadge(){
  if(baseCount===null)return; // Wait for existing Circulars/intro/Favorites count.
  const nav=root.navigator,installed=nav?.standalone===true||root.matchMedia?.('(display-mode: standalone)').matches||root.matchMedia?.('(display-mode: window-controls-overlay)').matches;
  if(!installed||typeof nav?.setAppBadge!=='function')return;
- badgeDesired=baseCount+engine.total();
+ badgeDesired=baseCount+visibleTotal(engine);
  if(badgeRun||badgeDesired===appliedBadge)return;
  badgeRun=(async()=>{
   while(badgeDesired!==appliedBadge){
@@ -199,7 +202,7 @@ function render(host=doc.querySelector('.zok-profile-panel')){
   const n=counts[key]||0;let b=tile.querySelector(':scope>.zok-menu-news-badge');
   if(!n){if(b){const ids=String(tile.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==b.id);ids.length?tile.setAttribute('aria-describedby',ids.join(' ')):tile.removeAttribute('aria-describedby');b.remove()}continue}
   if(!b){b=doc.createElement('span');b.className='zok-menu-news-badge';b.id='zok-menu-news-'+(++seq);b.setAttribute('role','status');tile.append(b);const ids=new Set(String(tile.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(b.id);tile.setAttribute('aria-describedby',[...ids].join(' '))}
-  const display=n>99?'99+':String(n);if(b.textContent!==display)b.textContent=display;b.setAttribute('aria-label',n+' novetats sense veure');b.title=n+' novetats';
+  const visible=badgeCount(key,n),display=visible>99?'99+':String(visible);if(b.textContent!==display)b.textContent=display;b.setAttribute('aria-label',n+' novetats sense veure');b.title=n+' novetats';
  }
 }
 function notify(){render();updateBadge();root.dispatchEvent(new CustomEvent('zonaok:menu-news-updated',{detail:{counts:engine.counts(),total:engine.total()}}))}
@@ -281,7 +284,7 @@ async function refresh(force=false){
 // The training badge is acknowledged by the actual rendered directory, not by navigation.
 function pendingTrainingIds(){return Object.keys(engine.read().scopes['shortcut:entrenament']?.pending||{}).filter(k=>k.startsWith('entrenament|')).map(k=>k.slice('entrenament|'.length))}
 function seeTrainings(ids){if(engine.markSeen('shortcut:entrenament',ids.map(id=>'entrenament|'+id)))notify()}
-root.ZonaOKMenuNews={refresh,ingestHC,render,markSeen,counts:engine.counts,summaryCount:engine.total,setBaseCount,pendingTrainingIds,seeTrainings};
+root.ZonaOKMenuNews={refresh,ingestHC,render,markSeen,counts:engine.counts,summaryCount:()=>visibleTotal(engine),setBaseCount,pendingTrainingIds,seeTrainings};
 doc.addEventListener('click',e=>{
  const tile=e.target.closest?.('[data-zok-nav-order-id],[data-nav-order-id],[data-zok-shortcut],[data-zok-menu-order],[data-zok-menu-news-key]');
  if(tile&&!tile.disabled&&!e.defaultPrevented&&elementKey(tile)!=='shortcut:entrenament')markSeen(tile);
