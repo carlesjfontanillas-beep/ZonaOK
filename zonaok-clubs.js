@@ -48,8 +48,8 @@ function aggregate(raw){
     venues:venueList(records)};
  }).sort((a,b)=>collator.compare(a.name,b.name))
 }
-const hasVenue=c=>c.venues.some(hasCoords);
-const activePoints=rows=>rows.flatMap(club=>club.venues.filter(hasCoords).map(venue=>({club,venue,lat:venue.lat,lon:venue.lon})));
+const mapVenues=(club,fed)=>club.venues.filter(v=>hasCoords(v)&&v.federations?.includes(fed));
+const activePoints=(rows,fed)=>rows.flatMap(club=>mapVenues(club,fed).map(venue=>({club,venue,lat:venue.lat,lon:venue.lon})));
 
 const getScope=()=>MODES[window.ZonaOKFederacions?.mode||document.documentElement.dataset.zokFederacio]||'';
 let clubs=[],selected=null,view='grid',mapFed=getScope()||'HC',map=null,markers=null,libraryPromise=null,mapVersion=0,gridScroll=0,openedFromList=false,loadError=false,fitSignature='',lastMapRows=[];
@@ -276,14 +276,15 @@ function loadLeaflet(){
 function destroyMap(){++mapVersion;if(map){map.remove();map=null;markers=null;}fitSignature='';}
 function fitMap(rows=lastMapRows){
  if(!map)return;
- const pairs=activePoints(rows).map(c=>[c.lat,c.lon]);
+ const pairs=activePoints(rows,mapFed).map(c=>[c.lat,c.lon]);
  if(pairs.length===1){map.setView(pairs[0],13);return}
  if(pairs.length){map.fitBounds(pairs,{padding:[22,22],maxZoom:13,animate:false});return}
  map.setView(...CENTERS[mapFed])
 }
 function mapRowsList(rows){
  const elements=rows.map(c=>{
-  const b=make('button','clubs-map-row');b.type='button';b.append(logo(c),make('strong','clubs-name',c.name),make('span','clubs-place',c.venues.filter(hasCoords).length?c.venues.filter(hasCoords).length+' '+(c.venues.filter(hasCoords).length===1?'pista':'pistes'):'Sense pista al mapa'));
+  const n=mapVenues(c,mapFed).length;
+  const b=make('button','clubs-map-row');b.type='button';b.append(logo(c),make('strong','clubs-name',c.name),make('span','clubs-place',n?n+' '+(n===1?'pista':'pistes'):'Sense pista al mapa'));
   b.addEventListener('click',()=>openClub(c));return b});
  mapList.replaceChildren(...elements);
 }
@@ -291,6 +292,10 @@ function markerPopup(entries){
  const pop=make('div','clubs-popup');
  for(const {club,venue} of entries){const b=make('button','',club.name);b.type='button';b.append(make('span','clubs-popup-location',venue.name));b.addEventListener('click',()=>openClub(club));pop.append(b);}
  return pop
+}
+function mapSummary(rows,fed){
+ const points=activePoints(rows,fed),located=rows.filter(c=>mapVenues(c,fed).length).length;
+ return countText(rows.length)+' · '+points.length+' pistes al mapa'+(rows.length!==located?' · '+(rows.length-located)+' clubs sense ubicació verificada':'');
 }
 async function renderMap(forceFit=false){
  const selectedFed=getScope();if(selectedFed)mapFed=selectedFed;
@@ -300,8 +305,8 @@ async function renderMap(forceFit=false){
   b.hidden=Boolean(selectedFed&&b.dataset.mapFed!==selectedFed);
  }
  const rows=scopeRows(mapFed);lastMapRows=rows;
- const points=activePoints(rows),located=rows.filter(hasVenue).length;mapRowsList(rows);
- mapStatus.textContent=countText(rows.length)+' · '+points.length+' pistes al mapa'+(rows.length!==located?' · '+(rows.length-located)+' clubs sense ubicació verificada':'');
+ const points=activePoints(rows,mapFed);mapRowsList(rows);
+ mapStatus.textContent=mapSummary(rows,mapFed);
  const signature=mapFed+'|'+normalize(search.value);
  const token=++mapVersion;
  try{
@@ -310,7 +315,7 @@ async function renderMap(forceFit=false){
    map=L.map('clubs-map',{zoomControl:true,scrollWheelZoom:true,touchZoom:true,dragging:true,preferCanvas:true,minZoom:2,maxZoom:19,attributionControl:true});
    const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',updateWhenIdle:true,updateWhenZooming:false,keepBuffer:1,referrerPolicy:'strict-origin-when-cross-origin'});
    let tileFailure=false;tiles.on('tileerror',()=>{if(!tileFailure&&map){tileFailure=true;mapStatus.textContent=countText(lastMapRows.length)+' · el mapa base no està disponible. Les xinxetes i fitxes continuen actives.';}});
-   tiles.on('tileload',()=>{if(tileFailure){tileFailure=false;const n=activePoints(lastMapRows).length;mapStatus.textContent=countText(lastMapRows.length)+' · '+n+' pistes al mapa';}});
+   tiles.on('tileload',()=>{if(tileFailure){tileFailure=false;mapStatus.textContent=mapSummary(lastMapRows,mapFed);}});
    map.setView(...CENTERS[mapFed]);tiles.addTo(map);markers=L.layerGroup().addTo(map);
   }
   markers.clearLayers();
@@ -340,7 +345,7 @@ window.addEventListener('zonaok:federacio-canvi',()=>{const fed=getScope();if(fe
 window.addEventListener('resize',()=>{if(map&&view==='map'&&!selected)map.invalidateSize({pan:false,animate:false})});
 async function load(){
  try{
-  const r=await fetch('zonaok-clubs.json?v=20261225-clubs6');if(!r.ok)throw new Error('HTTP '+r.status);
+  const r=await fetch('zonaok-clubs.json?v=20261226-map13');if(!r.ok)throw new Error('HTTP '+r.status);
   const packet=await r.json();if(packet.schema!=='zonaok-clubs-v1')throw new Error('Invalid club catalog');
   const keys=new Set();const raw=validRows(packet.clubs).filter(c=>{const key=c.federation+':'+c.id;if(keys.has(key))return false;keys.add(key);return true});clubs=aggregate(raw);
   renderGrid();routeDetail();

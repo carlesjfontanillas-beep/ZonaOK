@@ -25,13 +25,13 @@
         {
           "name": "ANDORRA HC",
           "addressHint": "AD500 Andorra la Vella, Andorra",
-          "addressSource": "https://hoqueicat.cat/pistes/andorra-hc-125",
+          "addressSource": "https://www.andorralavella.ad/serveis/?q=andorra-hoquei-club",
           "federations": [
             "HC"
           ],
           "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
           "homeMatches": 44,
-          "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+          "locationType": "Pista habitual · partits locals recurrents",
           "actaVerification": {
             "leagueId": "4790",
             "matchId": "148868",
@@ -48,13 +48,21 @@
             "scope": "2026/2027 fins al 25/12/2026",
             "source": "https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-tots-partits.json",
             "basis": "Repetició en actes i partits locals en setmanes diferents"
-          }
+          },
+          "lat": 42.502523,
+          "lon": 1.514536,
+          "address": "Av. de Salou, 22",
+          "location": "Andorra la Vella",
+          "coordinateSource": "https://www.andorralavella.ad/serveis/?q=andorra-hoquei-club",
+          "coordinateSourceDate": "2026-12-26",
+          "facilityName": "Pavelló annex de l’Estadi Comunal Joan Samarra Vila",
+          "facilitySource": "https://www.andorralavella.ad/esports/?q=categories-esports/estadi-comunal-joan-samarra-vila"
         }
       ],
       "homeVenueStatus": "verified",
       "venue": "ANDORRA HC",
       "venueLabel": "ANDORRA HC",
-      "locationType": "Pista habitual · partits locals recurrents · ubicació pendent",
+      "locationType": "Pista habitual · partits locals recurrents",
       "email": "ahc@andorra.ad",
       "emailSource": "https://www.andorralavella.ad/comu/sites/default/files/entitats_esportives_23-24.pdf#page=1",
       "contactSourceDate": "2026-12-26",
