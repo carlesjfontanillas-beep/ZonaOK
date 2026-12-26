@@ -137,3 +137,14 @@
 /* Favorite status mirrors ZonaOK Favorits, without adding a nested action. */
 .zok-clubs .clubs-card.clubs-card-favorite{border-color:#fbc252b0}
 .zok-clubs .clubs-card .clubs-favorite-star{position:absolute;top:3px;right:5px;width:24px;height:24px;display:grid;place-items:center;color:#ffcf73;font-size:20px;line-height:1;text-shadow:0 1px 3px #0e263a;pointer-events:none}
+
+/* Indicador de les federacions que utilitzen cada pista, sota Mapes. */
+.zok-clubs .clubs-venue{grid-template-columns:minmax(0,1fr) auto;column-gap:7px;align-items:start}
+.zok-clubs .clubs-venue-title{grid-column:1;align-self:start}
+.zok-clubs .clubs-venue>p{grid-column:1;min-width:0}
+.zok-clubs .clubs-venue-actions{grid-column:2;grid-row:1/span 3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}
+.zok-clubs .clubs-venue-actions .clubs-icon-action.gold{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:9px;background:#c2d9ea;color:#17364e;border:1px solid #b2cfe1;flex:0 0 40px}
+.zok-clubs .clubs-venue-actions .clubs-icon-action.gold svg{width:24px;height:24px}
+.zok-clubs .clubs-venue-feds{display:flex;align-items:center;justify-content:center;gap:3px}
+.zok-clubs .clubs-venue-fed{display:grid;place-items:center;min-width:27px;height:26px;padding:0 4px;box-sizing:border-box;border:1px solid #6b8ca6;border-radius:6px;background:#163b57;color:#edf6ff;font-size:12px;font-weight:800;line-height:1}
+.zok-clubs .clubs-venue-fed[data-fed='Tots']{background:#ffcf73;color:#10273b;border-color:#ffdc95;min-width:40px}

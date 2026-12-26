@@ -31,7 +31,9 @@ function venueList(records){
   if(/seu social|oficina|oficina administrativa|sede social/i.test(str(v.locationType||v.kind)))continue;
   const key=hasCoords(v)?'geo:'+v.lat.toFixed(5)+','+v.lon.toFixed(5):(str(v.id||v.venueId)||normalize(name)+'|'+normalize(v.location||v.venueLocation||v.address));
   const old=unique.get(key),v2={...v,name};
-  if(!old||(!hasCoords(old)&&hasCoords(v2)))unique.set(key,v2);
+  const verified=Array.isArray(v.federations)?v.federations.filter(f=>FEDS.includes(f)):[];
+  const federations=FEDS.filter(f=>verified.includes(f)||old?.federations?.includes(f));
+  unique.set(key,{...(!old||(!hasCoords(old)&&hasCoords(v2))?v2:old),federations});
  }
  return [...unique.values()].sort((a,b)=>Number(hasCoords(b))-Number(hasCoords(a))||collator.compare(a.name,b.name))
 }
@@ -150,7 +152,7 @@ function renderClubTeamBox(c){
  let loaded=false;
  const loadTeams=async()=>{
   if(loaded)return;loaded=true;host.textContent='Carregant equips…';
-  try{await import('./zonaok-equips.js?v=20261226-clubteams3');if(!window.ZonaOKClubTeams?.render)throw Error('catalog unavailable');if(host.isConnected&&!await window.ZonaOKClubTeams.render(host,c))loaded=false}
+  try{await import('./zonaok-equips.js?v=20261226-clubteams4');if(!window.ZonaOKClubTeams?.render)throw Error('catalog unavailable');if(host.isConnected&&!await window.ZonaOKClubTeams.render(host,c))loaded=false}
   catch(e){loaded=false;if(host.isConnected)host.textContent='No s’han pogut carregar els equips. Tanca i torna a obrir l’apartat.'}
  };
  box.addEventListener('toggle',()=>{
@@ -182,7 +184,17 @@ function renderDetail(c){
  const venues=make('section','clubs-venues'),count=c.venues.length;venues.id='clubs-pistes';
  venues.append(make('h3','',count===1?'PISTA':count?'PISTES ('+count+')':'PISTES'));
  for(const v of c.venues){
-  const card=make('article','clubs-venue'),heading=make('div','clubs-venue-title');heading.append(make('h4','',v.name));appendIcon(heading,'map','Obre la pista a Google Maps',coordinateLink(v));card.append(heading);
+  const card=make('article','clubs-venue'),heading=make('div','clubs-venue-title'),actions=make('div','clubs-venue-actions');
+  heading.append(make('h4','',v.name));appendIcon(actions,'map','Obre la pista a Google Maps',coordinateLink(v));
+  const feds=FEDS.filter(f=>v.federations?.includes(f));
+  if(feds.length){
+   const badges=make('div','clubs-venue-feds');badges.setAttribute('aria-label','Competicions de la pista: '+feds.join(', '));
+   for(const f of feds.length===FEDS.length?['Tots']:feds){
+    const badge=make('span','clubs-venue-fed',f);badge.dataset.fed=f;badge.title=f==='Tots'?'HC, HE i WS':f;badges.append(badge);
+   }
+   actions.append(badges);
+  }
+  card.append(heading,actions);
   const address=str(v.venueAddress||v.address),town=str(v.venueLocation||v.location);
   const place=[address,town&&(!address||!normalize(address).includes(normalize(town)))?town:''].filter(Boolean);
   if(place.length)card.append(make('p','',place.join(' · ')));
