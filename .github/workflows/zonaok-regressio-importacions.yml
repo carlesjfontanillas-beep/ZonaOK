@@ -60,6 +60,12 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '24'
+      - name: Validar sincronització privada amb perfils sintètics locals
+        run: |
+          node tests/test_profile_sync.mjs
+          node tests/test_profile_sync_photos.mjs
+          node tests/test_profile_origin.mjs
+          node tests/test_private_event_backups.cjs
       - run: node --version && echo zonaok-node24 > /tmp/zonaok-node24.txt
       - uses: actions/upload-artifact@v6
         if: vars.ZONAOK_RESUME_NODE_ARTIFACT_SMOKE == 'true'

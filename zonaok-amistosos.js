@@ -728,6 +728,29 @@ function deviceTrainingNote(id){try{return readTrainingNote(root.localStorage,id
 const trainingPictures=new Map();
 const trainingPictureKey=id=>trainingNoteKey(id)?'training-photo:'+id:'';
 const validTrainingPicture=(v,max=350000)=>typeof v==='string'&&v.length<=max&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v);
+function cleanPrivateTrainingPicture(p){
+ if(!p||!validTrainingPicture(p.value)||p.state!=null&&(!validTrainingPicture(p.state.source,3000000)||!Number.isFinite(p.state.zoom)))throw Error('La foto privada no és vàlida.');
+ return {value:p.value,state:p.state?{source:p.state.source,zoom:p.state.zoom}:null};
+}
+const samePrivateTrainingPicture=(a,b)=>a===b||!!a&&!!b&&a.value===b.value&&a.state?.source===b.state?.source&&a.state?.zoom===b.state?.zoom;
+function scanTrainingPictures(store,onFinish,onError){
+ const result=Object.create(null),range=root.IDBKeyRange.bound('training-photo:','training-photo:\uffff');
+ const req=store.openCursor(range);req.onerror=()=>onError(req.error);
+ req.onsuccess=()=>{try{const cursor=req.result;if(!cursor){onFinish(result);return;}
+  const id=String(cursor.key).slice('training-photo:'.length);if(cursor.value&&trainingPictureKey(id))result[id]=cleanPrivateTrainingPicture(cursor.value);
+  cursor.continue();
+ }catch(e){onError(e);}};
+}
+async function snapshotTrainingPictures(){
+ if(!root.indexedDB)throw Error('Magatzem privat de fotos no disponible.');
+ return new Promise((resolve,reject)=>{
+  const open=root.indexedDB.open('zonaok-private-backup-v1',1);open.onupgradeneeded=()=>{if(!open.result.objectStoreNames.contains('device'))open.result.createObjectStore('device');};
+  open.onerror=open.onblocked=()=>reject(Error('Magatzem privat de fotos no disponible.'));open.onsuccess=()=>{const db=open.result,tx=db.transaction('device','readonly');let pictures,failed;
+   scanTrainingPictures(tx.objectStore('device'),r=>pictures=r,e=>{failed=e;tx.abort();});
+   tx.oncomplete=()=>{db.close();resolve(pictures);};tx.onabort=tx.onerror=()=>{db.close();reject(failed||Error('No s’han pogut llegir les fotos.'));};
+  };
+ });
+}
 function loadTrainingPicture(id){
  const key=trainingPictureKey(id);
  if(!key||!root.indexedDB)return Promise.resolve(null);
@@ -744,6 +767,7 @@ async function storeTrainingPicture(id,picture){
  if(picture&&(!validTrainingPicture(picture.value)||picture.state&&(!validTrainingPicture(picture.state.source,3000000)||!Number.isFinite(picture.state.zoom))))throw Error('La imatge no és vàlida.');
  await privateDeviceRecord(root.indexedDB,key,()=>picture);
  trainingPictures.set(id,Promise.resolve(picture));
+ root.dispatchEvent(new Event('zonaok:private-profile-local-change'));
 }
 
 
@@ -1085,7 +1109,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
@@ -1275,11 +1299,25 @@ async function backupKeyDB(value){
  if(!root.indexedDB)return null;
  return privateDeviceRecord(root.indexedDB,'key',value?()=>value:undefined);
 }
+async function profileLinkExists(){
+ if(root.ZonaOKProfileSync?.local)return !!await root.ZonaOKProfileSync.local();
+ if(!root.indexedDB)return false;
+ return new Promise((resolve,reject)=>{
+  const req=root.indexedDB.open('zonaok-profile-sync-v1',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('local'))req.result.createObjectStore('local');};
+  req.onerror=req.onblocked=()=>reject(Error('No s’ha pogut comprovar el perfil privat.'));
+  req.onsuccess=()=>{const db=req.result,tx=db.transaction('local','readonly'),r=tx.objectStore('local').get('state');
+   tx.oncomplete=()=>{db.close();resolve(!!r.result);};tx.onabort=tx.onerror=()=>{db.close();reject(Error('No s’ha pogut comprovar el perfil privat.'));};};
+ });
+}
 function syncPrivateEvents(){
  if(!root.crypto?.subtle||!root.fetch)return;
  if(backupRun){backupAgain=true;return backupRun;}
  const run=async()=>{
    try{
+     // A linked profile is the single private authority. The old installation
+     // backup stays intact but cannot merge deleted recipient data back in.
+     if(await profileLinkExists())return;
      await refreshPrivateRecords();
      let secret=legacyItem(PRIVATE_BACKUP_KEY);
      const dbSecret=await backupKeyDB();
@@ -1318,7 +1356,7 @@ function syncPrivateEvents(){
 
 // Private profile adapter: authoritative per-installation records only.
 root.ZonaOKProfileEvents={
- async snapshot(){
+ async snapshot({includePhotos=true}={}){
   const result={};
   for(const [kind,spec] of Object.entries(privateSpecs)){
    const r=await loadPrivateRecord(spec);
@@ -1339,13 +1377,15 @@ root.ZonaOKProfileEvents={
    }
    result.invites={raw,rows};
   }else result.invites={raw:null,rows:[]};
+  result.photos=includePhotos?await snapshotTrainingPictures():null;
   return result;
  },
- async apply(expected,rows,notes={},invites=[]){
+ async apply(expected,rows,notes={},invites=[],photos=null){
   // Validate both packets before writing either one. Existing backup keys and
   // public records remain untouched; normal private write records deletions.
-  const packets={};
+  const packets={},pictures=Object.create(null);
   for(const [kind,spec] of Object.entries(privateSpecs))packets[kind]=spec.encodeRows(rows[kind]);
+  for(const [id,p] of Object.entries(photos||{})){if(!trainingPictureKey(id))throw Error('Identitat de foto no vàlida.');pictures[id]=cleanPrivateTrainingPicture(p);}
   const inviteKey=root.ZonaOKPrivateInvites?.storeKey;
   if(invites.length>500||(!inviteKey&&invites.length))throw Error('Registre d’invitacions no disponible.');
   if(inviteKey&&root.localStorage.getItem(inviteKey)!==expected.invites?.raw)throw Error('Les invitacions han canviat. Torna a sincronitzar.');
@@ -1377,13 +1417,23 @@ root.ZonaOKProfileEvents={
       st.put(record,privateRecordField(kind));result[kind]=record;
      }catch(e){failed=e;tx.abort();}};
     }
+    // Compare and replace private photographs in the same transaction as events.
+    if(photos!==null)scanTrainingPictures(st,current=>{try{
+     const before=expected.photos||{};
+     for(const id of new Set([...Object.keys(current),...Object.keys(before)]))if(!samePrivateTrainingPicture(current[id]||null,before[id]||null))throw Error('Una foto privada ha canviat. Torna a sincronitzar.');
+     for(const id of new Set([...Object.keys(current),...Object.keys(pictures)])){
+      if(samePrivateTrainingPicture(current[id]||null,pictures[id]||null))continue;
+      if(pictures[id])st.put(pictures[id],trainingPictureKey(id));else st.delete(trainingPictureKey(id));
+     }
+    }catch(e){failed=e;tx.abort();}},e=>{failed=e;tx.abort();});
     tx.oncomplete=()=>{db.close();resolve(result);};
     tx.onabort=tx.onerror=()=>{db.close();reject(failed||Error('No s’ha pogut desar el registre privat.'));};
    };
   });
   for(const [kind,spec] of Object.entries(privateSpecs)){privateRecords[kind]=next[kind];mirrorPrivate(spec,next[kind]);}
+  if(photos!==null)for(const id of new Set([...Object.keys(expected.photos||{}),...Object.keys(pictures)]))trainingPictures.set(id,Promise.resolve(pictures[id]||null));
+  for(const id of new Set([...Object.keys(expected.trainings.notes||{}),...rows.trainings.map(row=>row.id)])){const current=deviceTrainingNote(id),next=notes[id]||'';if(current!==next){if(current!==(expected.trainings.notes?.[id]||''))throw Error('Una nota privada ha canviat. Torna a sincronitzar.');writeTrainingNote(root.localStorage,id,next);}}
   void syncPrivateEvents();
-  for(const row of rows.trainings){const current=deviceTrainingNote(row.id),next=notes[row.id]||'';if(current!==next){if(current!==(expected.trainings.notes?.[row.id]||''))throw Error('Una nota privada ha canviat. Torna a sincronitzar.');writeTrainingNote(root.localStorage,row.id,next);}}
   if(inviteKey&&(invites.length||expected.invites?.raw!==null)){
    if(root.localStorage.getItem(inviteKey)!==expected.invites?.raw)throw Error('Les invitacions han canviat. Torna a sincronitzar.');
    root.localStorage.setItem(inviteKey,JSON.stringify(invites));
