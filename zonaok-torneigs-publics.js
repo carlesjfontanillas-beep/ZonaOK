@@ -37,13 +37,35 @@ export async function readTournamentService(){
  return packet;
 }
 export function invalidateTournamentCatalogue(){checkedAt=0;}
+// Imported scoreboard results are authoritative for matching fixtures only. The D1 catalogue
+// remains the sole editable programme; the published seed supplies confirmed official scores.
+function confirmedCaldes(packet,seed){
+ const id='patins-de-gel-4x4-caldes-2026',source=seed?.tournaments?.find(t=>t.id===id);
+ if(!source)return packet;
+ const fields=['homeScore','awayScore','homePoints','awayPoints','directWinner','homeDirect','awayDirect','confirmedScore','scoreSource','lockedSides'];
+ return {...packet,tournaments:packet.tournaments.map(t=>{
+  if(t.id!==id)return t;
+  const categories=t.categories.map(c=>{
+   const official=source.categories.find(x=>x.id===c.id);
+   if(!official)return c;
+   const byId=new Map(official.fixtures.filter(f=>f.confirmedScore===true).map(f=>[f.id,f]));
+   return {...c,points:official.points,fixtures:c.fixtures.map(f=>{
+    const v=byId.get(f.id);
+    if(!v||v.home!==f.home||v.away!==f.away||v.date!==f.date||v.time!==f.time)return f;
+    return {...f,...Object.fromEntries(fields.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]))};
+   })};
+  });
+  const regulation=t.regulation&&source.regulation?{...t.regulation,sections:t.regulation.sections.map(section=>section.title==='Format i classificació'?{...section,items:section.items.map(item=>item.startsWith('Puntuació, desempats,')?source.regulation.sections.find(s=>s.title===section.title).items[2]:item)}:section)}:t.regulation;
+  return {...t,categories,regulation};
+ })};
+}
 export const ZonaOKLoadPublicTournaments=()=>{
  if(inFlight)return inFlight;
  if(last&&Date.now()-checkedAt<25000)return Promise.resolve(last);
  inFlight=catalogueFetch(service,3600,true).then(packet=>{
   if(!serviceLast||packet.revision>=serviceLast.revision)serviceLast=packet;
-  return serviceLast;
- }).catch(()=>serviceLast||catalogueFetch(url,8000,false)).then(packet=>{
+  return catalogueFetch(url,4000,false).then(seed=>confirmedCaldes(serviceLast,seed)).catch(()=>last&&last.revision===serviceLast.revision?last:serviceLast);
+ }).catch(()=>last||serviceLast||catalogueFetch(url,8000,false)).then(packet=>{
   last=packet;checkedAt=Date.now();return last;
  }).catch(error=>{if(last)return last;throw error;}).finally(()=>{inFlight=null;});
  return inFlight;

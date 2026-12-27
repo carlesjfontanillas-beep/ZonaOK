@@ -127,7 +127,7 @@ const FRIENDLY_DEFAULT_COLOR='#444444';
 const TOURNAMENT_COLOR='#e5b34d',OK3X3_COLOR='#f39142';
 const TOURNAMENT_HORTA='vi-nadal-horta-2027';
 const OK3X3_PROGRAM_ID='copa-ok-3x3-2027';
-const loadTournamentCatalog=()=>import('./zonaok-torneigs-publics.js?v=20261222-edicio-cataleg1').then(m=>m.ZonaOKLoadPublicTournaments());
+const loadTournamentCatalog=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd1').then(m=>m.ZonaOKLoadPublicTournaments());
 const canonicalTournamentIds=new Set();
 const isOK3X3=r=>r?.tournament?.kind==='ok3x3';
 const entryType=r=>isOK3X3(r)?'3x3':r.tournament?'Torneig':'Amistós';
@@ -372,24 +372,37 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     if(teams.length>1&&given?.length===teams.length&&teams.every(t=>given.filter(y=>teamAlias(t)===teamAlias(y)).length===1)){ranks[g]=given;continue;}
     const points=c.points,group=c.fixtures.filter(f=>f.phase==='Grup '+g),totals=new Map(teams.map(t=>[teamAlias(t),0])),pairs=new Set(),doneGames=[],remaining=[];
     if(teams.length<2||totals.size!==teams.length)continue;
-    if(!points||!['win','draw','loss'].every(k=>Number.isFinite(points[k]))||group.length!==teams.length*(teams.length-1)/2)continue;
+    if(!points||!(points.directWin===1||['win','draw','loss'].every(k=>Number.isFinite(points[k])))||group.length!==teams.length*(teams.length-1)/2)continue;
     let valid=true;
     for(const f of group){
      const key=tournamentMatchId(p.id,c.id,f.id),publishedGroup=horta&&/^amistos-horta-/.test(key)?byId.get(key):null;
      const clip=byId.get(key);
      const verified=matchingPublishedTournamentScore(clip,f,f.home,f.away,c.label)?clip:null;
-     const r=(horta?official.get(f.id):null)||(legitScore(publishedGroup)?publishedGroup:verified||device.get(key))||f;
+     const r=f.confirmedScore===true&&legitScore(f)?f:(horta?official.get(f.id):null)||(legitScore(publishedGroup)?publishedGroup:verified||device.get(key))||f;
      const h=teamAlias(f.home),a=teamAlias(f.away),pair=[h,a].sort().join('|');
      const rn=x=>typeof x==='string'?x:x?.name;
      if(!totals.has(h)||!totals.has(a)||h===a||pairs.has(pair)){valid=false;break;}
      pairs.add(pair);
      if(!bracketScore(r)||r.home&&h!==teamAlias(rn(r.home))||r.away&&a!==teamAlias(rn(r.away))){remaining.push([h,a]);continue;}
-     doneGames.push([h,a,r.homeScore,r.awayScore]);
-     totals.set(h,totals.get(h)+(r.homeScore===r.awayScore?points.draw:r.homeScore>r.awayScore?points.win:points.loss));
-     totals.set(a,totals.get(a)+(r.homeScore===r.awayScore?points.draw:r.awayScore>r.homeScore?points.win:points.loss));
+     if(points.directWin===1){
+      if(r.confirmedScore!==true||![r.homePoints,r.awayPoints].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=4)){remaining.push([h,a]);continue;}
+      totals.set(h,totals.get(h)+r.homePoints);totals.set(a,totals.get(a)+r.awayPoints);
+     }else{
+      doneGames.push([h,a,r.homeScore,r.awayScore]);
+      totals.set(h,totals.get(h)+(r.homeScore===r.awayScore?points.draw:r.homeScore>r.awayScore?points.win:points.loss));
+      totals.set(a,totals.get(a)+(r.homeScore===r.awayScore?points.draw:r.awayScore>r.homeScore?points.win:points.loss));
+     }
     }
     if(valid){
-     rankOptions[g]=reachableGroupRanks(teams,doneGames,remaining,points);
+     if(points.directWin===1){
+      rankOptions[g]=teams.map(()=>new Set());
+      if(remaining.length)rankOptions[g]=teams.map(()=>new Set(teams));
+      else for(const t of teams){
+       const n=totals.get(teamAlias(t)),other=[...totals.values()];
+       const first=1+other.filter(x=>x>n).length,last=other.filter(x=>x>=n).length;
+       for(let i=first;i<=last;i++)rankOptions[g][i-1].add(t);
+      }
+     }else rankOptions[g]=reachableGroupRanks(teams,doneGames,remaining,points);
      // A rank is confirmed only when every possible remaining points
      // outcome assigns the same team. Ties stay open until a confirmed rank.
      if(rankOptions[g])ranks[g]=rankOptions[g].map(options=>options.size===1?[...options][0]:null);
@@ -420,7 +433,7 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     const off=horta?official.get(f.id):null;
     const publishedScore=matchingPublishedTournamentScore(byId.get(id),f,resolvedHome.name,resolvedAway.name,c.label)?byId.get(id):null;
     const basisMatches=basis&&both(basis.home?.name,basis.away?.name);
-    const result=!canResolve?null:legitScore(off)&&both(off.home,off.away)?off:
+    const result=!canResolve?null:f.confirmedScore===true&&legitScore(f)&&both(f.home,f.away)?f:legitScore(off)&&both(off.home,off.away)?off:
       publishedScore|| (legitScore(basis)&&basisMatches?basis:
       legitScore(f)&&(!f.lockedSides||both(f.lockedSides.home,f.lockedSides.away))?f:null);
     const sameLocal=canResolve&&result&&device.get(id),manualWinner=sameLocal&&both(sameLocal.home?.name,sameLocal.away?.name)&&sameLocal.homeScore===result.homeScore&&sameLocal.awayScore===result.awayScore?sameLocal.tournamentWinner:null;
@@ -471,7 +484,7 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     const row={...basis,id,category:basis?.category||c.label,home:catalogTeam(resolvedHome,f.home),away:catalogTeam(resolvedAway,f.away),
       date:f.canonicalSchedule?.date?f.date:basis?.date||f.date,time:(f.canonicalSchedule?.time?f.time:basis?.time||f.time)||'',venue:f.canonicalSchedule?.venue?venue:basis?.venue??venue,homeScore:result?.homeScore??null,awayScore:result?.awayScore??null,
       ...(basisMatches?{}:{playerStats:undefined,matchLog:undefined,detail:undefined}),tournamentWinner:manualWinner||undefined,
-      visibility:'public',tournament:{id:p.id,name:p.name,...(['ok3x3','ok4x4'].includes(p.kind)?{kind:p.kind}:{}),phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,cardColors:p.cardColors||{},shared:!!existing,publicScore:!!publishedScore||!!off&&result===off,officialScore:!!off&&result===off,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(f.canonicalSchedule?.time?f.time:basis?.time||f.time),
+      visibility:'public',tournament:{id:p.id,name:p.name,...(['ok3x3','ok4x4'].includes(p.kind)?{kind:p.kind}:{}),phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,cardColors:p.cardColors||{},shared:!!existing,publicScore:!!publishedScore||!!off&&result===off||result===f&&f.confirmedScore===true,officialScore:!!off&&result===off||result===f&&f.confirmedScore===true,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(f.canonicalSchedule?.time?f.time:basis?.time||f.time),
         homeResolved:!refs.home||!!basis&&!f.home?.startsWith('@'),awayResolved:!refs.away||!!basis&&!f.away?.startsWith('@'),finished,...(bracket?{bracket:true,candidates:candidateSides}:{})},
       winner:outcome==='home'?resolvedHome.name:outcome==='away'?resolvedAway.name:null,
       loser:outcome==='home'?resolvedAway.name:outcome==='away'?resolvedHome.name:null};
@@ -3754,7 +3767,7 @@ root.ZonaOKFriendlies={
  playerMatches(host,members,scope,before,upcoming,playerId){attached.set(host,{kind:'player',members,scope,before,upcoming,playerId});queueMicrotask(paint);}
 };
 root.addEventListener('zonaok:cataleg-torneigs-actualitzat',async()=>{
- const reader=await import('./zonaok-torneigs-publics.js?v=20261222-edicio-cataleg1');
+ const reader=await import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd1');
  await Promise.allSettled([publicRead,programsRead].filter(Boolean));
  reader.invalidateTournamentCatalogue();await refreshPublic();
 });

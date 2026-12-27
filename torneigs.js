@@ -6,10 +6,20 @@ const same=(a,b)=>!!a&&!!b&&canon(a)===canon(b);
 const goals=x=>Number.isSafeInteger(x)&&x>=0&&x<=99;
 const score=r=>goals(r?.homeScore)&&goals(r?.awayScore);
 const groupOf=f=>/^Grup ([AB])$/.exec(f.phase)?.[1];
+const pointsConfigured=p=>p&&Number.isSafeInteger(p.win)&&p.win>=0&&Number.isSafeInteger(p.loss)&&p.loss>=0&&(Number.isSafeInteger(p.draw)&&p.draw>=0||p.directWin===1);
+function fixturePoints(p,r){
+ if(!pointsConfigured(p)||!score(r))return null;
+ if(p.directWin===1){
+  if(r.confirmedScore===true&&[r.homePoints,r.awayPoints].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=4))return [r.homePoints,r.awayPoints];
+  if(!['home','away','tie'].includes(r.directWinner)||r.homeScore===r.awayScore&&!Number.isSafeInteger(p.draw))return null;
+ }
+ const [h,a]=r.homeScore===r.awayScore?[p.draw,p.draw]:r.homeScore>r.awayScore?[p.win,p.loss]:[p.loss,p.win];
+ return [h+(p.directWin===1&&r.directWinner==='home'?1:0),a+(p.directWin===1&&r.directWinner==='away'?1:0)];
+}
 function confirmedRanks(c,group,feed){
  const teams=c.groups[group]||[], input=c.ranks?.[group];
  if(teams.length>1&&input?.length===teams.length&&teams.every(t=>input.filter(x=>same(x,t)).length===1))return input;
- if(!c.points||!['win','draw','loss'].every(k=>Number.isSafeInteger(c.points[k])&&c.points[k]>=0)||teams.length<2)return [];
+ if(!pointsConfigured(c.points)||teams.length<2)return [];
  const pairs=new Set(), totals=new Map(teams.map(t=>[canon(t),0]));
  const matches=c.fixtures.filter(f=>groupOf(f)===group);
  for(const f of matches){
@@ -17,9 +27,9 @@ function confirmedRanks(c,group,feed){
   const r=result(f,f.home,f.away,feed);
   if(!totals.has(h)||!totals.has(a)||h===a||pairs.has(pair)||!score(r))return [];
   pairs.add(pair);
-  const p=c.points;
-  totals.set(h,totals.get(h)+(r.homeScore===r.awayScore?p.draw:r.homeScore>r.awayScore?p.win:p.loss));
-  totals.set(a,totals.get(a)+(r.homeScore===r.awayScore?p.draw:r.awayScore>r.homeScore?p.win:p.loss));
+  const pts=fixturePoints(c.points,r);
+  if(!pts)return [];
+  totals.set(h,totals.get(h)+pts[0]);totals.set(a,totals.get(a)+pts[1]);
  }
  if(pairs.size!==teams.length*(teams.length-1)/2)return [];
  const sorted=teams.slice().sort((a,b)=>totals.get(canon(b))-totals.get(canon(a)));
@@ -27,6 +37,7 @@ function confirmedRanks(c,group,feed){
 }
 function result(f,h,a,feed){
  if(!h||!a)return null;
+ if(f.confirmedScore===true&&score(f)&&(!f.lockedSides||same(f.lockedSides.home,h)&&same(f.lockedSides.away,a)))return f;
  const r=feed.get(f.id);
  if(r&&(r.home||r.away)&&(!same(side(r.home),h)||!same(side(r.away),a)))return null;
  if(!r&&f.lockedSides&&(!same(f.lockedSides.home,h)||!same(f.lockedSides.away,a)))return null;
@@ -139,7 +150,7 @@ function groupTable(c,key,fixtures){
  const names=configured.length?configured:fixtures.flatMap(f=>[f.home,f.away]).filter(Boolean);
  const rows=new Map(names.map(name=>[canon(name),{name,played:0,win:0,draw:0,loss:0,points:0}]));
  const p=c.points;
- const hasPoints=p&&['win','draw','loss'].every(k=>Number.isSafeInteger(p[k])&&p[k]>=0);
+ const hasPoints=pointsConfigured(p);let incomplete=false;
  for(const f of fixtures){
   if(f.provisional||!score(f.result))continue;
   const h=rows.get(canon(f.home)),a=rows.get(canon(f.away));
@@ -147,15 +158,17 @@ function groupTable(c,key,fixtures){
   const scored=f.result.homeScore===f.result.awayScore;
   const hs=scored?'draw':f.result.homeScore>f.result.awayScore?'win':'loss';
   const as=hs==='draw'?'draw':hs==='win'?'loss':'win';
-  for(const [team,outcome] of [[h,hs],[a,as]]){
-   team.played++;team[outcome]++;if(hasPoints)team.points+=p[outcome];
+  const pts=fixturePoints(p,f.result);
+  if(hasPoints&&!pts)incomplete=true;
+  for(const [team,outcome,index] of [[h,hs,0],[a,as,1]]){
+   team.played++;team[outcome]++;if(pts)team.points+=pts[index];else if(hasPoints)team.pointsPending=true;
   }
  }
  const manual=key&&c.ranks?.[key];
  const exact=Array.isArray(manual)&&manual.length===rows.size&&new Set(manual.map(canon)).size===rows.size&&manual.every(name=>rows.has(canon(name)));
  const sorted=exact?manual.map(name=>rows.get(canon(name))):[...rows.values()].sort((a,b)=>(hasPoints?b.points-a.points:0)||a.name.localeCompare(b.name,'ca'));
  const played=sorted.some(r=>r.played),tied=hasPoints&&played&&!exact&&new Set(sorted.map(r=>r.points)).size<sorted.length;
- return {rows:sorted.map((r,i)=>({...r,place:exact||(played&&hasPoints&&sorted.filter(s=>s.points===r.points).length===1)?i+1:null})),hasPoints,played,tied,exact};
+ return {rows:sorted.map((r,i)=>({...r,place:exact||(played&&hasPoints&&!incomplete&&sorted.filter(s=>s.points===r.points).length===1)?i+1:null})),hasPoints,played,tied,exact,incomplete};
 }
 function stageOf(phase){
  const text=canon(phase);
@@ -188,7 +201,7 @@ if(typeof document!=='undefined')(()=>{
   document.documentElement.classList.toggle('zok-t-4x4',kind==='ok4x4');
  }
  const exampleId='copa-ok-3x3-2027';
- const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261222-edicio-cataleg1');
+ const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd1');
  const loadTournaments=()=>tournamentReader().then(m=>m.ZonaOKLoadPublicTournaments());
  const inApp=route.get('app')==='1';
  const requestedCategory=route.get('categoria');
@@ -364,7 +377,7 @@ if(typeof document!=='undefined')(()=>{
  };
  function localMatch(f,c){
    const k=JSON.stringify([c.id,f.id]),r=localProjection.get(k)||publicProjection.get(k);
-   if(!r)return f;
+   if(!r||f.result?.confirmedScore===true)return f;
    const result=score(r)?r:null;
    return {...f,home:r.home,away:r.away,date:f.canonicalSchedule?.date?f.date:r.date,time:f.canonicalSchedule?.time?f.time:r.time,venue:f.canonicalSchedule?.venue?f.venue:r.venue,result,winner:r.winner,
      ...(r.winner?{loser:r.winner===r.home?r.away:r.home}:{}),
@@ -390,9 +403,10 @@ if(typeof document!=='undefined')(()=>{
   for(const r of table.rows){
    const row=elt('tr'),team=elt('th',displayTeam(c,r.name));team.scope='row';
    if(qualified.has(canon(r.name))){row.classList.add('zok-t-qualified');team.append(elt('span','Classificat','zok-t-qualified-note'));}
-   row.append(elt('td',r.place==null?'—':String(r.place)),team,...[r.played,r.win,r.draw,r.loss,r.points].map(n=>elt('td',String(n))));body.append(row);
+   row.append(elt('td',r.place==null?'—':String(r.place)),team,...[r.played,r.win,r.draw,r.loss,r.pointsPending?'—':r.points].map(n=>elt('td',String(n))));body.append(row);
   }
-  stage.append(el,elt('p','Victòria: '+c.points.win+' · Empat: '+c.points.draw+' · Derrota: '+c.points.loss,'zok-t-stage-caption'));
+  stage.append(el,elt('p',c.points.directWin===1?'Victòria: 3 pts · Faltes directes: 1 pt':'Victòria: '+c.points.win+' · Empat: '+c.points.draw+' · Derrota: '+c.points.loss,'zok-t-stage-caption'));
+  if(table.incomplete)stage.append(elt('p','Puntuació pendent de confirmar en algun partit.','zok-t-stage-caption'));
   if(!table.played&&!table.exact)stage.append(elt('p','Encara no hi ha resultats confirmats.','zok-t-stage-caption'));
   else if(table.tied)stage.append(elt('p','Els empats a punts es mostren sense posició fins que es confirmi el desempat.','zok-t-stage-caption'));
  }
@@ -630,6 +644,7 @@ if(typeof document!=='undefined')(()=>{
      duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:'vs','zok-t-duel-score'),visit);
      if(title==='Final')row.classList.add('zok-t-final');
      row.append(dt);if(f.homeRef||f.awayRef||f.home||f.away||f.phase!=='Grup únic')row.append(duel);
+     if(f.result?.confirmedScore===true&&c.points?.directWin===1)row.append(elt('small','FD: '+(f.result.directWinner==='tie'?'empat':displayTeam(c,f.result.directWinner==='home'?f.home:f.away))+' · Punts: '+f.result.homePoints+'–'+f.result.awayPoints));
      if(!f.provisional&&f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+displayTeam(c,f.winner)));
      else if(f.provisional)row.append(elt('small','Marcador provisional'));
      else if(!f.home||!f.away){
