@@ -1,5 +1,5 @@
 const schema='zonaok-torneigs-publics-v1';
-const url=new URL('./zonaok-torneigs-publics.json',import.meta.url);
+const url=new URL('./zonaok-torneigs-publics.json?v=20261227-caldes-fd2',import.meta.url);
 const idPattern=/^[a-z0-9][a-z0-9-]{0,59}$/i;
 let last=null,inFlight=null,checkedAt=0;
 
@@ -48,11 +48,19 @@ function confirmedCaldes(packet,seed){
   const categories=t.categories.map(c=>{
    const official=source.categories.find(x=>x.id===c.id);
    if(!official)return c;
-   const byId=new Map(official.fixtures.filter(f=>f.confirmedScore===true).map(f=>[f.id,f]));
-   return {...c,points:official.points,fixtures:c.fixtures.map(f=>{
+   const byId=new Map(official.fixtures.filter(f=>f.confirmedScore===true||f.confirmedPairing===true).map(f=>[f.id,f]));
+   const teams=[...(c.groups?.A||[]),...(c.groups?.B||[])],ranks={...(c.ranks||{})};
+   for(const g of ['A','B']){
+    const r=official.ranks?.[g],group=c.groups?.[g];
+    if(Array.isArray(r)&&Array.isArray(group)&&r.length===group.length&&new Set(r).size===r.length&&r.every(n=>group.includes(n)))ranks[g]=r;
+   }
+   return {...c,points:official.points,...(Object.keys(ranks).length?{ranks}:{}),fixtures:c.fixtures.map(f=>{
     const v=byId.get(f.id);
-    if(!v||v.home!==f.home||v.away!==f.away||v.date!==f.date||v.time!==f.time)return f;
-    return {...f,...Object.fromEntries(fields.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]))};
+    if(!v||v.date!==f.date||v.time!==f.time||v.phase!==f.phase)return f;
+    const pairing=v.confirmedPairing===true&&teams.includes(v.home)&&teams.includes(v.away)&&v.home!==v.away&&!/^Grup /i.test(f.phase)&&
+      ((f.home?.startsWith('@')&&f.away?.startsWith('@'))||(v.home===f.home&&v.away===f.away));
+    if(!pairing&&(v.home!==f.home||v.away!==f.away))return f;
+    return {...f,...(pairing?{home:v.home,away:v.away,confirmedPairing:true,pairingSource:v.pairingSource}:{}),...(v.confirmedScore===true?Object.fromEntries(fields.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]])):{})};
    })};
   });
   const regulation=t.regulation&&source.regulation?{...t.regulation,sections:t.regulation.sections.map(section=>section.title==='Format i classificació'?{...section,items:section.items.map(item=>item.startsWith('Puntuació, desempats,')?source.regulation.sections.find(s=>s.title===section.title).items[2]:item)}:section)}:t.regulation;

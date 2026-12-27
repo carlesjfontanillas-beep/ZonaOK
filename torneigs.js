@@ -201,7 +201,7 @@ if(typeof document!=='undefined')(()=>{
   document.documentElement.classList.toggle('zok-t-4x4',kind==='ok4x4');
  }
  const exampleId='copa-ok-3x3-2027';
- const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd1');
+ const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd2');
  const loadTournaments=()=>tournamentReader().then(m=>m.ZonaOKLoadPublicTournaments());
  const inApp=route.get('app')==='1';
  const requestedCategory=route.get('categoria');
@@ -405,7 +405,7 @@ if(typeof document!=='undefined')(()=>{
    if(qualified.has(canon(r.name))){row.classList.add('zok-t-qualified');team.append(elt('span','Classificat','zok-t-qualified-note'));}
    row.append(elt('td',r.place==null?'—':String(r.place)),team,...[r.played,r.win,r.draw,r.loss,r.pointsPending?'—':r.points].map(n=>elt('td',String(n))));body.append(row);
   }
-  stage.append(el,elt('p',c.points.directWin===1?'Victòria: 3 pts · Faltes directes: 1 pt':'Victòria: '+c.points.win+' · Empat: '+c.points.draw+' · Derrota: '+c.points.loss,'zok-t-stage-caption'));
+  stage.append(el,elt('p',c.points.directWin===1?'Victòria: 3 pts · Empat: 1 pt · Faltes directes: 1 pt':'Victòria: '+c.points.win+' · Empat: '+c.points.draw+' · Derrota: '+c.points.loss,'zok-t-stage-caption'));
   if(table.incomplete)stage.append(elt('p','Puntuació pendent de confirmar en algun partit.','zok-t-stage-caption'));
   if(!table.played&&!table.exact)stage.append(elt('p','Encara no hi ha resultats confirmats.','zok-t-stage-caption'));
   else if(table.tied)stage.append(elt('p','Els empats a punts es mostren sense posició fins que es confirmi el desempat.','zok-t-stage-caption'));
