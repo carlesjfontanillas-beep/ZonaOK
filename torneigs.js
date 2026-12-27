@@ -201,7 +201,7 @@ if(typeof document!=='undefined')(()=>{
   document.documentElement.classList.toggle('zok-t-4x4',kind==='ok4x4');
  }
  const exampleId='copa-ok-3x3-2027';
- const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd2');
+ const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-final1');
  const loadTournaments=()=>tournamentReader().then(m=>m.ZonaOKLoadPublicTournaments());
  const inApp=route.get('app')==='1';
  const requestedCategory=route.get('categoria');
@@ -644,8 +644,8 @@ if(typeof document!=='undefined')(()=>{
      duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:'vs','zok-t-duel-score'),visit);
      if(title==='Final')row.classList.add('zok-t-final');
      row.append(dt);if(f.homeRef||f.awayRef||f.home||f.away||f.phase!=='Grup únic')row.append(duel);
-     if(f.result?.confirmedScore===true&&c.points?.directWin===1)row.append(elt('small','FD: '+(f.result.directWinner==='tie'?'empat':displayTeam(c,f.result.directWinner==='home'?f.home:f.away))+' · Punts: '+f.result.homePoints+'–'+f.result.awayPoints));
-     if(!f.provisional&&f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+displayTeam(c,f.winner)));
+     if(f.result?.confirmedScore===true&&c.points?.directWin===1&&[f.result.homePoints,f.result.awayPoints].every(Number.isInteger))row.append(elt('small','FD: '+(f.result.directWinner==='tie'?'empat':f.result.directWinner==='home'?displayTeam(c,f.home):f.result.directWinner==='away'?displayTeam(c,f.away):'pendent de confirmar')+' · Punts: '+f.result.homePoints+'–'+f.result.awayPoints));
+     if(!f.provisional&&f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small',(f.result.directWinner==='home'||f.result.directWinner==='away'?'Faltes directes: ':'Desempat: ')+displayTeam(c,f.winner)));
      else if(f.provisional)row.append(elt('small','Marcador provisional'));
      else if(!f.home||!f.away){
       if(f.homeRef||f.awayRef)row.append(elt('small','Pendent de la classificació o del desempat'));

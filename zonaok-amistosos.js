@@ -127,7 +127,7 @@ const FRIENDLY_DEFAULT_COLOR='#444444';
 const TOURNAMENT_COLOR='#e5b34d',OK3X3_COLOR='#f39142';
 const TOURNAMENT_HORTA='vi-nadal-horta-2027';
 const OK3X3_PROGRAM_ID='copa-ok-3x3-2027';
-const loadTournamentCatalog=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd2').then(m=>m.ZonaOKLoadPublicTournaments());
+const loadTournamentCatalog=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-final1').then(m=>m.ZonaOKLoadPublicTournaments());
 const canonicalTournamentIds=new Set();
 const isOK3X3=r=>r?.tournament?.kind==='ok3x3';
 const entryType=r=>isOK3X3(r)?'3x3':r.tournament?'Torneig':'Amistós';
@@ -3767,7 +3767,7 @@ root.ZonaOKFriendlies={
  playerMatches(host,members,scope,before,upcoming,playerId){attached.set(host,{kind:'player',members,scope,before,upcoming,playerId});queueMicrotask(paint);}
 };
 root.addEventListener('zonaok:cataleg-torneigs-actualitzat',async()=>{
- const reader=await import('./zonaok-torneigs-publics.js?v=20261227-caldes-fd2');
+ const reader=await import('./zonaok-torneigs-publics.js?v=20261227-caldes-final1');
  await Promise.allSettled([publicRead,programsRead].filter(Boolean));
  reader.invalidateTournamentCatalogue();await refreshPublic();
 });

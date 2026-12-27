@@ -1,5 +1,5 @@
 const schema='zonaok-torneigs-publics-v1';
-const url=new URL('./zonaok-torneigs-publics.json?v=20261227-caldes-fd2',import.meta.url);
+const url=new URL('./zonaok-torneigs-publics.json?v=20261227-caldes-final1',import.meta.url);
 const idPattern=/^[a-z0-9][a-z0-9-]{0,59}$/i;
 let last=null,inFlight=null,checkedAt=0;
 
@@ -42,7 +42,7 @@ export function invalidateTournamentCatalogue(){checkedAt=0;}
 function confirmedCaldes(packet,seed){
  const id='patins-de-gel-4x4-caldes-2026',source=seed?.tournaments?.find(t=>t.id===id);
  if(!source)return packet;
- const fields=['homeScore','awayScore','homePoints','awayPoints','directWinner','homeDirect','awayDirect','confirmedScore','scoreSource','lockedSides'];
+ const fields=['homeScore','awayScore','homePoints','awayPoints','directWinner','homeDirect','awayDirect','winner','confirmedScore','scoreSource','lockedSides'];
  return {...packet,tournaments:packet.tournaments.map(t=>{
   if(t.id!==id)return t;
   const categories=t.categories.map(c=>{
