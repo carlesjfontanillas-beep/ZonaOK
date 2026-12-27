@@ -201,7 +201,7 @@ if(typeof document!=='undefined')(()=>{
   document.documentElement.classList.toggle('zok-t-4x4',kind==='ok4x4');
  }
  const exampleId='copa-ok-3x3-2027';
- const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261227-caldes-final1');
+ const tournamentReader=()=>import('./zonaok-torneigs-publics.js?v=20261227-horta-feed1');
  const loadTournaments=()=>tournamentReader().then(m=>m.ZonaOKLoadPublicTournaments());
  const inApp=route.get('app')==='1';
  const requestedCategory=route.get('categoria');
