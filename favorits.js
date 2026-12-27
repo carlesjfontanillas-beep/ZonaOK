@@ -96,8 +96,12 @@
   function save() {
     try {
       const serialized = JSON.stringify(selected);
+      const changed = localStorage.getItem(STORAGE_KEY) !== serialized;
       localStorage.setItem(STORAGE_KEY, serialized);
       if (localStorage.getItem(STORAGE_KEY) !== serialized) throw new Error('Storage verification failed');
+      // Inici reads the saved selections directly. Do not interrupt this
+      // transition with a background app-shell navigation on iOS.
+      if(changed)try{sessionStorage.setItem('zok.favorites.saved-at.v1',String(Date.now()));}catch{}
       nodes.status.textContent = location.protocol === 'file:'
         ? 'Desades a la previsualització local. Safari pot no compartir-les amb Inici; prova l’adreça web de ZonaOK.'
         : 'Seleccions desades en aquest navegador.';
@@ -861,7 +865,10 @@
       nodes.status.textContent = 'Catàleg parcial. Es mantenen les opcions disponibles i les seleccions desades.';
       render();
     } finally {
-      if(!catalogOnly)afterPaint(()=>window.requestIdleCallback?window.requestIdleCallback(activatePlayers,{timeout:1200}):setTimeout(activatePlayers,150));
+      // Player indexes are substantial. A visit just to follow a tournament
+      // must not preload HC, HE and WS player records on a phone. Opening
+      // Jugadors/Equips already invokes activatePlayers.
+      if(!catalogOnly&&!window.ZonaOKDeferFavoritesPlayers)afterPaint(()=>window.requestIdleCallback?window.requestIdleCallback(activatePlayers,{timeout:1200}):setTimeout(activatePlayers,150));
     }
   }
   if (catalogOnly) {

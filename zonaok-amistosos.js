@@ -1987,8 +1987,9 @@ async function refreshPublic(){
    }finally{root.clearTimeout(timeout);}
  }
  const revision=trainingRevision,fRevision=friendlyRevision;
+ const tournaments=refreshTournamentPrograms();
  const reads=[
-   refreshTournamentPrograms(),
+   tournaments,
    getJSON('zonaok-torneig-equips.json?v=20261220-esquema1').then(p=>{if(p?.schema==='zonaok-torneig-equips-v1')tournamentTeamLinks=p;}),
    fetchPacket(PUBLIC,decode).then(p=>{legacyFriendlies=p.rows;}),
    Promise.any([fetchPacket(friendlyReadUrl,decode,true),fetchPacket(friendlyWriteUrl,decode,true)]).then(p=>{if(fRevision===friendlyRevision){uploadedFriendlies=p.rows;publicFriendlyDetail=p.publicDetail;for(const id of p.removed)removedFriendly.add(id);}})
@@ -2002,7 +2003,11 @@ async function refreshPublic(){
    publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey).filter(r=>!removedTraining.has(r.id));
    paint();
  }
- publicRead=Promise.allSettled(reads.map(read=>read.then(publish))).finally(()=>{publicRead=null;});
+ // Paint tournament selections as soon as the catalogue arrives, then
+ // reconcile the remaining feeds once. Rebuilding every card after every
+ // concurrent response generated needless DOM/layout work on mobile.
+ const earlyPaint=tournaments.then(publish).catch(()=>{});
+ publicRead=Promise.allSettled([...reads,earlyPaint]).then(results=>{try{publish();}catch(error){console.warn('ZonaOK: no s’han pogut mostrar els esdeveniments',error);}return results;}).finally(()=>{publicRead=null;});
  return publicRead;
 }
 function sameTeamName(a,b){const key=x=>norm(x).replace(/^(?:fc barcelona|barca)$/,'barca').replace(/^(?:cp sant celoni|cpsc)$/,'sant celoni');return !!key(a)&&key(a)===key(b);}

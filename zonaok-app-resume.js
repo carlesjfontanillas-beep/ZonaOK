@@ -14,8 +14,22 @@
     const params=new URLSearchParams(root.location.search);
     return !params.has('tab')&&!params.has('match')&&!params.has('playerId')&&!params.has('promo');
   };
-  const editing = () => !idleHome() || doc.hidden || root.location.hash ||
+  const recentFavoriteSave=()=>{try{const at=Number(root.sessionStorage.getItem('zok.favorites.saved-at.v1'));return at>0&&Date.now()-at>=0&&Date.now()-at<120000;}catch{return false;}};
+  const editing = () => !idleHome() || doc.hidden || root.location.hash || recentFavoriteSave() ||
     doc.querySelector('dialog[open], [aria-modal="true"], input:focus, select:focus, textarea:focus, [contenteditable]:focus');
+  // Friendly URLs remove transient version query parameters. Persist the
+  // attempted shell transition in this tab, so a stale cache cannot create
+  // repeated navigation/reload cycles even after history.replaceState.
+  function claimShellTransition(next){
+    try{
+      const key='zok.app.shell.attempts.v1',id=current+'>'+next;
+      const parsed=JSON.parse(root.sessionStorage.getItem(key)||'[]');
+      const attempts=Array.isArray(parsed)?parsed:[];
+      if(attempts.includes(id))return false;
+      root.sessionStorage.setItem(key,JSON.stringify([...attempts.slice(-7),id]));
+      return true;
+    }catch{return false;}
+  }
   async function check() {
     if (checking || navigating || editing() || root.navigator.onLine === false ||
         Date.now() - lastCheck < 60000) return;
@@ -33,14 +47,14 @@
       if (!next || next === current || editing()) return;
       const target = new URL(root.location.href);
       target.searchParams.set('zok-app', next);
-      if (target.href === root.location.href) return;
+      if (target.href === root.location.href || !claimShellTransition(next)) return;
       root.ZonaOKViewResume?.save();
       navigating = true;
       root.location.replace(target.href);
     } catch { /* Offline o servidor temporalment indisponible: conserva la vista. */ }
     finally { root.clearTimeout(timer); checking = false; }
   }
-  root.addEventListener('pageshow', event => { if (event.persisted || standalone()) void check(); });
+  root.addEventListener('pageshow', event => { if (event.persisted) void check(); });
   doc.addEventListener('visibilitychange', () => {
     if (doc.hidden) { hiddenAt = Date.now(); return; }
     const elapsed = hiddenAt ? Date.now() - hiddenAt : 0;

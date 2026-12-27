@@ -6,9 +6,9 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261226-routes1">
+  <meta name="zonaok-app-shell" content="20261227-favorits-estables1">
   <style>html{background:#061d33}</style>
-  <script defer src="zonaok-app-resume.js?v=20261226-routes1"></script>
+  <script defer src="zonaok-app-resume.js?v=20261227-favorits-estables1"></script>
   
   
   
@@ -4414,7 +4414,10 @@ function zonaokHomeUpdateIncidents(){
 document.addEventListener('DOMContentLoaded',zonaokHomeInitVisors,{once:true});
 window.addEventListener('zonaok:incidents-seen',zonaokHomeUpdateIncidents);
 
+let lastHomeFavoriteSnapshot='';
+function homeFavoriteSnapshot(){try{return localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}';}catch{return '{}';}}
 function renderHome(){
+ lastHomeFavoriteSnapshot=homeFavoriteSnapshot();
  const state=zonaokFavoriteState(),favorites=zonaokHomeFavorites(state);
  renderHomeCards(state,favorites);
  const modes={HC:'cat',HE:'esp',WS:'ws'};
@@ -4450,7 +4453,9 @@ function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorit
  const favoriteLeague=team=>mode==='esp'?state.teamLeagueIds?.[team.id]||'':'';
  zonaokSetHomeFavoriteTitle(document.getElementById('home-favorites-title'),teamFavorites,clubFavorites);
  const hasClubs=clubFavorites.length>0,hasTeams=teamFavorites.length>0;
- if(!hasClubs&&!hasTeams&&!(mode==='all'&&(window.ZonaOKFriendlies?.trainingFavoriteTypes?.(state)?.length||0))){
+ const hasPrograms=mode==='all'&&Array.isArray(state.programs)&&state.programs.some(p=>typeof p?.programId==='string'&&p.programId);
+ const hasTraining=mode==='all'&&!!window.ZonaOKFriendlies?.trainingFavoriteTypes?.(state)?.length;
+ if(!hasClubs&&!hasTeams&&!hasPrograms&&!hasTraining){
    box.classList.add('zok-home-no-favorites');
    if(window.ZonaOKFederacions?.mode==='ws'){box.append(favoriteHelpCard('Cap equip WS favorit','Selecciona un equip de World Skate Europe a Favorits per veure els seus partits aquí.'));$$('#home-count').textContent='0 partits';return;}
    if(mode==='esp'){box.append(favoriteHelpCard('Cap equip HE favorit','Selecciona els equips d’Hoquei Estatal que vols seguir des de Favorits. Els clubs no s’hi afegeixen automàticament.'));$$('#home-count').textContent='0 partits';return;}
@@ -5160,7 +5165,7 @@ function zonaokFavoriteTeamWeekRows(i){const f=zonaokFavoriteTeam(i);const {star
 function zonaokFavoriteRowsForTeam(i){const f=zonaokFavoriteTeam(i);const period=temporadaActual();return zonaokFavoriteTeamRows(f,{start:period.inici,end:period.fi}).sort((a,b)=>(b.iso+' '+b.time).localeCompare(a.iso+' '+a.time))}
 function zonaokFavoriteClubKey(value){let n=String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9-]/gi,' ').replace(/\s*-\s*/g,' - ').replace(/\s+/g,' ').trim().toUpperCase();if(/\b(BARCA|FC BARCELONA|FCBETERANS|FCBETRANS)\b/.test(n))return 'BARÇA';if(/\b(?:CP )?SANT CELONI(?: [A-Z])?\b/.test(n))return 'CP SANT CELONI';return n.replace(/\s*-\s*[A-Z]$/,'').replace(/\s+[A-Z]$/,'').replace(/\s*-\s*$/,'').trim()}
 function zonaokFavoriteClubMatches(row,club){if(!row||!club)return false;const expected=normalize(club)==='BARCA'?'barca':normalize(club)==='CP SANT CELONI'?'celoni':'';const base=zonaokFavoriteClubKey(club);return [row.home,row.away].some((team,side)=>{const slug=side===0?row.homeClub:row.awayClub;if(expected)return (slug&&slug===expected)||clubOf(team)===expected;const catalog=window.ZonaOKFullAgendaClubLogos||{};const selectedLogo=zonaokFavoriteState().clubLogoUrls?.[club];const directLogo=catalog[team]||catalog[Object.keys(catalog).find(name=>normalize(name)===normalize(team))];if(selectedLogo&&directLogo)return selectedLogo.toLowerCase()===directLogo.toLowerCase();const key=zonaokFavoriteClubKey(team);return key===base||key.startsWith(base+' ')})}
-function zonaokFavoriteClubRows(i){const name=zonaokFavoriteClub(i);if(!name)return [];const {start,end}=chosenWeek();const sources=[...Object.values(store||{}).filter(source=>Array.isArray(source?.rows)).map(source=>source.rows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false)),clubRows()];const rows=new Map();for(const source of sources)for(const raw of source){const row=parseRow(raw);if(row&&row.iso>=start&&row.iso<=end&&zonaokFavoriteClubMatches(row,name)){const key=[row.iso,row.time,normalize(row.home),normalize(row.away)].join('|');const old=rows.get(key);rows.set(key,old?{...old,...row,venue:row.venue||old.venue,id:row.id||old.id,actaUrl:row.actaUrl||old.actaUrl,homeScore:row.homeScore===null?old.homeScore:row.homeScore,awayScore:row.awayScore===null?old.awayScore:row.awayScore}:row)}}return [...rows.values()].sort((a,b)=>(a.iso+a.time).localeCompare(b.iso+b.time))}
+function zonaokFavoriteClubRows(i){const name=zonaokFavoriteClub(i);if(!name)return [];const {start,end}=chosenWeek();const sources=[...Object.values(store||{}).filter(source=>Array.isArray(source?.rows)).map(source=>source.rows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false)),clubRows()];const rows=new Map();for(const source of sources)for(const raw of source){const date=String(raw?.iso||'').slice(0,10);if(date<start||date>end)continue;const row=parseRow(raw);if(row&&row.iso>=start&&row.iso<=end&&zonaokFavoriteClubMatches(row,name)){const key=[row.iso,row.time,normalize(row.home),normalize(row.away)].join('|');const old=rows.get(key);rows.set(key,old?{...old,...row,venue:row.venue||old.venue,id:row.id||old.id,actaUrl:row.actaUrl||old.actaUrl,homeScore:row.homeScore===null?old.homeScore:row.homeScore,awayScore:row.awayScore===null?old.awayScore:row.awayScore}:row)}}return [...rows.values()].sort((a,b)=>(a.iso+a.time).localeCompare(b.iso+b.time))}
 function zonaokConfigureFavoriteNav(){
  const s=zonaokFavoriteState(),host=document.getElementById('zok-nav-favorites');
  const homeTitle=document.getElementById('home-favorites-title');
@@ -5171,8 +5176,14 @@ function zonaokConfigureFavoriteNav(){
 window.addEventListener('zonaok:favorites-updated',zonaokConfigureFavoriteNav);
 window.addEventListener('zonaok:favorites-updated',()=>{if(section==='home')renderHome();});
 window.addEventListener('zonaok:agenda-loaded',zonaokConfigureFavoriteNav);
-window.addEventListener('pageshow',zonaokConfigureFavoriteNav);
-window.addEventListener('storage',e=>{if(e.key==='ZONAOK_FAVORITS_V1'||e.key===null)zonaokConfigureFavoriteNav()});
+function refreshRestoredFavorites(){
+ zonaokConfigureFavoriteNav();
+ // Safari can restore the old document from its back-forward cache. A
+ // pageshow alone used to update only the dock, leaving the old agenda.
+ if(section==='home'&&homeFavoriteSnapshot()!==lastHomeFavoriteSnapshot)renderHome();
+}
+window.addEventListener('pageshow',refreshRestoredFavorites);
+window.addEventListener('storage',e=>{if(e.key==='ZONAOK_FAVORITS_V1'||e.key===null)refreshRestoredFavorites()});
 zonaokConfigureFavoriteNav();
 function syncFavoriteMatchCount(){
   const badge=document.querySelector('#results-title .zok-favorite-count');
@@ -6221,7 +6232,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>
   <script defer src="zonaok-photo-editor.js?v=20261222-foto-pessic1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261227-horta-feed1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261227-favorits-estables1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261225-he-video2"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>

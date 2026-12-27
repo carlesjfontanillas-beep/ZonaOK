@@ -31,3 +31,13 @@ test('una categoria sencera no es restringeix als altres favorits',()=>{
  assert.equal(showOrganizedEvents({ZonaOKFederacions:{mode:'cat'}}),false);
  assert.equal(showOrganizedEvents({ZonaOKFederacions:{mode:'all'}}),true);
 });
+
+test('La Picadinha segueix els cinc partits jugats, inclosa la final, sense barrejar categories',()=>{
+ const programs=read('zonaok-torneigs-publics.json').tournaments;
+ const caldes=programs.find(p=>p.id==='patins-de-gel-4x4-caldes-2026');
+ const all=tournamentProjection(programs,[],[],null,new Set(),links);
+ const selection={clubs:['BARÇA','CP SANT CELONI'],programs:[{programId:caldes.id,categoryId:'alevi',teamName:'La Picadinha'},{programId:program.id,categoryId:c.id,teamName:'BARÇA'}]};
+ const rows=personalTournamentRows(all,'2026-12-27T22:28',selection).filter(r=>r.tournament?.id===caldes.id);
+ assert.equal(rows.length,5);assert.ok(rows.every(r=>r.tournament.categoryId==='alevi'&&[r.home.name,r.away.name].includes('La Picadinha')));
+ const final=rows.find(r=>r.tournament.fixtureId==='alevi-final');assert.deepEqual([final.homeScore,final.awayScore],[2,2]);
+});
