@@ -170,6 +170,16 @@ function groupTable(c,key,fixtures){
  const played=sorted.some(r=>r.played),tied=hasPoints&&played&&!exact&&new Set(sorted.map(r=>r.points)).size<sorted.length;
  return {rows:sorted.map((r,i)=>({...r,place:exact||(played&&hasPoints&&!incomplete&&sorted.filter(s=>s.points===r.points).length===1)?i+1:null})),hasPoints,played,tied,exact,incomplete};
 }
+// Placement rounds flow from lower places towards the podium.
+function diagramPlacementRows(fixtures){
+ const place=f=>Number(canon(f.phase).match(/^\d+/)?.[0]||999);
+ const key=f=>String(f.date||'')+' '+String(f.time||'');
+ const sorted=fixtures.slice().sort((a,b)=>place(a)-place(b)||key(a).localeCompare(key(b)));
+ const podium=sorted.filter(f=>place(f)===3),other=sorted.filter(f=>place(f)!==3),rows=[];
+ for(let i=0;i<other.length;i+=2)rows.push(other.slice(i,i+2));
+ for(const f of podium)rows.push([f]);
+ return rows;
+}
 function stageOf(phase){
  const text=canon(phase);
  if(/^grup [ab]$/.test(text))return 'Grup '+text.at(-1).toUpperCase();
@@ -181,7 +191,7 @@ function stageOf(phase){
  if(/posici|lloc/.test(text))return 'Partits de posició';
  return 'Altres partits';
 }
-if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder,tournamentIsPast,madridCalendarDate,sortTournamentCategories,groupTable,stageOf};
+if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder,tournamentIsPast,madridCalendarDate,sortTournamentCategories,groupTable,stageOf,diagramPlacementRows};
 if(typeof document!=='undefined')(()=>{
  const $=s=>document.getElementById(s);
  const elt=(tag,text,cls)=>{let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
@@ -482,7 +492,7 @@ if(typeof document!=='undefined')(()=>{
   const semifinals=knockout.filter(f=>stageOf(f.phase)==='Semifinals');
   const finals=knockout.filter(f=>stageOf(f.phase)==='Final');
   const placement=knockout.filter(f=>stageOf(f.phase)==='Partits de posició');
-  const podium=placement.filter(f=>[f.homeRef,f.awayRef].some(v=>/^@perd:/.test(v||''))&&/^3/.test(canon(f.phase)));
+  const podium=placement.filter(f=>/^3(?:\D|$)/.test(canon(f.phase)));
   const extra=knockout.filter(f=>![...semifinals,...finals,...placement].includes(f));
   function fixture(f){
    const fallback=()=>[...grid.querySelectorAll('[data-fixture-id]')].find(n=>n.dataset.fixtureId===f.id);
@@ -506,7 +516,14 @@ if(typeof document!=='undefined')(()=>{
     }
     if(f.provisional)b.append(elt('small','Provisional','zok-t-graph-more'));
    }else b.append(elt('small','Mostra el detall ›','zok-t-graph-more'));
-   b.dataset.zokColorFixture='1';tintCard(b,selected,c,f);fixtureAt.set(f.id,b);targets.set(f.id,[f.homeRef,f.awayRef]);return b;
+   b.dataset.zokColorFixture='1';tintCard(b,selected,c,f);fixtureAt.set(f.id,b);// Published pairings can be literal team names after the semifinals.
+   // Preserve the diagram connection only if the actual predecessor is unique.
+   const refs=[f.homeRef,f.awayRef].map((ref,i)=>{
+    if(ref?.startsWith('@')||!(isFinal||isPodium))return ref;
+    const team=i===0?f.home:f.away,kind=isFinal?'winner':'loser',prior=semifinals.filter(s=>team&&s[kind]&&same(team,s[kind]));
+    return prior.length===1?'@'+(isFinal?'guany':'perd')+':'+prior[0].id:ref;
+   });
+   targets.set(f.id,refs);return b;
   }
   // Existing published rounds are ordered before their descendants. No empty
   // rounds are invented for a category that proceeds directly to the final.
@@ -518,9 +535,7 @@ if(typeof document!=='undefined')(()=>{
    makeRow(layer.map(fixture),'has-links');for(const f of layer)remaining.delete(f.id);
   }
   if(semifinals.length)makeRow(semifinals.map(fixture),'has-links');
-  const placeNumber=f=>Number(canon(f.phase).match(/^\d+/)?.[0]||999);
-  const places=placement.slice().sort((a,b)=>placeNumber(a)-placeNumber(b)||order(a,b));
-  if(places.length)makeRow(places.map(fixture),'has-links has-positions');
+  for(const row of diagramPlacementRows(placement))makeRow(row.map(fixture),'has-links has-positions');
   for(const f of finals)makeRow([fixture(f)],'has-links has-final');
   if(finals.length===1){
    const f=finals[0],champ=f.winner&&!f.provisional&&score(f.result)?displayTeam(c,f.winner):'pendent';

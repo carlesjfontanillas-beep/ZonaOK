@@ -58,3 +58,11 @@ test('el directori ordena per data d’inici descendent i deixa els que no tenen
  const rows=[{id:'bola',startDate:'2026-08-29'},{id:'sense'},{id:'horta',startDate:'2027-01-02'},{id:'reus',startDate:'2026-09-03'}];
  assert.deepEqual(rows.sort(tournamentDirectoryOrder).map(x=>x.id),['horta','reus','bola','sense']);
 });
+
+test('Els esquemes situen 5è–6è i 7è–8è junts, i 3r–4t sol sota',()=>{
+ const {diagramPlacementRows}=require('../torneigs.js');
+ const f=[{id:'34',phase:'3r i 4t lloc'},{id:'56',phase:'5è i 6è lloc'},{id:'78',phase:'7è i 8è lloc'}];
+ assert.deepEqual(diagramPlacementRows(f).map(row=>row.map(x=>x.id)),[['56','78'],['34']]);
+ assert.deepEqual(diagramPlacementRows(f.slice(0,2)).map(row=>row.map(x=>x.id)),[['56'],['34']]);
+ assert.deepEqual(diagramPlacementRows([f[0]]),[[f[0]]]);
+});
