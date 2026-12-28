@@ -1,5 +1,7 @@
 """Offline post-match lane and shared access tests."""
 from datetime import datetime,timedelta
+import os
+from unittest.mock import patch
 from auto_he_plan import *
 from auto_he import sync_access, record_denial, selected_task
 from datetime import timezone
@@ -7,21 +9,32 @@ now=datetime(2026,12,6,17,0,tzinfo=MADRID)
 def result(mid,minutes,league="3568"):
     return {"leagueId":league,"matchId":mid,"iso":"2026-12-06","time":"15:30","status":"FINAL",
             "homeScore":3,"awayScore":2,"finalDetectedAt":(now-timedelta(minutes=minutes)).isoformat()}
+# CI runs this file both as a scheduled child (45-minute tolerance for
+# delayed Actions) and on manual recovery (10-minute window). Test both
+# modes independently, including the exact boundary, without changing
+# the production planner or inheriting the caller's environment.
 recent=result("12345",3)
 old=result("12346",30)
+expired=result("12349",46)
 paused=result("12347",3,"3592")
 d={n:{"rows":[]} for n in ("agenda","directe","actes","incidencies","clubs","plantilles","resultats")}
-d["resultats"]["rows"]=[recent,old,paused,result("12348",3,"3571")]
-s=new_state({})
-plan_postmatch(d,s,now)
-assert "acta:3568:12345" in s["pending"]
-assert "acta:3568:12346" not in s["pending"]
-assert "acta:3592:12347" not in s["pending"]
-assert "acta:3571:12348" not in s["pending"]
-assert "standings:3568" in s["pending"]
-assert all(v["kind"] in POSTMATCH_KINDS for v in s["pending"].values())
-plan_postmatch(d,s,now+timedelta(minutes=30))
-assert "acta:3568:12345" in s["pending"]
+d["resultats"]["rows"]=[recent,old,expired,paused,result("12348",3,"3571")]
+for scheduled, limit in (("0",10),("1",45)):
+    with patch.dict(os.environ, {"ZONAOK_HE_SCHEDULED_POSTMATCH":scheduled}):
+        assert recent_postmatch(result("12400",limit),now)
+        assert not recent_postmatch(result("12401",limit+1),now)
+        assert not recent_postmatch(result("12402",-1),now)
+        s=new_state({})
+        plan_postmatch(d,s,now)
+        assert "acta:3568:12345" in s["pending"]
+        assert ("acta:3568:12346" in s["pending"]) == (scheduled=="1")
+        assert "acta:3568:12349" not in s["pending"]
+        assert "acta:3592:12347" not in s["pending"]
+        assert "acta:3571:12348" not in s["pending"]
+        assert "standings:3568" in s["pending"]
+        assert all(v["kind"] in POSTMATCH_KINDS for v in s["pending"].values())
+        plan_postmatch(d,s,now+timedelta(minutes=60))
+        assert "acta:3568:12345" in s["pending"]
 hold={"accessHold":True,"holdAt":now.isoformat(),"holdReason":"http-denied"}
 assert not sync_access(new_state({}),hold)["accessHold"]
 restored={"accessHold":False,"accessRestoredAt":(now+timedelta(minutes=1)).isoformat()}
