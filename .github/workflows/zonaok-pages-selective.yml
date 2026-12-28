@@ -44,6 +44,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: python3 -m unittest discover -s tests -p test_pages_filter.py -v
       - run: PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_hc_actes_lane.py -v
+      - run: python3 -m unittest discover -s tests -p test_push_agenda_changes.py -v
       - name: Validar instantània web sense desplegar
         if: github.event_name == 'pull_request'
         run: |
@@ -189,6 +190,35 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Traspassar canvis d'horari HC publicats a la cua Push
+        if: steps.deployment.outcome == 'success' && steps.gate.outputs.previous != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ steps.gate.outputs.previous }}
+        run: |
+          set -euo pipefail
+          head="$(git rev-parse HEAD)"
+          if git diff --quiet "$PREVIOUS" "$head" -- zonaok-tots-partits.json; then
+            echo "Cap canvi del catàleg HC publicat."
+            exit 0
+          fi
+          # After successful deploy only. No federation requests.
+          if ! git merge-base --is-ancestor "$PREVIOUS" "$head"; then
+            git fetch --no-tags --deepen=64 origin "$head"
+          fi
+          if ! git merge-base --is-ancestor "$PREVIOUS" "$head"; then
+            git fetch --no-tags --deepen=192 origin "$head"
+          fi
+          git merge-base --is-ancestor "$PREVIOUS" "$head"
+          plan="$RUNNER_TEMP/zonaok-push-agenda-publication.json"
+          python3 scripts/zonaok_push_agenda_changes.py --federation HC --before "$PREVIOUS" --after "$head" --publication-plan --output "$plan"
+          # The dedicated workflow rechecks each exact pair/current slot and
+          # uses persistent event IDs and the existing three-hour expiry.
+          while IFS=$'\t' read -r before after; do
+            echo "Canvis verificats: sol·licitant Push $after (enviament encara no confirmat)."
+            gh workflow run zonaok-push-events.yml --ref main -f test_scenario=agenda_changes -f event_source=agenda -f federation=HC -f before_sha="$before" -f after_sha="$after"
+          done < <(jq -r '.[] | [.before,.after] | @tsv' "$plan")
 
       - name: Actualitzar només les classificacions dels finals publicats
         if: vars.ZONAOK_RESUME_PAGES_CLASSIFICATIONS == 'true' && steps.deployment.outcome == 'success' && steps.gate.outputs.previous != ''

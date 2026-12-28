@@ -68,6 +68,29 @@ def prepare(fed,before,after,current,now):
         rows=current['rows']
     return {'schema':'zonaok-push-event-batch-v1','season':'2026/2027','events':keep_current(candidates,rows,fed,now)}
 
+def publication_plan(previous, deployed, now):
+    """Plan fresh exact HC revisions after successful Pages publication.
+    This is read-only: the existing agenda-only workflow performs delivery.
+    """
+    from zonaok_push_outbox import NOTIFICATION_TTL
+    path = 'zonaok-tots-partits.json'
+    subprocess.run(['git', 'merge-base', '--is-ancestor', previous, deployed], check=True)
+    current = snapshot(deployed, path)
+    result = []
+    commits = git('log', '--first-parent', '--reverse', '--format=%H',
+                  f'{previous}..{deployed}', '--', path).splitlines()
+    for after in commits:
+        before = git('rev-parse', after + '^')
+        batch = prepare('HC', snapshot(before,path), snapshot(after,path), current, now)
+        fresh = []
+        for event in batch['events']:
+            observed = datetime.fromisoformat(event['observedAt'].replace('Z','+00:00'))
+            if now - NOTIFICATION_TTL < observed <= now:
+                fresh.append(event['eventId'])
+        if fresh:
+            result.append({'before': before, 'after': after, 'events': fresh})
+    return result
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--federation',choices=['HC','HE'],required=True)
@@ -75,9 +98,16 @@ def main():
     p.add_argument('--after',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--has-events',action='store_true')
+    p.add_argument('--publication-plan',action='store_true',help='Read-only plan for newly deployed HC revisions')
     a=p.parse_args()
     if not all(re.fullmatch(r'[0-9a-f]{40}',v) for v in (a.before,a.after)):
         raise ValueError('invalid revision')
+    if a.publication_plan:
+        if a.federation != 'HC': raise ValueError('publication plan supports HC only')
+        plan=publication_plan(a.before,a.after,datetime.now(timezone.utc))
+        a.output.write_text(json.dumps(plan))
+        print(f'HC: {sum(len(x["events"]) for x in plan)} fresh agenda changes after publication')
+        return 0
     if git('rev-parse',a.after+'^')!=a.before:raise ValueError('not successive commits')
     subprocess.run(['git','merge-base','--is-ancestor',a.after,'origin/main'],check=True)
     path='zonaok-tots-partits.json' if a.federation=='HC' else 'esp/agenda.json'
