@@ -358,8 +358,9 @@ if(typeof document!=='undefined')(()=>{
  function displayTeam(c,raw){
   const bucket=tablesCatalog?.tournaments?.[selected]?.[c.id];
   const info=bucket&&Object.hasOwn(bucket,raw)?bucket[raw]:null;
-  if(!info?.name)return raw;
-  return canon(info.name)==='barca'?'Barça'+(c.label?' '+c.label:''):info.name;
+  if(!info?.name)return typeof raw==='string'?raw.toLocaleUpperCase('ca'):raw;
+  const name=canon(info.name)==='barca'?'Barça'+(c.label?' '+c.label:''):info.name;
+  return name.toLocaleUpperCase('ca');
  }
  function changeView(next){
   if(viewMode===next)return;
@@ -616,13 +617,13 @@ if(typeof document!=='undefined')(()=>{
     if(c.date)el.append(elt('p',dateLabel(c.date),'zok-t-stage-caption'));
     if(Array.isArray(c.qualifierSlots)&&c.qualifierSlots.length){
      const slots=elt('ul',null,'zok-t-stage-teams');
-     for(const slot of c.qualifierSlots)slots.append(elt('li',(slot.label||'Plaça')+' · '+(slot.team||'Per confirmar')));
+     for(const slot of c.qualifierSlots)slots.append(elt('li',(slot.label||'Plaça')+' · '+(slot.team?slot.team.toLocaleUpperCase('ca'):'Per confirmar')));
      el.append(slots);
     }
     for(const [team,players] of Object.entries(c.rosters||{})){
      if(!players?.length)continue;
-     const r=elt('details',null,'zok-t-roster');r.append(elt('summary',team+' · Jugadors'));
-     const list=elt('ul');for(const player of players)list.append(elt('li',player.name+' · '+player.club));r.append(list);el.append(r);
+     const r=elt('details',null,'zok-t-roster');r.append(elt('summary',team.toLocaleUpperCase('ca')+' · Jugadors'));
+     const list=elt('ul');for(const player of players)list.append(elt('li',player.name+' · '+String(player.club||'').toLocaleUpperCase('ca')));r.append(list);el.append(r);
     }
    }
    const fixturesByStage=new Map();
@@ -907,7 +908,7 @@ if(typeof document!=='undefined')(()=>{
   function renderChoices(values,message=''){
    suggestions=values;active=-1;input.removeAttribute('aria-activedescendant');options.replaceChildren();
    for(const [i,t] of values.entries()){
-    const btn=elt('button',t,'zok-t-option');btn.type='button';btn.tabIndex=-1;btn.id=options.id+'-'+i;btn.setAttribute('role','option');btn.setAttribute('aria-selected','false');
+    const btn=elt('button',t.toLocaleUpperCase('ca'),'zok-t-option');btn.type='button';btn.tabIndex=-1;btn.id=options.id+'-'+i;btn.setAttribute('role','option');btn.setAttribute('aria-selected','false');
     btn.onmousedown=e=>e.preventDefault();btn.onclick=()=>put(t);options.append(btn)
    }
    if(!values.length&&message){const info=elt('div',message,'zok-t-empty');info.setAttribute('role','status');options.append(info);}
@@ -947,7 +948,7 @@ if(typeof document!=='undefined')(()=>{
   function renderChips(){
    chips.replaceChildren();panel.querySelector('.zok-t-disclosure-count').textContent=boxCount(c.groups[key].length,'equip','equips');
    for(const name of c.groups[key]){
-    const b=elt('button',name+' ×');b.type='button';b.setAttribute('aria-label','Treu '+name+' del grup '+key);
+    const b=elt('button',name.toLocaleUpperCase('ca')+' ×');b.type='button';b.setAttribute('aria-label','Treu '+name+' del grup '+key);
     b.onclick=()=>{if(c.fixtures.some(f=>same(f.home,name)||same(f.away,name))){status.textContent='Treu l’equip dels partits abans de treure’l del grup.';return}c.groups[key]=c.groups[key].filter(x=>x!==name);if(personal&&c.rosters&&Object.hasOwn(c.rosters,name))delete c.rosters[name];if(c.ranks?.[key])c.ranks[key]=c.ranks[key].filter(x=>x!==name);renderChips();preview()};
     chips.append(b);
     if(personal)chips.append(rosterEditor(c,name));

@@ -543,7 +543,7 @@
             if(e.dataset.categoryId===(categoryId??'')&&e.dataset.teamName===teamName)e.focus({preventScroll:true});
           });
         });
-        text.textContent=title;row.append(input,text);return row;
+        text.textContent=teamName?title.toLocaleUpperCase('ca'):title;if(teamName)text.classList.add('zok-team-display-name');row.append(input,text);return row;
       }
       body.append(checkbox(null,'Tot el torneig'));
       for(const c of p.categories.slice().sort((a,b)=>programCategoryAge(a)-programCategoryAge(b))){
@@ -733,8 +733,8 @@
         }
         const text = document.createElement(teamRow ? 'label' : 'span');
         if(teamRow){checkbox.id='zok-team-'+encodeURIComponent(id);text.htmlFor=checkbox.id;checkbox.setAttribute('aria-label',label)}
-        text.className='zok-favorite-option-label';
-        text.textContent = label;
+        text.className='zok-favorite-option-label'+(key==='clubs'||key==='teams'?' zok-team-display-name':'');
+        text.textContent = key==='clubs'||key==='teams'?label.toLocaleUpperCase('ca'):label;
         row.append(checkbox, text);
         if(option?.unavailable){
           const saved=document.createElement('small');saved.className='zok-favorite-empty';saved.textContent='Desat · pendent de dades';row.append(saved);

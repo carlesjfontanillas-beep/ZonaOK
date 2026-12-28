@@ -57,3 +57,22 @@ html body :is(.zpl-day-dialog .zpl-head h2,.zok-friendly-dialog>.zok-friendly-li
 html body .zpl-day-dialog .zpl-day-person{font-size:11px!important;line-height:1!important;margin-top:1px!important}
 html body .zok-jp-profile-title .zok-jp-profile-back{flex-wrap:nowrap;gap:4px}
 html body .zok-home-heading #home-count{width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important}
+
+/* ZonaOK: uppercase is presentation only. Canonical names, IDs and selections
+   retain the source spelling; personal names and ordinary captions do not change. */
+html body :is(.zok-team-display-name,.match .teams .side strong,.zok-standing-team-link,
+ .zok-standing-team-name,.zok-ranking-team-link,.zok-match-sim-team-name,
+ .zok-eq-teamhead strong,.zok-eq-teamline .zok-eq-open>span:not(.zok-eq-crest),
+ .zok-eq-side>span:not(.zok-eq-crest),.zok-lligues-match-team,
+ .zok-jp-team-name,.zok-jp-rank-club,.zok-af-team>strong,strong.zok-af-team,
+ .zok-li-team-name,.zok-friendly-live-side>strong,.zok-pred-scorer-heading>h4,
+ .clubs-name,.zok-favorite-program-teams .zok-team-display-name) {
+  text-transform:uppercase!important;
+}
+html body :is(.zok-eq-standing-table td:nth-child(2),.zok-jp-standing-table td:nth-child(2),
+ .zok-pref-team>div>strong,.zok-pref-elite-pair-names>strong,.zok-rank-team-focus>strong,
+ .za-compact-teams>span:not(.za-team-divider),.za-player-team,.za-club-results button,
+ .zok-jp-match-content>strong,.zok-jp-match-content>p:first-of-type,
+ .zok-jp-rank-club,.zok-jp-list-subtitle,.zok-player-result .zok-player-team) {
+ text-transform:uppercase!important;
+}

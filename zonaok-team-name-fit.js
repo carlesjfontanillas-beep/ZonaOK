@@ -239,6 +239,7 @@
       if (!el.isConnected) continue;
       if(!el.matches(compactSelector))clearCompact(el);
       if(!el.getClientRects().length)continue;
+      if(el.closest(".zok-favorites-app"))continue;
       if(el.matches(compactSelector)){compactLabel(el);continue;}
       // For a table cell with a team button, measure the button rather than its parent too.
       if (el.firstElementChild && el.querySelector(selector)) continue;
