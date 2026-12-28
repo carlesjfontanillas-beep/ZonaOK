@@ -37,6 +37,19 @@ two.storage.set('ZONAOK_FAVORITS_V1',JSON.stringify({clubs:['ANTIC']}));
 await one.api.publishOrigin();await two.api.sync();
 assert.deepEqual(JSON.parse(two.storage.get('ZONAOK_FAVORITS_V1')).clubs,['ORIGEN'],'existing linked device adopts new source generation');
 assert.deepEqual(two.event().photos,one.event().photos);
+// Replicate a tournament favourite that was removed, then reselected on
+// the same linked device. The old server tombstone is not a new edit.
+const favKey='ZONAOK_FAVORITS_V1';
+const pick={programId:'patins-de-gel-4x4-caldes-2026',categoryId:'alevi',teamName:'La Picadinha'};
+const pickOn=(d,programs)=>d.storage.set(favKey,JSON.stringify({...JSON.parse(d.storage.get(favKey)),programs}));
+const picks=d=>JSON.parse(d.storage.get(favKey)).programs||[];
+pickOn(one,[pick]);await one.api.sync();await two.api.sync();assert.deepEqual(picks(two),[pick]);
+pickOn(one,[]);await one.api.sync();await two.api.sync();assert.deepEqual(picks(two),[]);
+pickOn(two,[pick]);await two.api.sync();assert.deepEqual(picks(two),[pick],'reselecting a previously removed team must not resurrect its old deletion');
+await one.api.sync();assert.deepEqual(picks(one),[pick]);
+for(let i=0;i<2;i++){await two.api.sync();await one.api.sync();assert.deepEqual(picks(two),[pick]);assert.deepEqual(picks(one),[pick]);}
+// Deliberate removal from either device still propagates normally.
+pickOn(two,[]);await two.api.sync();await one.api.sync();assert.deepEqual(picks(one),[]);
 // A previous backend without the extended capability does not delete recipient photos.
 const old1=device('PRIMER','event-legacy-1234',p1,true),old2=device('SEGON','event-legacy-5678',p2,true);
 await old1.api.create();await old2.api.link(await old1.api.invite());

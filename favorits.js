@@ -93,8 +93,12 @@
       return emptySelection();
     }
   }
-  function save() {
+  function save({editPrograms=false}={}) {
     try {
+      // Catalogue/crest/player updates may finish after another document
+      // changed the tournament preferences. Only an explicit tournament
+      // selection or Clear action can write that field from this view.
+      if(!editPrograms)selected.programs=readSelection().programs;
       const serialized = JSON.stringify(selected);
       const changed = localStorage.getItem(STORAGE_KEY) !== serialized;
       localStorage.setItem(STORAGE_KEY, serialized);
@@ -529,6 +533,7 @@
         input.dataset.categoryId=categoryId??'';input.dataset.teamName=teamName;
         input.setAttribute('aria-label',title+' · '+p.name+(teamName?' · '+p.categories.find(c=>c.id===categoryId)?.label:''));
         input.addEventListener('change',()=>{
+          selected.programs=readSelection().programs;
           const retained=selected.programs.filter(x=>{
             if(x.programId!==p.id)return true;
             if(categoryId===null||x.categoryId===null)return false;
@@ -538,7 +543,7 @@
           });
           const next={programId:p.id,categoryId,...(teamName?{teamName}:{})};
           selected.programs=programSelection([...retained,...(input.checked?[next]:[])]);
-          save();showPrograms();
+          save({editPrograms:true});showPrograms();
           [...list.querySelectorAll('details[data-program-id]')].find(e=>e.dataset.programId===p.id)?.querySelectorAll('input').forEach(e=>{
             if(e.dataset.categoryId===(categoryId??'')&&e.dataset.teamName===teamName)e.focus({preventScroll:true});
           });
@@ -887,7 +892,7 @@
   nodes.clear.addEventListener('click', () => {
     const mode=federationMode();
     if(mode==='all')selected=emptySelection();else{const inMode=v=>categoryInMode(v,mode);const clubs=new Set(selected.clubs.filter(c=>catalog.clubs.includes(c)&&!fullCatalog?.teamRecords.some(r=>r.club===c&&!inMode(r.category)))),teams=new Set(selected.teams.filter(id=>teamInMode(id,mode)));selected.clubs=selected.clubs.filter(c=>!clubs.has(c));selected.teams=selected.teams.filter(id=>!teams.has(id));for(const field of ['categories','competitions'])selected[field]=selected[field].filter(v=>!inMode(v));for(const field of ['clubColors','clubLogoUrls'])for(const id of clubs)delete selected[field][id];for(const field of ['teamNames','teamColors','teamLogoUrls','teamLeagueIds','playerIds'])for(const id of teams)delete selected[field][id];}
-    save();
+    save({editPrograms:mode==='all'});
     render();
   });
   window.addEventListener('pageshow', event => {

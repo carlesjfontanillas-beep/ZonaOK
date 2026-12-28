@@ -34,7 +34,12 @@ function merge(base,local,remote,resolutions={}){
  const merged=Object.create(null), conflicts=[];
  for(const k of new Set([...Object.keys(base),...Object.keys(local),...Object.keys(remote)])){
   const b=base[k],l=own(local,k)?local[k]:(own(base,k)?tomb:undefined),r=remote[k];
-  const lc=!equal(l,b),rc=!equal(r,b);
+  const lc=!equal(l,b);
+  // The acknowledged base intentionally contains only live records. A
+  // historical remote tombstone and an absent base therefore describe the
+  // same state, not two competing edits. Otherwise selecting a previously
+  // removed favourite is immediately undone by the next automatic sync.
+  const rc=!equal(r,b)&&!(b===undefined&&r?.deleted===true);
   if(lc&&rc&&!equal(l,r)){
    if(!own(resolutions,k)){conflicts.push({key:k,local:l,remote:r});continue;}
    merged[k]=resolutions[k]==='remote'?r:l;

@@ -50,3 +50,16 @@ test('Una còpia local antiga no mou ni amaga els cinc partits públics de La Pi
  const changedOnlyDate=first.map(r=>({...r,date:'2027-01-03'}));
  assert.equal(visible(tournamentProjection(programs,[],changedOnlyDate)).length,5);
 });
+
+test('una càrrega tardana del catàleg no desfà la selecció de torneigs d’una altra pàgina',()=>{
+ const source=fs.readFileSync(require.resolve('../favorits.js'),'utf8');
+ const save=source.slice(source.indexOf('  function save('),source.indexOf('  function competitionName('));
+ let persisted={clubs:['BARÇA'],programs:teams};
+ const ctx={selected:{clubs:['BARÇA','CP SANT CELONI'],programs:[]},STORAGE_KEY:'favorites',localStorage:{getItem:()=>JSON.stringify(persisted),setItem:(_,v)=>{persisted=JSON.parse(v)}},sessionStorage:{setItem(){}},location:{protocol:'https:'},nodes:{status:{}},renderCount(){},readSelection:()=>JSON.parse(JSON.stringify(persisted)),window:{dispatchEvent(){}},CustomEvent:function(){},Date};
+ runInNewContext(save+';this.save=save;',ctx);
+ ctx.save();assert.deepEqual(persisted.programs,teams);assert.equal(persisted.clubs.length,2);
+ ctx.selected.programs=[];ctx.save({editPrograms:true});assert.deepEqual(persisted.programs,[]);
+ // Do not resurrect a deliberate removal when a previously opened view
+ // finishes fetching its catalogue/club crests.
+ ctx.selected.programs=teams;ctx.save();assert.deepEqual(persisted.programs,[]);
+});
