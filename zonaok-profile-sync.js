@@ -148,13 +148,24 @@ async function apply(s,doc,replace=false){
  root.dispatchEvent(new CustomEvent('zonaok:favorites-updated'));root.dispatchEvent(new Event('zonaok:jugadors-preferences'));
  root.dispatchEvent(new CustomEvent('zonaok:private-profile-updated'));
 }
-async function route(action,p,extra={},device){
+async function routeOnce(action,p,extra={},device){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
  let res,data;
  try{res=await fetch(API,{signal:controller.signal,method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',...(device?{Authorization:'Bearer '+device.id+'.'+device.secret}:{})},body:JSON.stringify({action,profile:p,chunked:true,...extra})});data=await res.json().catch(()=>({}));}
- catch{throw Error('No hi ha connexió amb el perfil. Les dades locals es mantenen.');}
+ catch{const e=Error('No hi ha connexió amb el perfil. Les dades locals es mantenen.');e.code='network';throw e;}
  finally{clearTimeout(timer);}
- if(!res.ok||data.schema!=='zonaok-profile-sync-v1'){const e=Error(data.error==='permission'?'Accés no vàlid o dispositiu desvinculat.':data.error==='not_enabled'?'El servei encara no està activat.':data.error==='conflict'?'El perfil ha canviat. Torna-ho a provar.':data.error==='upgrade_required'?'Actualitza ZonaOK a tots els dispositius.':'No s’ha pogut confirmar la connexió.');e.code=data.error;e.status=res.status;throw e;}if(action==='availability')extendedAvailable=data.chunked===true;return data;
+ if(!res.ok||data.schema!=='zonaok-profile-sync-v1'){
+  const messages={permission:'Accés no vàlid o dispositiu desvinculat.',not_enabled:'El servei encara no està activat.',conflict:'El perfil ha canviat. Torna-ho a provar.',upgrade_required:'Actualitza ZonaOK a tots els dispositius.',rate:'Massa intents seguits. Espera un minut i torna-ho a provar.',storage_unavailable:'El servidor no ha pogut llegir o desar el perfil. Les dades locals es mantenen.'};
+  const e=Error(messages[data.error]||'No s’ha pogut confirmar la connexió (HTTP '+res.status+').');e.code=data.error;e.status=res.status;throw e;
+ }if(action==='availability')extendedAvailable=data.chunked===true;return data;
+}
+async function route(action,p,extra={},device){
+ // Only repeat reads that cannot create, revoke, overwrite or consume a code.
+ // Do not retry quota/permission failures or uncertain writes automatically.
+ try{return await routeOnce(action,p,extra,device);}catch(e){
+  if(!['availability','read'].includes(action)||!(e.code==='network'||[502,503,504].includes(e.status)))throw e;
+  await new Promise(resolve=>setTimeout(resolve,800));return routeOnce(action,p,extra,device);
+ }
 }
 // Distinct local installation identity and last acknowledged base; never uploaded.
 function idb(mode,value,field='state'){
@@ -242,8 +253,12 @@ async function invite(){
  const s=await idb('read');if(!s)throw Error('Crea un perfil primer.');
  // Finish uploading the origin's changes before issuing the temporary code.
  await sync();
- const confirmed=await idb('read'),r=await readProfile(confirmed),id=rand(16),secret=rand(32),raw=await derive(confirmed.profile,'invite',id,secret);
- await route('invite',confirmed.profile,{rev:r.rev,epoch:r.epoch,invite:id,hash:await verifier(confirmed.profile,'invite',id,await proof(confirmed.profile,'invite',id,secret)),sealed:await seal(raw,'invite:'+confirmed.profile+':'+id,b64(r.raw))},confirmed.device);
+ const confirmed=await idb('read'),r=await readProfile(confirmed,true);
+ // The just-confirmed revision needs only its authenticated key wrap and
+ // metadata. Do not fetch/decrypt all the photos a second time on mobile.
+ if(r.rev!==confirmed.rev||r.epoch!==confirmed.epoch)throw Error('El perfil ha canviat. Torna-ho a provar.');
+ const master=r.raw||await unwrap(confirmed.device.priv,r.wrap),id=rand(16),secret=rand(32),raw=await derive(confirmed.profile,'invite',id,secret);
+ await route('invite',confirmed.profile,{rev:r.rev,epoch:r.epoch,invite:id,hash:await verifier(confirmed.profile,'invite',id,await proof(confirmed.profile,'invite',id,secret)),sealed:await seal(raw,'invite:'+confirmed.profile+':'+id,b64(master))},confirmed.device);
  return 'ZOK-I1.'+confirmed.profile+'.'+id+'.'+secret;
 }
 async function link(code){
@@ -280,7 +295,7 @@ async function rotateRecovery(){
  const confirmed={...s,recoveryCode};delete confirmed.pendingRecovery;await idb('write',confirmed);
  note('Clau de recuperació renovada. Desa la nova clau.');
 }
-const api={create:()=>serialized(create),sync:r=>serialized(()=>sync(r)),restoreMissing:()=>serialized(()=>sync({},true)),publishOrigin:()=>serialized(publishOrigin),invite:()=>serialized(invite),link:c=>serialized(()=>link(c)),revoke:t=>serialized(()=>revoke(t)),rotateRecovery:()=>serialized(rotateRecovery),local:async()=>{const s=await idb('read');return s?{pending:!!s.pending,recoveryCode:s.recoveryCode||'',pendingRecovery:s.pendingRecovery||''}:null;},devices:async()=>{const s=await idb('read');if(!s)return [];return (await readProfile(s)).devices.map(d=>({...d,current:d.id===s.device.id}));},dismissRecovery:()=>serialized(async()=>{const s=await idb('read');if(s){delete s.recoveryCode;await idb('write',s);}}),forgetLocal:()=>serialized(async()=>{await idb('write',null);note('Perfil desconnectat en aquest dispositiu.');}),availability:()=>route('availability','00000000000000000000000000000000'),status:()=>status,conflicts:()=>lastConflicts,listen:f=>{listeners.add(f);return()=>listeners.delete(f);}};
+const api={create:()=>serialized(create),sync:r=>serialized(()=>sync(r)),restoreMissing:()=>serialized(()=>sync({},true)),publishOrigin:()=>serialized(publishOrigin),invite:()=>serialized(invite),link:c=>serialized(()=>link(c)),revoke:t=>serialized(()=>revoke(t)),rotateRecovery:()=>serialized(rotateRecovery),local:async()=>{const s=await idb('read');return s?{pending:!!s.pending,recoveryCode:s.recoveryCode||'',pendingRecovery:s.pendingRecovery||''}:null;},devices:async()=>{const s=await idb('read');if(!s)return [];return (await readProfile(s,true)).devices.map(d=>({...d,current:d.id===s.device.id}));},dismissRecovery:()=>serialized(async()=>{const s=await idb('read');if(s){delete s.recoveryCode;await idb('write',s);}}),forgetLocal:()=>serialized(async()=>{await idb('write',null);note('Perfil desconnectat en aquest dispositiu.');}),availability:()=>route('availability','00000000000000000000000000000000'),status:()=>status,conflicts:()=>lastConflicts,listen:f=>{listeners.add(f);return()=>listeners.delete(f);}};
 if(typeof module!=='undefined'&&module.exports){module.exports={merge,live,validateDoc,seal,unseal,rsaPair,wrap,unwrap,derive,verifier,proof,splitFav,assemble,stable,record,tomb,adoptOrMerge,personalData,originOf,resolveAutomatically};return;}
 root.ZonaOKProfileSync=api;
 const cssText='.zps-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}.zps-tabs button{font-size:14px;min-height:44px}.zps-tabs button[aria-selected="true"]{border:1px solid #ffc76f;color:#ffc76f;background:#24394f;font-weight:800}.zps-panel{display:grid;gap:7px;padding:7px 0;font-size:14px;line-height:1.4}.zps-panel h3{margin:0;color:#ffca76;font-size:18px}.zps-panel p{margin:0}.zps-panel input,.zps-panel textarea{width:100%;font-size:16px;box-sizing:border-box;padding:8px;border-radius:7px}.zps-panel textarea{min-height:80px;overflow-wrap:anywhere;white-space:pre-wrap}.zps-panel button{min-height:42px;font-size:14px}.zps-panel section{border:1px solid #7092ac55;background:#1a3043;border-radius:8px;padding:10px;display:grid;gap:7px}.zps-row{display:flex;align-items:center;justify-content:space-between;gap:7px}.zps-row span{min-width:0;overflow-wrap:anywhere}.zps-status{color:#ffd18d;font-weight:700}.zps-conflict{overflow-wrap:anywhere}.zps-conflict pre{white-space:pre-wrap;font-size:14px;max-height:120px;overflow:auto;margin:2px 0}.zps-panel [hidden]{display:none!important}.zps-heading{display:flex;align-items:center;justify-content:space-between;gap:7px}.zps-panel .zps-more{color:#ffc76f;width:36px;height:36px;min-height:36px;flex:0 0 36px;padding:0;border:1px solid #668da9;border-radius:9px;font-size:23px;background:#1f425e}.zps-explain{font-size:14px;line-height:1.45;color:#d9e7f2}.zps-panel section .zps-heading h3{margin:0}';
@@ -314,7 +329,7 @@ function mount(panel){
   if(local.pendingRecovery){const box=showCode(panel,'Clau pendent de verificar',local.pendingRecovery,'Si la connexió es va interrompre, conserva aquest codi i l’anterior fins que renovis i confirmis una nova clau.');}
   if(local.recoveryCode){const box=showCode(panel,'Clau de recuperació',local.recoveryCode,'Guarda-la fora de ZonaOK. Qui la tingui podrà recuperar el teu perfil. No la comparteixis.');box.append(button('Ja l’he guardada',async()=>{await api.dismissRecovery();await draw();}));}
   const actions=block('Sincronització','El dispositiu nou rep les dades del perfil d’origen. Els canvis posteriors es comparteixen automàticament; si coincideixen dues edicions, preval la versió ja sincronitzada.');
-  actions.append(button('Sincronitza ara',async()=>{await api.sync();await draw();}),button('Vincula un altre dispositiu',async()=>{const code=await api.invite();const old=actions.querySelector('.zps-invite');old?.remove();const host=node('div','','zps-invite');actions.append(host);showCode(host,'Codi temporal · 5 min',code,'Obre ZonaOK a l’altre dispositiu i enganxa aquest codi. Caduca en 5 minuts i només es pot fer servir una vegada.');}));
+  actions.append(button('Sincronitza ara',async()=>{await api.sync();await draw();}),button('Vincula un altre dispositiu',async()=>{notice.textContent='Preparant codi de vinculació…';const code=await api.invite();notice.textContent='Codi preparat · vàlid durant 5 minuts.';const old=actions.querySelector('.zps-invite');old?.remove();const host=node('div','','zps-invite');actions.append(host);showCode(host,'Codi temporal · 5 min',code,'Obre ZonaOK a l’altre dispositiu i enganxa aquest codi. Caduca en 5 minuts i només es pot fer servir una vegada.');}));
   if(extendedAvailable)actions.append(button('Fes d’origen aquest dispositiu',async()=>{if(!confirm('Fer d’origen aquest dispositiu? Les seves dades i fotos substituiran les del perfil a la resta de dispositius vinculats.'))return;await api.publishOrigin();await draw();}));
   actions.append(button('Renova la clau de recuperació',async()=>{if(!confirm('La clau anterior deixarà de funcionar. Hauràs de guardar la nova.'))return;await api.rotateRecovery();await draw();}));
   panel.append(actions);
@@ -330,9 +345,11 @@ function mount(panel){
  void draw().catch(e=>{notice.textContent=e.message||'No s’ha pogut obrir el perfil.';});
 }
 api.mount=mount;
+let autoPending=false;
 function auto(){
- if(busy||document.hidden||document.querySelector('dialog[open]'))return;
- void api.local().then(s=>{if(s&&!s.pending&&!lastConflicts.length)return api.sync();}).catch(e=>note(e.message||'Sincronització pendent.'));
+ if(autoPending||busy||document.hidden||document.querySelector('dialog[open]'))return;
+ autoPending=true;
+ void api.local().then(s=>{if(s&&!s.pending&&!lastConflicts.length)return api.sync();}).catch(e=>note(e.message||'Sincronització pendent.')).finally(()=>{autoPending=false;});
 }
 let editTimer;root.addEventListener('zonaok:private-profile-local-change',()=>{clearTimeout(editTimer);editTimer=setTimeout(auto,1000);});
 root.addEventListener('focus',auto);root.addEventListener('online',auto);

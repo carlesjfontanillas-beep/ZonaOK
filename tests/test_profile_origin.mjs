@@ -12,7 +12,7 @@ const clone=structuredClone,plain=v=>JSON.parse(JSON.stringify(v));
 let i=0;
 function device(name,id,photo,legacy=false){
  const storage=new Map([['ZONAOK_FAVORITS_V1',JSON.stringify({clubs:[name]})],['ZONAOK_NAV_ORDER_V1',JSON.stringify([name])]]);
- const metadata=new Map(),history=[];
+ const metadata=new Map(),history=[],reads=[],fault={failRead:0,conditionalOnly:false,rate:false};
  const rows=[{id,type:'Tecnificació',date:'2027-01-03',time:'10:00',venue:name,category:'Aleví'}];
  let events={friendlies:{raw:'[]',rows:[]},trainings:{raw:JSON.stringify(rows),rows,notes:{[id]:'nota '+name}},invites:{raw:'[]',rows:[]},photos:{[id]:photo}};
  const readEvents=({includePhotos=true}={})=>({...clone(events),photos:includePhotos?clone(events.photos):null});
@@ -20,9 +20,9 @@ function device(name,id,photo,legacy=false){
  const context={indexedDB:fakeDB,crypto,TextEncoder,TextDecoder,AbortController,Event,CustomEvent,Date,JSON,Uint8Array,btoa,atob,console,structuredClone,navigator:{},setTimeout,clearTimeout,setInterval:()=>0,addEventListener(){},dispatchEvent(){},document:{hidden:false,querySelector(){return null},addEventListener(){}},
   localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v)),removeItem:k=>storage.delete(k)},
   ZonaOKProfileEvents:{async snapshot(o){return readEvents(o)},async apply(expected,r,notes,invites,photos){assert.deepEqual(plain(expected),plain(readEvents({includePhotos:expected.photos!==null})));events={friendlies:{raw:JSON.stringify(r.friendlies),rows:clone(r.friendlies)},trainings:{raw:JSON.stringify(r.trainings),rows:clone(r.trainings),notes:clone(notes)},invites:{raw:JSON.stringify(invites),rows:clone(invites)},photos:photos===null?events.photos:clone(photos)}}},
-  fetch:async(url,opt)=>{const body=JSON.parse(opt.body);history.push(body.action);const req=new Request(url,{...opt,headers:{...opt.headers,Origin:'https://carlesjfontanillas-beep.github.io','CF-Connecting-IP':'test'+(++i)}});const res=await worker.fetch(req,env);if(legacy&&body.action==='availability')return new Response(JSON.stringify({schema:'zonaok-profile-sync-v1',enabled:true}),{status:200});return res;}
+  fetch:async(url,opt)=>{const body=JSON.parse(opt.body);history.push(body.action);if(body.action==='read'){reads.push({conditional:!!body.ifRev});if(fault.rate)return new Response(JSON.stringify({error:'rate'}),{status:429});if(fault.failRead-->0||fault.conditionalOnly&&!body.ifRev)return new Response(JSON.stringify({error:'storage_unavailable'}),{status:503});}const req=new Request(url,{...opt,headers:{...opt.headers,Origin:'https://carlesjfontanillas-beep.github.io','CF-Connecting-IP':'test'+(++i)}});const res=await worker.fetch(req,env);if(legacy&&body.action==='availability')return new Response(JSON.stringify({schema:'zonaok-profile-sync-v1',enabled:true}),{status:200});return res;}
  };
- vm.createContext(context);vm.runInContext(source,context);return {api:context.ZonaOKProfileSync,storage,event:()=>plain(events),history};
+ vm.createContext(context);vm.runInContext(source,context);return {api:context.ZonaOKProfileSync,storage,event:()=>plain(events),history,reads,fault};
 }
 const p1={value:'data:image/jpeg;base64,'+'A'.repeat(200000),state:{source:'data:image/png;base64,'+'B'.repeat(1200000),zoom:1.75}};
 const p2={value:'data:image/jpeg;base64,CCCC',state:{source:'data:image/png;base64,DDDD',zoom:1.25}};
@@ -50,6 +50,18 @@ await one.api.sync();assert.deepEqual(picks(one),[pick]);
 for(let i=0;i<2;i++){await two.api.sync();await one.api.sync();assert.deepEqual(picks(two),[pick]);assert.deepEqual(picks(one),[pick]);}
 // Deliberate removal from either device still propagates normally.
 pickOn(two,[]);await two.api.sync();await one.api.sync();assert.deepEqual(picks(one),[]);
+// Listing and issuing an invite on an already-confirmed revision should
+// not download the full encrypted photo archive again, even over mobile.
+one.fault.conditionalOnly=true;one.fault.failRead=1;
+const seenBefore=one.reads.length;
+const list=await one.api.devices();assert.ok(list.length>=2);
+assert.equal(one.reads.length-seenBefore,2,'a single temporary read fault is retried once');
+const recoveredCode=await one.api.invite();assert.match(recoveredCode,/^ZOK-I1\./);
+assert.ok(one.reads.slice(seenBefore).every(r=>r.conditional));
+one.fault.conditionalOnly=false;
+one.fault.rate=true;const rateBefore=one.reads.length;
+await assert.rejects(one.api.devices(),/Massa intents/);assert.equal(one.reads.length-rateBefore,1,'rate limit must not be retried');
+one.fault.rate=false;
 // A previous backend without the extended capability does not delete recipient photos.
 const old1=device('PRIMER','event-legacy-1234',p1,true),old2=device('SEGON','event-legacy-5678',p2,true);
 await old1.api.create();await old2.api.link(await old1.api.invite());
