@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261227-favorits-estables1">
+  <meta name="zonaok-app-shell" content="20261228-inici-atomic1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261227-favorits-estables1"></script>
   
@@ -4238,6 +4238,7 @@ function zonaokSetHomeFavoriteTitle(title,teamFavorites,clubFavorites){
 /* Flat DOM is intentional: the agenda, friendly integration and planning depend on direct card children. */
 let zokVisorPage=0,zokVisorPages=0,zokVisorHeight=0,zokVisorScope='',zokVisorFrame=0,zokVisorScrollFrame=0;
 let zokVisorInitialFocus=false;
+let zokVisorManualUntil=0,zokVisorProgrammaticUntil=0;
 function zonaokVisorFirstMatch(cards,now=new Date()){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(({type,value})=>[type,value]));
  const clock=parts.year+'-'+parts.month+'-'+parts.day+'T'+parts.hour+':'+parts.minute;
@@ -4263,13 +4264,18 @@ function zonaokVisorGoPage(page,smooth=true){
  const box=document.getElementById('home-cards');
  if(!box.classList.contains('zok-home-paged')||!zokVisorPages)return;
  zokVisorPage=Math.max(0,Math.min(zokVisorPages-1,page));
- box.scrollTo({top:zokVisorPage*(zokVisorHeight+6),behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+ const target=Math.min(zokVisorPage*(zokVisorHeight+6),Math.max(0,box.scrollHeight-box.clientHeight));
+ if(Math.abs(box.scrollTop-target)>1){
+   zokVisorProgrammaticUntil=Date.now()+(smooth?800:180);
+   box.scrollTo({top:target,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+ }
  zonaokVisorPageControls();
 }
 function zonaokVisorSchedule(){
  if(zokVisorFrame)return;
  zokVisorFrame=requestAnimationFrame(()=>{zokVisorFrame=0;zonaokVisorLayout()});
 }
+window.ZonaOKHomeCardsChanged=zonaokVisorSchedule;
 function zonaokVisorIsHome(){
  const c=document.body.classList;
  return c.contains('zok-ui-home')&&!c.contains('zok-eq-mode');
@@ -4350,15 +4356,23 @@ function zonaokVisorInitPinch(box){
 function zonaokVisorInitPaging(){
  const box=document.getElementById('home-cards');
  zonaokVisorInitPinch(box);
- const keepManualPage=()=>{zokVisorInitialFocus=false;};
+ const keepManualPage=()=>{zokVisorInitialFocus=false;zokVisorManualUntil=Date.now()+2500;zokVisorProgrammaticUntil=0;};
  for(const event of ['pointerdown','touchstart','wheel','keydown'])box.addEventListener(event,keepManualPage,{passive:true});
  document.getElementById('zok-home-page-prev').addEventListener('click',()=>{keepManualPage();zonaokVisorGoPage(zokVisorPage-1)});
  document.getElementById('zok-home-page-next').addEventListener('click',()=>{keepManualPage();zonaokVisorGoPage(zokVisorPage+1)});
  box.addEventListener('scroll',()=>{
   if(!box.classList.contains('zok-home-paged')||zokVisorFrame||zokVisorScrollFrame||!zokVisorHeight)return;
   zokVisorScrollFrame=requestAnimationFrame(()=>{zokVisorScrollFrame=0;if(!zokVisorFrame&&zokVisorHeight){
+   // WebKit can emit scroll events while replacing/reordering a grid.
+   // Only a deliberate touch/wheel/keyboard gesture may change the page;
+   // an asynchronous data repaint must never jump to the last page.
+   const now=Date.now();
+   if(now<zokVisorProgrammaticUntil)return;
    const page=Math.max(0,Math.min(zokVisorPages-1,Math.round(box.scrollTop/(zokVisorHeight+6))));
-   if(page!==zokVisorPage){zokVisorPage=page;zonaokVisorPageControls()}
+   if(now<=zokVisorManualUntil){
+     zokVisorManualUntil=now+1200;
+     if(page!==zokVisorPage){zokVisorPage=page;zonaokVisorPageControls()}
+   }else if(page!==zokVisorPage)zonaokVisorGoPage(zokVisorPage,false);
   }});
  },{passive:true});
  new MutationObserver(zonaokVisorSchedule).observe(box,{childList:true});
@@ -4414,7 +4428,7 @@ function zonaokHomeUpdateIncidents(){
 document.addEventListener('DOMContentLoaded',zonaokHomeInitVisors,{once:true});
 window.addEventListener('zonaok:incidents-seen',zonaokHomeUpdateIncidents);
 
-let lastHomeFavoriteSnapshot='';
+let lastHomeFavoriteSnapshot='',lastHomeEventScope='',lastHomeOfficialSignature='';
 function homeFavoriteSnapshot(){try{return localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}';}catch{return '{}';}}
 function renderHome(){
  lastHomeFavoriteSnapshot=homeFavoriteSnapshot();
@@ -4442,8 +4456,23 @@ function renderHome(){
  window.ZonaOKFriendlies?.renderWeek(chosenWeek(),exportICS,matchFilter);
 }
 function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorites(state)){
- const box=$$('#home-cards');box.replaceChildren();
+ const box=$$('#home-cards');
+ const eventScope=chosenWeek().start+'|'+favorites.mode+'|'+(trainingView||'')+'|'+homeFavoriteSnapshot();
+ // The ordinary agenda and private/tournament data arrive independently.
+ // Keep organized cards for the same week/filter until their renderer
+ // atomically reconciles them. A deliberate new selection resets the page.
+ const sameScope=lastHomeEventScope===eventScope;
+ lastHomeEventScope=eventScope;
+ if(!sameScope){zokVisorPage=0;lastHomeOfficialSignature='';}
+ const clearBase=()=>{
+   const kept=sameScope?[...box.children].filter(n=>n.dataset.friendlyId):[];
+   if(box.children.length!==kept.length||[...box.children].some((n,i)=>n!==kept[i])){
+     zonaokVisorSchedule();box.replaceChildren(...kept);
+   }
+ };
+ if(!sameScope)clearBase();
  if(trainingView){
+   clearBase();lastHomeOfficialSignature='';
    box.classList.remove('zok-home-no-favorites');zonaokSetHomeFavoriteTitle(document.getElementById('home-favorites-title'),[],[]);
    const empty=mk('div','empty','No hi ha entrenaments aquesta setmana.');empty.dataset.zokNoOfficialMatches='';box.append(empty);
    $$('#home-count').textContent='0 entrenaments';return;
@@ -4456,6 +4485,7 @@ function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorit
  const hasPrograms=mode==='all'&&Array.isArray(state.programs)&&state.programs.some(p=>typeof p?.programId==='string'&&p.programId);
  const hasTraining=mode==='all'&&!!window.ZonaOKFriendlies?.trainingFavoriteTypes?.(state)?.length;
  if(!hasClubs&&!hasTeams&&!hasPrograms&&!hasTraining){
+   clearBase();lastHomeOfficialSignature='';
    box.classList.add('zok-home-no-favorites');
    if(window.ZonaOKFederacions?.mode==='ws'){box.append(favoriteHelpCard('Cap equip WS favorit','Selecciona un equip de World Skate Europe a Favorits per veure els seus partits aquí.'));$$('#home-count').textContent='0 partits';return;}
    if(mode==='esp'){box.append(favoriteHelpCard('Cap equip HE favorit','Selecciona els equips d’Hoquei Estatal que vols seguir des de Favorits. Els clubs no s’hi afegeixen automàticament.'));$$('#home-count').textContent='0 partits';return;}
@@ -4481,6 +4511,9 @@ function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorit
    }
  }
  const rows=[...found.values()].filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false&&(window.ZonaOKFederacions?.federationCode(r)!=='WS'||teamFavorites.some(({team})=>window.ZonaOKFederacions?.teamAllowed(team.id,'ws')===true&&zonaokFavoriteTeamMatches(r,team,state.teamLeagueIds?.[team.id]||'')))).sort((a,b)=>String(a.iso||'').localeCompare(String(b.iso||''))||String(a.time||'99:99').localeCompare(String(b.time||'99:99')));
+ const officialSignature=JSON.stringify(rows);
+ if(sameScope&&officialSignature===lastHomeOfficialSignature&&[...box.children].filter(n=>n.dataset.zokAgendaTime&&!n.dataset.friendlyId).length===rows.length)return;
+ clearBase();lastHomeOfficialSignature=officialSignature;
  for(const row of rows){
    const card=createCard(row,'live');card.classList.add('zok-home-official');card.dataset.zokAgendaTime=row.iso+'T'+(row.time||'99:99');zonaokDuelEnhance(card,zonaokCardLiveRows.get(card)||row);zonaokHomeIncident(card,row);const detail=mk('button','zok-home-detail-btn','Detall');detail.type='button';detail.onclick=e=>{e.stopPropagation();zonaokHomeDetail(row)};card.append(detail);box.append(card);
    zonaokPaintResult(box.lastElementChild,row,()=>['home','away'].map(side=>teamFavorites.length?teamFavorites.some(({team})=>zonaokScoreTeamSide(row,team,side,favoriteLeague(team))):clubFavorites.some(({name})=>zonaokScoreClubSide(row,name,side))));
@@ -6232,7 +6265,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>
   <script defer src="zonaok-photo-editor.js?v=20261222-foto-pessic1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261227-favorits-estables1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261228-inici-atomic1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261225-he-video2"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>
