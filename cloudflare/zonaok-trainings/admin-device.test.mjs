@@ -1,0 +1,47 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import worker from './worker.mjs';
+const master='A'.repeat(43),old='https://carlesjfontanillas-beep.github.io',next='https://zonaok.github.io';
+function setup(){
+ const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+ const TRAININGS={prepare(sql){const stmt=db.prepare(sql);const q=args=>({first:async()=>stmt.get(...args),all:async()=>({results:stmt.all(...args)}),run:async()=>({meta:{changes:Number(stmt.run(...args).changes)}})});return {...q([]),bind:(...args)=>q(args)};}};
+ const env={TRAINING_PUBLISH_KEY:master,ADMIN_DEVICE_PAIRING:'yes',TRAININGS,CONTACT_ENABLED:'yes'};
+ const post=(path,input,token='',origin=next)=>worker.fetch(new Request('https://worker.invalid/v1/'+path,{method:'POST',headers:{Origin:origin,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(input)}),env);
+ return {db,env,post};
+}
+test('only verified master issues one-time public editor code; target origin, expiry, revocation and ordinary admin preserved',async()=>{
+ const {db,env,post}=setup(),claim='admin-device';
+ const issue=(label='iPhone',targetOrigin=next,token=master)=>post(claim,{action:'issue',label,targetOrigin},token,old);
+ const redeem=(code,origin=next)=>post(claim,{action:'redeem',code},'',origin);
+ assert.equal((await issue('iPhone',next,'B'.repeat(43))).status,403);
+ assert.equal((await issue('iPhone','https://untrusted.invalid')).status,400);
+ const organizer=(await (await post('trainings',{action:'invite'},master,old)).json()).token;
+ assert.equal((await issue('iPhone',next,organizer)).status,403);
+ assert.equal((await post('trainings',{action:'verify'},master,old)).status,200);
+ const generated=await issue();assert.equal(generated.status,200);
+ const {code}=await generated.json();assert.match(code,/^ZOK-[A-Za-z0-9_-]{22}$/);
+ assert.equal((await redeem(code,old)).status,403);
+ const replies=await Promise.all([redeem(code),redeem(code)]);
+ assert.deepEqual(replies.map(r=>r.status).sort(),[200,403]);
+ const {token}=await replies.find(r=>r.ok).json();assert.match(token,/^zd1_[A-Za-z0-9_-]{39}$/);
+ const verify=await (await post('trainings',{action:'verify'},token)).json();assert.equal(verify.role,'admin');assert.equal(verify.publicEditor,true);assert.equal(verify.canLinkAdmin,undefined);
+ assert.equal((await post('trainings',{action:'verify'},token,old)).status,401);
+ assert.equal((await post('trainings',{action:'invite'},token)).status,403);
+ assert.equal((await issue('Mac',next,token)).status,403);
+ assert.equal((await post('contact',{action:'list',offset:0},token)).status,403);
+ const row={id:'training-test-01',type:'Selecció catalana',category:'Aleví',date:'2027-01-03',time:'18:00',venue:'Pista sintètica'};
+ assert.equal((await post('trainings',{action:'upsert',training:row},organizer)).status,200);
+ assert.equal((await post('trainings',{action:'upsert',training:{...row,time:'18:30'}},token)).status,200);
+ const list=await (await post(claim,{action:'list'},master,old)).json();
+ assert.equal(list.devices.length,1);assert.equal(list.devices[0].label,'iPhone');
+ assert.ok(!JSON.stringify(list).includes(token)&&!JSON.stringify(list).includes(code));
+ const record=db.prepare('SELECT * FROM zonaok_admin_devices_v1').get();assert.equal(record.pair_hash,null);assert.notEqual(record.token_hash,token);
+ assert.equal((await post(claim,{action:'revoke',id:list.devices[0].id},master,old)).status,200);
+ assert.equal((await post('trainings',{action:'verify'},token)).status,401);
+ const expired=(await (await issue('Mac')).json()).code;db.prepare('UPDATE zonaok_admin_devices_v1 SET expires=0').run();
+ assert.equal((await redeem(expired)).status,403);
+ env.ADMIN_DEVICE_PAIRING='no';assert.equal((await issue()).status,503);
+ assert.equal((await post('trainings',{action:'verify'},master,old)).status,200);
+});

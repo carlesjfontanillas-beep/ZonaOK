@@ -923,8 +923,19 @@ function publisherKeyFromInput(value,origin){
  if(trainingKeyPattern.test(input))return input;
  let url;try{url=new URL(input);}catch{return '';}
  const key=url.hash.slice(1);
- if(url.origin!==origin||url.username||url.password||!url.pathname.endsWith('/activate-training-editor.html')||!trainingKeyPattern.test(key))return '';
+ const approved={'https://carlesjfontanillas-beep.github.io':'/ZonaOK/activate-training-editor.html','https://zonaok.github.io':'/activate-training-editor.html'};
+ const trusted=Object.hasOwn(approved,origin)&&Object.hasOwn(approved,url.origin)&&approved[url.origin]===url.pathname;
+ if(!trusted||url.username||url.password||url.search||!trainingKeyPattern.test(key))return '';
  return key;
+}
+const adminPairCodePattern=/^ZOK-[A-Za-z0-9_-]{22}$/;
+async function redeemAdminEditorCode(fetcher,code,origin){
+ if(!adminPairCodePattern.test(code)||!['https://carlesjfontanillas-beep.github.io','https://zonaok.github.io'].includes(origin))throw Error('Codi no vàlid.');
+ const res=await fetcher(trainingWriteUrl.replace('/trainings','/admin-device'),{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'redeem',code})});
+ if(!res.ok)throw Error('Codi incorrecte, caducat, ja utilitzat o corresponent a l’altre web.');
+ const p=await res.json();
+ if(!p?.confirmed||p.action!=='redeem'||p.role!=='admin'||!/^zd1_[A-Za-z0-9_-]{39}$/.test(p.token))throw Error('Permís no confirmat.');
+ return p.token;
 }
 async function savePublicFriendly(fetcher,key,row,url=friendlyWriteUrl){
  if(!trainingKeyPattern.test(key||''))throw Error('Activa un cop el permís de publicació de ZonaOK en aquest dispositiu.');
@@ -1189,7 +1200,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,campusChoiceInfo,campusChoiceKey,campusCategoryFollowed,campusDateFollowed,campusFavoriteCatalog,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,trainingPictureId,campusMembers,validateCampusRows,trainingWire,savePublicCampus,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,campusChoiceInfo,campusChoiceKey,campusCategoryFollowed,campusDateFollowed,campusFavoriteCatalog,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,trainingPictureId,campusMembers,validateCampusRows,trainingWire,savePublicCampus,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,redeemAdminEditorCode,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
@@ -1588,17 +1599,19 @@ async function eventMenu(kind,r,live=false,retry=false){
   again.onclick=()=>void eventMenu(kind,r,live,true);d.append(again);return;
  }
  if(editorState.role==='creator'){status.textContent='Aquesta entrada és pública. Només qui l’ha creat o l’administrador pot editar-la o eliminar-la.';return;}
- const form=make('form','zok-friendly-form'),label=make('label','zok-friendly-field','Enllaç privat d’activació'),field=make('input');
- field.type='password';field.placeholder='Enganxa-hi l’enllaç';field.autocomplete='off';field.autocapitalize='none';field.spellcheck=false;field.maxLength=400;label.append(field);
+ const form=make('form','zok-friendly-form'),label=make('label','zok-friendly-field','Enllaç privat o codi temporal'),field=make('input');
+ field.type='password';field.placeholder='Enganxa-hi l’enllaç o el codi';field.autocomplete='off';field.autocapitalize='none';field.spellcheck=false;field.maxLength=400;label.append(field);
  const activate=make('button','zok-friendly-primary','Activa en aquesta app');activate.type='submit';
- status.textContent=state==='rejected'?'El permís d’aquest dispositiu ja no és vàlid. Activa’l amb l’enllaç privat.':'Aquest dispositiu no té el permís activat. Si l’has activat a Safari, enganxa aquí l’enllaç privat.';
+ status.textContent=state==='rejected'?'El permís d’aquest dispositiu ja no és vàlid. Activa’l amb l’enllaç privat.':'Aquest dispositiu no té el permís activat. Enganxa l’enllaç privat original o el codi temporal del teu Mac.';
  form.append(label,activate);
  form.onsubmit=async e=>{
    e.preventDefault();if(activate.disabled)return;
-   const key=publisherKeyFromInput(field.value,root.location.origin);
-   if(!key){status.textContent='Aquest enllaç d’activació no és vàlid.';return;}
+   const raw=field.value.trim(),pairing=adminPairCodePattern.test(raw);
+   let key=publisherKeyFromInput(raw,root.location.origin);
+   if(!key&&!pairing){status.textContent='Aquest enllaç o codi d’activació no és vàlid.';return;}
    activate.disabled=true;status.textContent='Activant el permís…';
    try{
+     if(pairing)key=await redeemAdminEditorCode(root.fetch.bind(root),raw,root.location.origin);
      const {state:activation,permission:p}=await publicationAuthority(key,false);
      if(activation==='unavailable'){status.textContent='El servidor no ha respost. Torna-ho a provar.';return;}
      if(activation!=='verified')throw Error('Permís no confirmat.');

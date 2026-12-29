@@ -118,7 +118,15 @@ async function authenticate(req,env){
  }
  if(!keyRe.test(supplied))return false;
  const challenge=enc.encode('ZonaOK:public-training:v1');
- return await crypto.subtle.verify('HMAC',key,await crypto.subtle.sign('HMAC',await importKey(supplied),challenge),challenge)?{role:'admin',owner:'admin'}:false;
+ if(await crypto.subtle.verify('HMAC',key,await crypto.subtle.sign('HMAC',await importKey(supplied),challenge),challenge))return {role:'admin',owner:'admin',master:true};
+ // A linked editor credential grants public administration only. It never
+ // contains the master secret, and is bound to the approved app origin.
+ if(!adminDeviceToken.test(supplied)||env.ADMIN_DEVICE_PAIRING!=='yes'||!origins.has(req.headers.get('origin')||'')||!env.TRAININGS)return false;
+ try{
+  const hash=await adminDeviceHash('credential',secret+':'+supplied);
+  const rec=await env.TRAININGS.prepare('SELECT id FROM zonaok_admin_devices_v1 WHERE token_hash=? AND origin=? AND expires>?').bind(hash,req.headers.get('origin'),Math.floor(Date.now()/1000)).first();
+  return rec?{role:'admin',owner:'admin',device:true}:false;
+ }catch{return false;}
 }
 async function body(req,limit=2048){
  const reader=req.body?.getReader();if(!reader)return null;
@@ -1084,7 +1092,7 @@ async function contactRoute(req,env,origin,url){
    return hit.meta?.changes?ok({confirmed:true}):err('permission',403);
   }
   // Existing signed creator permissions are deliberately insufficient.
-  const auth=await authenticate(req,env);if(!auth||auth.role!=='admin')return err('permission',403);
+  const auth=await authenticate(req,env);if(!auth?.master)return err('permission',403);
   await db.prepare(contactDDL).run();await db.prepare(contactReceiptDDL).run();
   const counts=async()=>await db.prepare('SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN read=0 THEN 1 ELSE 0 END),0) AS unread FROM private_contact_v1').first();
   if(p.action==='count'&&shape(p,['action']))return ok(await counts());
@@ -1155,9 +1163,72 @@ async function campusSave(db,auth,p){
  return {rows};
 }
 
+// Only an existing master credential can issue or revoke public editor
+// access. The temporary code is random, origin-bound, single use and expires.
+const adminDeviceToken=/^zd1_[A-Za-z0-9_-]{39}$/;
+const adminPairCode=/^ZOK-[A-Za-z0-9_-]{22}$/;
+const adminDeviceDDL='CREATE TABLE IF NOT EXISTS zonaok_admin_devices_v1 (id TEXT PRIMARY KEY, label TEXT NOT NULL, origin TEXT NOT NULL, pair_hash TEXT UNIQUE, token_hash TEXT UNIQUE, created INTEGER NOT NULL, activated INTEGER, expires INTEGER NOT NULL)';
+const adminDeviceQuotaDDL='CREATE TABLE IF NOT EXISTS zonaok_admin_device_quota_v1 (bucket TEXT PRIMARY KEY,expires INTEGER NOT NULL,hits INTEGER NOT NULL)';
+const adminDeviceHash=(kind,value)=>backupHash('ZonaOK admin device v1:'+kind+':'+value);
+async function adminDeviceQuota(db,req,env,now){
+ const minute=Math.floor(now/60),ip=String(req.headers.get('CF-Connecting-IP')||'unknown');
+ const ipKey=await adminDeviceHash('quota',env.TRAINING_PUBLISH_KEY+':'+ip);
+ await db.prepare(adminDeviceQuotaDDL).run();
+ for(const [bucket,limit] of [['ip:'+ipKey+':'+minute,12],['global:'+minute,120]]){
+  const hit=await db.prepare('INSERT INTO zonaok_admin_device_quota_v1 (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,(minute+2)*60,limit).run();
+  if(!hit.meta?.changes)return false;
+ }
+ await db.prepare('DELETE FROM zonaok_admin_device_quota_v1 WHERE expires<?').bind(now).run();
+ return true;
+}
+async function adminDeviceRoute(req,env,origin,url){
+ const err=(error,status)=>reply({error},status,origin);
+ if(!origins.has(origin))return err('origin',403);
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:headersFor(origin)});
+ if(req.method!=='POST'||url.search)return err('method',405);
+ if(env.ADMIN_DEVICE_PAIRING!=='yes'||!env.TRAININGS||!keyRe.test(env.TRAINING_PUBLISH_KEY||''))return err('unavailable',503);
+ if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
+ const p=await body(req,1024),db=env.TRAININGS,now=Math.floor(Date.now()/1000);
+ if(!p||typeof p!=='object'||Array.isArray(p))return err('payload',400);
+ try{
+  if(p.action==='redeem'){
+   if(!shape(p,['action','code'])||typeof p.code!=='string'||!adminPairCode.test(p.code))return err('payload',400);
+   if(!await adminDeviceQuota(db,req,env,now))return err('rate',429);
+   await db.prepare(adminDeviceDDL).run();
+   const token='zd1_'+encode64(crypto.getRandomValues(new Uint8Array(29))),hash=await adminDeviceHash('credential',env.TRAINING_PUBLISH_KEY+':'+token),pair=await adminDeviceHash('pairing',env.TRAINING_PUBLISH_KEY+':'+p.code);
+   const expires=now+365*86400;
+   // One atomic UPDATE consumes the capability, even for simultaneous requests.
+   const rec=await db.prepare('UPDATE zonaok_admin_devices_v1 SET pair_hash=NULL,token_hash=?,activated=?,expires=? WHERE pair_hash=? AND origin=? AND token_hash IS NULL AND expires>? RETURNING id').bind(hash,now,expires,pair,origin,now).first();
+   if(!rec)return err('invalid_or_expired',403);
+   return reply({confirmed:true,action:'redeem',role:'admin',token,expires},200,origin);
+  }
+  const auth=await authenticate(req,env);
+  if(!auth?.master)return err('permission',403);
+  await db.prepare(adminDeviceDDL).run();
+  if(p.action==='issue'&&shape(p,['action','targetOrigin','label'])&&origins.has(p.targetOrigin)&&['Mac','iPhone'].includes(p.label)){
+   await db.prepare('DELETE FROM zonaok_admin_devices_v1 WHERE expires<=?').bind(now).run();
+   const code='ZOK-'+encode64(crypto.getRandomValues(new Uint8Array(16))),hash=await adminDeviceHash('pairing',env.TRAINING_PUBLISH_KEY+':'+code),id=crypto.randomUUID(),expires=now+300;
+   // Cap live grants and pending requests; no automatic removal of existing credentials.
+   const rec=await db.prepare('INSERT INTO zonaok_admin_devices_v1 (id,label,origin,pair_hash,created,expires) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM zonaok_admin_devices_v1 WHERE expires>?)<12 RETURNING id').bind(id,p.label,p.targetOrigin,hash,now,expires,now).first();
+   if(!rec)return err('limit',409);
+   return reply({confirmed:true,action:'issue',code,expires},200,origin);
+  }
+  if(p.action==='list'&&shape(p,['action'])){
+   const {results}=await db.prepare('SELECT id,label,origin,created,activated,expires FROM zonaok_admin_devices_v1 WHERE expires>? ORDER BY created DESC').bind(now).all();
+   return reply({confirmed:true,action:'list',devices:results},200,origin);
+  }
+  if(p.action==='revoke'&&shape(p,['action','id'])&&typeof p.id==='string'&&/^[a-f0-9-]{36}$/.test(p.id)){
+   const rec=await db.prepare('DELETE FROM zonaok_admin_devices_v1 WHERE id=? RETURNING id').bind(p.id).first();
+   return rec?reply({confirmed:true,action:'revoke'},200,origin):err('not_found',404);
+  }
+  return err('payload',400);
+ }catch{return err('storage_unavailable',503);}
+}
+
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
+ if(url.pathname==='/v1/admin-device')return adminDeviceRoute(req,env,origin,url);
  if(url.pathname==='/v1/contact')return contactRoute(req,env,origin,url);
  if(url.pathname==='/v1/profile-sync')return profileSyncRoute(req,env,origin,url);
  if(url.pathname==='/v1/photos')return publicPhotoRoute(req,env,origin,url);
@@ -1183,9 +1254,9 @@ export default {async fetch(req,env){
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
    const payload=await body(req, match?48000:70000);
    if(!payload||typeof payload!=='object'||Array.isArray(payload))return err('payload',400);
-   if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify',role:auth.role},200,origin);
+   if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify',role:auth.role,...(auth.master&&env.ADMIN_DEVICE_PAIRING==='yes'?{canLinkAdmin:true}:auth.device?{publicEditor:true}:{})},200,origin);
    if(payload.action==='invite'&&Object.keys(payload).length===1){
-     if(auth.role!=='admin')return err('permission',403);
+     if(!auth.master)return err('permission',403);
      const owner=encode64(crypto.getRandomValues(new Uint8Array(32))),expires=Math.floor(Date.now()/1000)+180*86400;
      const proof=await crypto.subtle.sign('HMAC',await importKey(env.TRAINING_PUBLISH_KEY),enc.encode('ZonaOK organizer:v1:'+owner+'.'+expires));
      return reply({confirmed:true,action:'invite',token:'z1.'+owner+'.'+expires+'.'+encode64(proof)},200,origin);

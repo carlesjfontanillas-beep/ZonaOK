@@ -27,7 +27,7 @@ async function receiptHash(r){
 function setReplyCount(n){if(n!==replyUnread){replyUnread=n;window.dispatchEvent(new Event('zonaok:contact-count'));}}
 const showTime=t=>new Date(t).toLocaleString('ca-ES',{dateStyle:'short',timeStyle:'short'});
 function safeSMS(value){const s=String(value||'').trim();if(!/^\+?[0-9 ()-]+$/.test(s)||s.length>32)return null;const digits=s.replace(/\D/g,'');return digits.length>=7&&digits.length<=15?'sms:'+(s.startsWith('+')?'+':'')+digits:null;}
-const key=()=>{try{const k=localStorage.getItem(keyName)||'';return /^[A-Za-z0-9_-]{43}$/.test(k)?k:''}catch{return ''}};
+const key=()=>{try{const k=localStorage.getItem(keyName)||'';return /^[A-Za-z0-9_-]{43}$/.test(k)&&!k.startsWith('zd1_')?k:''}catch{return ''}};
 function setCount(n,ok,k){
  const next=ok&&Number.isInteger(n)&&n>=0?n:0;
  const changed=next!==unread||admin!==ok;unread=next;admin=ok;checkedKey=ok?k:'';
