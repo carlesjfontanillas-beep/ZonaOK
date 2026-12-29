@@ -33,6 +33,15 @@
 #home-cards[data-visors="1"] .zok-group-picture {width:82px;height:82px}
 #home-cards[data-visors="1"] .zok-group-dates,#home-cards[data-visors="1"] .zok-group-count {font-size:18px}
 #home-cards[data-visors="2"] .zok-group-picture {width:60px;height:60px;}
+/* Two-card training/campus summary: dates first and time on its own line. */
+#home-cards[data-visors="2"] > .zok-home-group-campus .zok-group-dates {
+  flex-direction:column;flex-wrap:nowrap;align-items:center;gap:3px;
+  flex:0 0 auto;font-size:20px;font-weight:800;line-height:1.15;
+}
+#home-cards[data-visors="2"] > .zok-home-group-campus .zok-group-time {
+  display:block;font-size:18px;font-weight:650;line-height:1.15;
+}
+
 #home-cards[data-visors="4"] > .zok-home-group-card,#home-cards[data-visors="8"] > .zok-home-group-card {padding:4px 7px;gap:2px;}
 #home-cards:is([data-visors="4"],[data-visors="8"]) .zok-group-main {flex:0 1 auto;}
 #home-cards:is([data-visors="4"],[data-visors="8"]) .zok-group-title {font-size:14px;line-height:1.04;}
