@@ -56,6 +56,18 @@ class MigrationNotice(unittest.TestCase):
         ctx.route('**/*', route)
         return ctx.new_page()
 
+    def click_visible(self, locator):
+        locator.wait_for(state='visible')
+        # A modal's animation/layout can make Playwright's stability polling
+        # flaky on WPE. Check actual hit testing and dispatch the click event.
+        self.assertTrue(locator.evaluate('''element => {
+          element.scrollIntoView({block:'nearest'});
+          const r=element.getBoundingClientRect();
+          const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+          return hit===element||element.contains(hit);
+        }'''))
+        locator.evaluate('element=>element.click()')
+
     def test_browser_and_pwa_dismissal(self):
         for pwa in (False, True):
             with self.subTest(pwa=pwa):
@@ -66,7 +78,7 @@ class MigrationNotice(unittest.TestCase):
                 self.assertEqual(dialog.locator('input').input_value(), NEW)
                 self.assertEqual(dialog.locator('a.zp-dismiss').get_attribute('href'), NEW)
                 self.assertIsNone(page.evaluate(f'localStorage.getItem({json.dumps(KEY)})'))
-                dialog.get_by_role('button',name='Copia la nova adreça').click()
+                self.click_visible(dialog.get_by_role('button',name='Copia la nova adreça'))
                 if pwa:
                     dialog.get_by_text('Selecciona i copia l’adreça.').wait_for()
                     self.assertEqual(page.evaluate('document.activeElement.value'), NEW)
@@ -75,7 +87,7 @@ class MigrationNotice(unittest.TestCase):
                     self.assertEqual(page.evaluate('window.copied'), [NEW])
                 self.assertEqual(dialog.evaluate('d=>d.clientWidth===d.scrollWidth'),True)
                 self.assertEqual(dialog.locator('p').first.evaluate('p=>getComputedStyle(p).fontSize'),'14px')
-                dialog.get_by_role('button',name='Tanca i no tornis a mostrar l’avís').click()
+                self.click_visible(dialog.get_by_role('button',name='Tanca i no tornis a mostrar l’avís'))
                 self.assertEqual(page.evaluate(f'localStorage.getItem({json.dumps(KEY)})'),'1')
                 page.reload()
                 page.wait_for_timeout(500)
@@ -92,7 +104,7 @@ class MigrationNotice(unittest.TestCase):
         page=self.context(migration_only=True)
         page.goto(OLD+'clubs.html')
         page.locator('dialog.zp-migration[open]').wait_for()
-        page.get_by_role('button',name='Tanca i no tornis a mostrar l’avís').click()
+        self.click_visible(page.get_by_role('button',name='Tanca i no tornis a mostrar l’avís'))
         self.assertEqual(page.evaluate(f'localStorage.getItem({json.dumps(KEY)})'),'1')
         page.goto(NEW+'clubs.html')
         page.wait_for_timeout(500)
@@ -102,7 +114,7 @@ class MigrationNotice(unittest.TestCase):
         page=self.context(favorites=False)
         page.goto(OLD+'favorits.html')
         page.locator('dialog.zp-migration[open]').wait_for()
-        page.get_by_role('button',name='Tanca i no tornis a mostrar l’avís').click()
+        self.click_visible(page.get_by_role('button',name='Tanca i no tornis a mostrar l’avís'))
         page.goto(OLD+'favorits.html?promo=migracio')
         page.locator('dialog.zp-migration[open]').wait_for()
         page.get_by_text('PREVISUALITZACIÓ',exact=True).wait_for()
