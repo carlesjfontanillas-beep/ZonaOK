@@ -93,12 +93,14 @@
       return emptySelection();
     }
   }
-  function save({editPrograms=false}={}) {
+  function save({editPrograms=false,editTrainings=false}={}) {
     try {
       // Catalogue/crest/player updates may finish after another document
       // changed the tournament preferences. Only an explicit tournament
       // selection or Clear action can write that field from this view.
-      if(!editPrograms)selected.programs=readSelection().programs;
+      const latest=readSelection();
+      if(!editPrograms)selected.programs=latest.programs;
+      if(!editTrainings)selected.trainingTypes=latest.trainingTypes;
       const serialized = JSON.stringify(selected);
       const changed = localStorage.getItem(STORAGE_KEY) !== serialized;
       localStorage.setItem(STORAGE_KEY, serialized);
@@ -584,7 +586,21 @@
     }).catch(()=>{programCatalogFailed=true;}).finally(()=>{programRequest=null;showPrograms();});
     return programRequest;
   }
-  const openTrainingTypes=new Set();
+  const openTrainingTypes=new Set(),openCampuses=new Set();
+  let campusCatalog=null,campusRequest=null,campusPartial=false;
+  function loadCampusFavorites(){
+    if(campusRequest)return campusRequest;
+    const source=window.ZonaOKFriendlies?.publicCampusFavorites;
+    if(!source){campusCatalog=[];campusPartial=true;return;}
+    campusRequest=Promise.resolve().then(source).then(result=>{
+      campusCatalog=result.campuses;campusPartial=result.partial;
+    }).catch(()=>{campusPartial=true;if(campusCatalog===null)campusCatalog=[];}).finally(()=>{
+      campusRequest=null;
+      // Preserve current selections and all open accordions on a late response.
+      selected=readSelection();render();
+    });
+    return campusRequest;
+  }
   function showTrainingTypes(){
     const section=document.createElement('section'), heading=document.createElement('h2'), count=document.createElement('small'),list=document.createElement('div');
     section.className='zok-favorite-group';section.id='zok-training-favorites';
@@ -605,11 +621,37 @@
     const regionKey=(type,id)=>type+'|territory-exclude:'+id;
     const regionKeys=type=>territories(type).map(c=>regionKey(type,c.id));
     const resetType=type=>{marked.delete(type);for(const k of groupKeys(type))marked.delete(k);};
+    const api=window.ZonaOKFriendlies;
+    const campusGroups=campusCatalog||[];
+    const campusChecks=[];
+    const getCampusChoice=g=>c=>api.campusChoiceKey(g.scope,g.id,c);
+    const clearCampusGroup=g=>{for(const k of [...marked]){const v=api.campusChoiceInfo?.(k);if(v&&v.scope===g.scope&&v.id===g.id)marked.delete(k);}};
+    const clearAllCampus=()=>{resetType('Campus');for(const k of [...marked])if(api.campusChoiceInfo?.(k))marked.delete(k);};
+    const campusCategorySelected=(g,id)=>api.campusCategoryFollowed({type:'Campus',campusId:g.id},id,[...marked],g.scope);
+    const resetCampusChoice=(g,ids)=>{clearCampusGroup(g);const key=getCampusChoice(g);if(!ids.length)marked.add(key('none'));else if(ids.length===g.categories.length)marked.add(key('all'));else for(const id of ids)marked.add(key(id));};
+    const campusTotal=()=>campusGroups.filter(g=>g.categories.some(c=>campusCategorySelected(g,c.id))).length;
     const sync=()=>{
       let any=0,whole=0;
       for(const [type,{input,children,status,regionChecks,regionAll}] of checks){
         const full=marked.has(type),num=groupKeys(type).filter(k=>marked.has(k)).length;
         const excluded=regionKeys(type).filter(k=>marked.has(k)).length,regionCount=regionChecks.size-excluded;
+        if(type==='Campus'){
+          const total=campusTotal(),hasSaved=[...marked].some(k=>api.campusChoiceInfo?.(k)?.choice!=='none'&&api.campusChoiceInfo?.(k));
+          const enabled=full||num>0||hasSaved||total>0;
+          const complete=campusGroups.every(g=>g.categories.every(c=>campusCategorySelected(g,c.id)));
+          const override=[...marked].some(k=>api.campusChoiceInfo?.(k)?.choice==='none');
+          input.checked=campusGroups.length?complete&&enabled:full&&!override;
+          input.indeterminate=enabled&&!input.checked;
+          if(enabled)any++;if(full&&complete&&!override)whole++;
+          status.textContent=campusGroups.length?total+'/'+campusGroups.length:enabled?'Desat':'';
+          for(const {g,control,rows,badge} of campusChecks){
+            const n=g.categories.filter(c=>campusCategorySelected(g,c.id)).length;
+            control.checked=n===g.categories.length;control.indeterminate=n>0&&!control.checked;
+            badge.textContent=g.scope==='l'?'Privat':n>0?(control.checked?'Tot':n+'/'+g.categories.length):'';
+            for(const [id,el] of rows)el.checked=campusCategorySelected(g,id);
+          }
+          continue;
+        }
         const enabled=full||num>0,allRegions=excluded===0;
         if(enabled)any++;if(full&&allRegions)whole++;
         input.checked=full&&allRegions;input.indeterminate=enabled&&!input.checked;
@@ -621,7 +663,7 @@
       count.textContent=any+' / '+choices.length;all.checked=choices.length>0&&whole===choices.length;
       all.indeterminate=any>0&&!all.checked;all.disabled=!choices.length;
     };
-    const commit=()=>{selected.trainingTypes=trainingSelection({trainingTypes:[...marked]});sync();save();};
+    const commit=()=>{selected.trainingTypes=trainingSelection({trainingTypes:[...marked]});sync();save({editTrainings:true});};
     all.addEventListener('change',()=>{marked.clear();if(all.checked)for(const choice of choices)marked.add(choice.id);commit();});
     for(const choice of choices){
       const type=choice.id,parent=makeCheck(choice.label,type),wrap=document.createElement('div'),line=document.createElement('div'),expand=document.createElement('button'),status=document.createElement('small'),body=document.createElement('div'),children=new Map();
@@ -629,8 +671,14 @@
       expand.type='button';expand.className='zok-training-favorite-expand';expand.setAttribute('aria-label','Categories · '+choice.label);
       const caret=document.createElement('span');caret.setAttribute('aria-hidden','true');expand.append(status,caret);
       const display=()=>{const open=openTrainingTypes.has(type);body.hidden=!open;expand.setAttribute('aria-expanded',String(open));caret.textContent=open?'⌃':'⌄';};
-      expand.addEventListener('click',()=>{if(openTrainingTypes.has(type))openTrainingTypes.delete(type);else openTrainingTypes.add(type);display();});
-      parent.input.addEventListener('change',()=>{resetType(type);for(const k of regionKeys(type))marked.delete(k);if(parent.input.checked)marked.add(type);commit();});
+      expand.addEventListener('click',()=>{if(openTrainingTypes.has(type))openTrainingTypes.delete(type);else {openTrainingTypes.add(type);if(type==='Campus'&&campusCatalog===null)void loadCampusFavorites();}display();});
+      parent.input.addEventListener('change',()=>{
+        if(type==='Campus'){
+          const checked=parent.input.checked;clearAllCampus();
+          if(checked)marked.add(type);else for(const g of campusGroups)if(g.scope==='l')marked.add(getCampusChoice(g)('none'));
+        }else{resetType(type);for(const k of regionKeys(type))marked.delete(k);if(parent.input.checked)marked.add(type);}
+        commit();
+      });
       const regionChecks=new Map();let regionAll=null;
       if(territories(type).length){
         const block=document.createElement('div'),title=document.createElement('strong'),grid=document.createElement('div');
@@ -648,7 +696,40 @@
         block.append(title,master.row,grid);body.append(block);
         const categoryTitle=document.createElement('strong');categoryTitle.className='zok-training-territory-heading';categoryTitle.textContent='Categories';body.append(categoryTitle);
       }
-      for(const c of categories){
+      if(type==='Campus'){
+        expand.setAttribute('aria-label','Campus disponibles');
+        if(campusCatalog===null||campusPartial||!campusGroups.length){
+          const note=document.createElement('p');note.className='zok-favorite-empty';
+          note.textContent=campusCatalog===null?'Carregant campus…':campusPartial?'Catàleg parcial. Les seleccions desades es conserven.':'Encara no hi ha campus.';
+          body.append(note);
+        }
+        for(const g of campusGroups){
+          const groupId=g.scope+':'+g.id,wrap=document.createElement('div'),line=document.createElement('div'),detail=document.createElement('div'),expandCampus=document.createElement('button'),badge=document.createElement('small'),caret=document.createElement('span');
+          const whole=makeCheck(g.name,getCampusChoice(g)('all')),rows=new Map();
+          wrap.className='zok-training-campus-group';line.className='zok-training-favorite-line';detail.className='zok-training-favorite-categories';
+          whole.input.setAttribute('aria-label',g.name+(g.scope==='l'?' · Privat':''));
+          whole.name.style.fontWeight='700';
+          const format=d=>d.split('-').reverse().join('/');
+          whole.row.title=format(g.startDate)+(g.endDate===g.startDate?'':' – '+format(g.endDate));
+          expandCampus.type='button';expandCampus.className='zok-training-favorite-expand';expandCampus.setAttribute('aria-label','Categories · '+g.name);
+          caret.setAttribute('aria-hidden','true');expandCampus.append(badge,caret);
+          const toggle=()=>{detail.hidden=!openCampuses.has(groupId);expandCampus.setAttribute('aria-expanded',String(!detail.hidden));caret.textContent=detail.hidden?'⌄':'⌃';};
+          expandCampus.addEventListener('click',()=>{if(openCampuses.has(groupId))openCampuses.delete(groupId);else openCampuses.add(groupId);toggle();});
+          whole.input.addEventListener('change',()=>{resetCampusChoice(g,whole.input.checked?g.categories.map(c=>c.id):[]);commit();});
+          for(const c of g.categories){
+            if(c.id==='unspecified'&&g.categories.length===1)continue;
+            const child=makeCheck(c.label,getCampusChoice(g)(c.id));rows.set(c.id,child.input);
+            child.input.setAttribute('aria-label',g.name+' · '+c.label);
+            child.input.addEventListener('change',()=>{
+              const ids=g.categories.filter(x=>x.id===c.id?child.input.checked:campusCategorySelected(g,x.id)).map(x=>x.id);
+              resetCampusChoice(g,ids);commit();
+            });detail.append(child.row);
+          }
+          line.append(whole.row);
+          if(rows.size)line.append(expandCampus);else{badge.className='zok-training-campus-badge';line.append(badge);}
+          wrap.append(line,detail);body.append(wrap);campusChecks.push({g,control:whole.input,rows,badge});toggle();
+        }
+      }else for(const c of categories){
         const child=makeCheck(c.label,key(type,c.id));children.set(c.id,child.input);
         child.input.setAttribute('aria-label',choice.label+' · '+c.label);
         child.input.addEventListener('change',()=>{
@@ -892,13 +973,14 @@
   nodes.clear.addEventListener('click', () => {
     const mode=federationMode();
     if(mode==='all')selected=emptySelection();else{const inMode=v=>categoryInMode(v,mode);const clubs=new Set(selected.clubs.filter(c=>catalog.clubs.includes(c)&&!fullCatalog?.teamRecords.some(r=>r.club===c&&!inMode(r.category)))),teams=new Set(selected.teams.filter(id=>teamInMode(id,mode)));selected.clubs=selected.clubs.filter(c=>!clubs.has(c));selected.teams=selected.teams.filter(id=>!teams.has(id));for(const field of ['categories','competitions'])selected[field]=selected[field].filter(v=>!inMode(v));for(const field of ['clubColors','clubLogoUrls'])for(const id of clubs)delete selected[field][id];for(const field of ['teamNames','teamColors','teamLogoUrls','teamLeagueIds','playerIds'])for(const id of teams)delete selected[field][id];}
-    save({editPrograms:mode==='all'});
+    save({editPrograms:mode==='all',editTrainings:mode==='all'});
     render();
   });
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     selected = readSelection();
     render();
+    if(openTrainingTypes.has('Campus'))void loadCampusFavorites();
   });
   window.addEventListener('storage', event => {
     if (event.key !== STORAGE_KEY && event.key !== null) return;
@@ -906,7 +988,7 @@
     render();
   });
   window.addEventListener('zonaok:federacio-canvi',()=>{clearSearchAfterSelection();render();if(!fullCatalog)void primeClubs(federationMode());if(playersActivated)activatePlayers();});
-  nodes.groups.addEventListener('zonaok:favorite-fold-open',e=>{if(['Jugadors','Equips'].includes(e.detail))activatePlayers();if(e.detail==='Torneigs'&&programCatalog===null)void loadPrograms();});
+  nodes.groups.addEventListener('zonaok:favorite-fold-open',e=>{if(['Jugadors','Equips'].includes(e.detail))activatePlayers();if(e.detail==='Torneigs'&&programCatalog===null)void loadPrograms();if(e.detail==='Entrenaments'&&campusCatalog===null)void loadCampusFavorites();});
   window.addEventListener('zonaok:jugadors-loaded',render);
   window.addEventListener('zonaok:jugador-equip',e=>{const {teamId,playerId,name}=e.detail||{};if(!selected.teams.includes(teamId))return;if(playerId){selected.playerIds[teamId]=playerId;selected.teamNames[teamId]=String(name).slice(0,80)}else{delete selected.playerIds[teamId];delete selected.teamNames[teamId]}save();render()});
   render();

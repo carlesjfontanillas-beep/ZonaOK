@@ -47,3 +47,20 @@ test('campus sessions keep individual calendar IDs, 9 h durations and shared pho
  assert.match(api.trainingCalendar(clean[0]),/DTEND:20261228T164500Z/);
  assert.throws(()=>api.validateCampusRows([clean[0],{...clean[1],date:clean[0].date}],clean[0].campusId));
 });
+
+test('campus favorites are scoped to a real campus, and only its defined categories',()=>{
+ const id='campus-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', other='campus-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+ const make=(campusId,category,i)=>({...t,id:'synthetic-campus-day-'+i,type:'Campus',campusId,campusName:'Campus '+campusId[7],date:'2027-01-0'+(i+1),category});
+ const a=make(id,'Aleví',1),b=make(id,'Infantil',2),c=make(other,'Juvenil',3),privateRow=make(id,'Aleví',4);
+ const key=api.campusChoiceKey;
+ const catalog=api.campusFavoriteCatalog([a,b,c],[privateRow]);
+ assert.equal(catalog.length,3);
+ assert.deepEqual(catalog.find(g=>g.id===id&&g.scope==='p').categories.map(c=>c.id),['alevi','infantil']);
+ assert.deepEqual(catalog.find(g=>g.id===id&&g.scope==='l').categories.map(c=>c.id),['alevi']);
+ const fav={trainingTypes:[key('p',id,'alevi'),'Tecnificació']};
+ assert.deepEqual(api.followedTrainingRows([a,b,c],[privateRow],[],fav).map(x=>x.id),[a.id,privateRow.id]);
+ assert.deepEqual(api.followedTrainingRows([a,b,c],[privateRow],[],{trainingTypes:['Campus',key('p',id,'infantil'),key('l',id,'none')]}).map(x=>x.id),[b.id,c.id]);
+ assert.deepEqual(api.followedTrainingRows([a,b,c],[privateRow],[],{trainingTypes:[key('p',id,'all')]}).map(x=>x.id),[a.id,b.id,privateRow.id]);
+ assert.deepEqual(api.followedTrainingRows([a,b,c],[privateRow],[],{trainingTypes:['Campus|alevi']}).map(x=>x.id),[a.id,privateRow.id]);
+ assert.deepEqual(api.trainingFavoriteTypes({trainingTypes:[key('p',id,'alevi'),key('l',id,'none'),'Campus|fake|all','Club o equip']}),['Club o equip',key('l',id,'none'),key('p',id,'alevi')]);
+});

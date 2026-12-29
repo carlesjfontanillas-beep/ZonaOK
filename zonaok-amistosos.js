@@ -88,23 +88,55 @@ function trainingTerritory(row){
  const area=norm(trainingOfficialMeta(row)?.area||'').replace(/^arc /,'');
  return TRAIN_TERRITORIES.find(([id,label])=>id!=='unspecified'&&norm(label)===area)?.[0]||'unspecified';
 }
+// Campus choices use stable IDs and an explicit public/private scope. They
+// remain in the existing synced trainingTypes set; no names or private data
+// travel in a public request. A per-campus choice overrides legacy wildcards.
+const campusChoicePattern=/^Campus\|([pl]):(campus-[a-f0-9-]{36})\|([a-z0-9-]+)$/;
+const campusChoiceKey=(scope,id,choice)=>'Campus|'+scope+':'+id+'|'+choice;
+function campusChoiceInfo(value){
+ const m=typeof value==='string'&&value.match(campusChoicePattern);
+ return m&&(['all','none'].includes(m[3])||trainingCategoryChoices().some(c=>c.id===m[3]))?{scope:m[1],id:m[2],choice:m[3]}:null;
+}
+function campusChoicesFor(row,picked,scope){
+ if(row?.type!=='Campus'||!row.campusId)return [];
+ return picked.map(campusChoiceInfo).filter(x=>x&&x.id===row.campusId&&x.scope===scope).map(x=>x.choice);
+}
 function trainingFavoriteTypes(state){
  const selected=new Set(Array.isArray(state?.trainingTypes)?state.trainingTypes:[]);
- return TRAIN_TYPES.flatMap(type=>[
+ return [...TRAIN_TYPES.flatMap(type=>[
   ...(selected.has(type)?[type]:trainingCategoryChoices().map(c=>trainingCategoryKey(type,c.id)).filter(k=>selected.has(k))),
   ...trainingTerritoryChoices(type).map(c=>trainingTerritoryKey(type,c.id)).filter(k=>selected.has(k))
- ]);
+ ]),...[...selected].filter(x=>campusChoiceInfo(x)).sort()];
 }
-function trainingIsFollowed(row,selected){
+function campusCategoryFollowed(row,category,picked,scope='p'){
+ const overrides=campusChoicesFor(row,picked,scope);
+ if(overrides.length)return !overrides.includes('none')&&(overrides.includes('all')||overrides.includes(category));
+ // Existing private appointments already appear in the personal agenda.
+ if(scope==='l')return true;
+ return picked.includes('Campus')||picked.includes(trainingCategoryKey('Campus',category));
+}
+function trainingIsFollowed(row,selected,scope='p'){
  const picked=Array.isArray(selected)?selected:trainingFavoriteTypes(selected);
+ if(row.type==='Campus')return trainingCategories(row).some(c=>campusCategoryFollowed(row,c,picked,scope));
  const category=picked.includes(row.type)||trainingCategories(row).some(c=>picked.includes(trainingCategoryKey(row.type,c)));
  return category&&!picked.includes(trainingTerritoryKey(row.type,trainingTerritory(row)));
 }
-// Favorites are a display preference, not a permission grant. The public catalogue
-// stays intact and private/invited records never depend on these preferences.
+// Do not hide private ordinary events, or shared invitations, when changing
+// favorites. An explicit campus override is just a visibility preference.
 function followedTrainingRows(publicRows,ownRows,invited,selected,removed=new Set()){
  const types=trainingFavoriteTypes(selected);
- return withoutDuplicates(publicRows.filter(r=>trainingIsFollowed(r,types)),[...ownRows,...invited],trainingKey).filter(r=>!removed.has(r.id));
+ return withoutDuplicates(publicRows.filter(r=>trainingIsFollowed(r,types)),[...ownRows.filter(r=>r.type!=='Campus'||trainingIsFollowed(r,types,'l')),...invited],trainingKey).filter(r=>!removed.has(r.id));
+}
+function campusFavoriteCatalog(publicRows,privateRows){
+ const groups=new Map();
+ for(const [scope,rows] of [['p',publicRows],['l',privateRows]])for(const r of rows){
+   if(r.type!=='Campus'||!r.campusId||!r.campusName)continue;
+   const key=scope+':'+r.campusId;
+   if(!groups.has(key))groups.set(key,{scope,id:r.campusId,name:r.campusName,startDate:r.date,endDate:r.date,categoryIds:new Set()});
+   const g=groups.get(key);if(r.date<g.startDate)g.startDate=r.date;if(r.date>g.endDate)g.endDate=r.date;
+   for(const c of trainingCategories(r))g.categoryIds.add(c);
+ }
+ return [...groups.values()].map(({categoryIds,...g})=>({...g,categories:trainingCategoryChoices().filter(c=>categoryIds.has(c.id))})).sort((a,b)=>b.startDate.localeCompare(a.startDate)||a.name.localeCompare(b.name,'ca',{sensitivity:'base'}));
 }
 const text=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
 const norm=s=>text(s,240).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -1151,7 +1183,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,trainingPictureId,campusMembers,validateCampusRows,trainingWire,savePublicCampus,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,campusChoiceInfo,campusChoiceKey,campusCategoryFollowed,campusFavoriteCatalog,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,trainingPictureId,campusMembers,validateCampusRows,trainingWire,savePublicCampus,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
@@ -2203,7 +2235,21 @@ async function publicPrograms(){
   categories:p.categories.filter(c=>typeof c?.id==='string'&&typeof c.label==='string').map(c=>({id:c.id,label:c.label,teams:tournamentCategoryTeams(c)}))
  }));
 }
-if(catalogOnly){root.ZonaOKFriendlies={publicPrograms,trainingTypeChoices,trainingCategoryChoices,trainingTerritoryChoices,trainingFavoriteTypes};return;}
+async function publicCampusFavorites(){
+ const packets=await Promise.allSettled([getJSON(TRAIN_PUBLIC),getJSON(trainingWriteUrl), (async()=>{
+   let raw=legacyItem(TRAIN_KEY);
+   if(root.indexedDB){const record=await privateDeviceRecord(root.indexedDB,privateRecordField('trainings'));if(record&&Object.hasOwn(record,'raw'))raw=record.raw;}
+   return raw===null?[]:decodeTraining(raw);
+ })()]);
+ const decodePacket=p=>{if(p.status!=='fulfilled'||!p.value)throw Error('Catàleg no disponible');return decodeTraining(JSON.stringify(p.value));};
+ let legacy=[],shared=[],own=[],partial=false;
+ try{legacy=decodePacket(packets[0]);}catch{partial=true;}
+ try{shared=decodePacket(packets[1]);}catch{partial=true;}
+ try{if(packets[2].status!=='fulfilled')throw Error('Campus locals no disponibles');own=packets[2].value;}catch{partial=true;}
+ const removed=new Set(packets[1].status==='fulfilled'&&Array.isArray(packets[1].value?.removed)?packets[1].value.removed:[]);
+ return {campuses:campusFavoriteCatalog(withoutDuplicates(shared,legacy,trainingKey).filter(r=>!removed.has(r.id)),own),partial};
+}
+if(catalogOnly){root.ZonaOKFriendlies={publicPrograms,publicCampusFavorites,campusChoiceInfo,campusChoiceKey,campusCategoryFollowed,trainingTypeChoices,trainingCategoryChoices,trainingTerritoryChoices,trainingFavoriteTypes};return;}
 async function refreshPublic(){
  if(publicRead)return publicRead;
  async function fetchPacket(url,decoder,shared=false){
