@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261229-permis-public1">
+  <meta name="zonaok-app-shell" content="20261229-calendari1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261227-favorits-estables1"></script>
   
@@ -588,7 +588,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261224-header8">
 <link rel="stylesheet" href="zonaok-amistosos.css?v=20261222-capcalera-editor">
-<link rel="stylesheet" href="zonaok-agenda-groups.css?v=20261229-campus1">
+<link rel="stylesheet" href="zonaok-agenda-groups.css?v=20261229-calendari1">
 <script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261226-clubteams4"></script><script src="zonaok-federacions.js?v=20261226-live15"></script><style>.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261223-capcalera-unificada1"><script defer src="zonaok-porters.js?v=20261219-porters-local4"></script><script defer src="zonaok-acta-fitxa.js?v=20261222-capcaleres-benvinguda-focus"></script>
 
@@ -3576,12 +3576,8 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
   }
   function addCalendar(r){
     if(!validDate(r.iso)||!validTime(r.time))return;
-    const blob=new Blob([calendarICS(r)],{type:'text/calendar;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const link=el('a');link.href=url;
-    link.download='ZonaOK-'+r.iso+'-'+r.time.replace(':','')+'.ics';
-    document.body.append(link);link.click();link.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    if(window.ZonaOKCalendarExport)void window.ZonaOKCalendarExport.export(calendarICS(r),'ZonaOK-'+r.iso+'-'+r.time.replace(':','')+'.ics');
+    else toast('Actualitza ZonaOK per exportar el calendari.');
   }
   function inferLeague(r){const n=norm(r.competition);if(/ALEVI OR 0?3/.test(n))return '4789';if(/INFANTIL OR 0?10/.test(n))return '4786';if(/JUVENIL OR 0?6/.test(n))return '4784';return String(r.league||'');}
   function card(r,compact){
@@ -5674,7 +5670,7 @@ window.ZonaOKCreateLeagueMatchCard=raw=>{
 };
 
 function escapeICS(v){return String(v||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
-function exportICS(r){if(!r.iso||!r.time)return toast('No hi ha data i hora confirmades');const local=(r.iso.replace(/-/g,'')+'T'+r.time.replace(':','')+'00');const h=+r.time.slice(0,2);const end=(h+2)%24;const next=end<h?plusDays(r.iso,1).replace(/-/g,''):r.iso.replace(/-/g,'');const finish=next+'T'+String(end).padStart(2,'0')+r.time.slice(3,5)+'00';const event=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//FECAPA//CA','BEGIN:VEVENT','UID:zonaok-'+(r.id||Date.now())+'@zonaok.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),'DTSTART;TZID=Europe/Madrid:'+local,'DTEND;TZID=Europe/Madrid:'+finish,'SUMMARY:'+escapeICS(r.home+' - '+r.away),'LOCATION:'+escapeICS(r.venue||''),'DESCRIPTION:'+escapeICS('Consulta la font FECAPA. Durada provisional de 2 hores.'),'END:VEVENT','END:VCALENDAR'].join('\r\n');const url=URL.createObjectURL(new Blob([event],{type:'text/calendar;charset=utf-8'}));const a=mk('a');a.href=url;a.download='ZonaOK-partit.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function exportICS(r){if(!r.iso||!r.time)return toast('No hi ha data i hora confirmades');const local=(r.iso.replace(/-/g,'')+'T'+r.time.replace(':','')+'00');const h=+r.time.slice(0,2);const end=(h+2)%24;const next=end<h?plusDays(r.iso,1).replace(/-/g,''):r.iso.replace(/-/g,'');const finish=next+'T'+String(end).padStart(2,'0')+r.time.slice(3,5)+'00';const event=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//FECAPA//CA','BEGIN:VEVENT','UID:zonaok-'+(r.id||Date.now())+'@zonaok.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),'DTSTART;TZID=Europe/Madrid:'+local,'DTEND;TZID=Europe/Madrid:'+finish,'SUMMARY:'+escapeICS(r.home+' - '+r.away),'LOCATION:'+escapeICS(r.venue||''),'DESCRIPTION:'+escapeICS('Consulta la font FECAPA. Durada provisional de 2 hores.'),'END:VEVENT','END:VCALENDAR'].join('\r\n');if(window.ZonaOKCalendarExport)void window.ZonaOKCalendarExport.export(event+'\r\n','ZonaOK-partit.ics');else toast('Actualitza ZonaOK per exportar el calendari.');}
 function prompts(key){
   const pref='Respon en catal\u00E0. Consulta ARA \u00FAnicament la web oficial https://www.hoqueipatins.fecapa.cat/ i https://www.hoqueipatins.fecapa.cat/ag/ per a pistes i resultats. No utilitzis altres fonts. No inventis partits, hores, pistes, escuts, marcadors ni classificacions. Si la lectura din\u00E0mica no \u00E9s possible, indica clarament que no est\u00E0 verificat. Mostra targetes compactes iPhone amb horaris Europe/Madrid, marcadors, escuts verificats, Google Maps i afegir al calendari quan es conegui la informaci\u00F3. ';
   const {start,end}=chosenWeek();
@@ -6266,7 +6262,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>
   <script defer src="zonaok-photo-editor.js?v=20261222-foto-pessic1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261229-permis-public1"></script>
+  <link rel="stylesheet" href="zonaok-calendar-export.css?v=20261229-calendari1"><script defer src="zonaok-calendar-export.js?v=20261229-calendari1"></script><script defer src="zonaok-amistosos.js?v=20261229-calendari1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261225-he-video2"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>

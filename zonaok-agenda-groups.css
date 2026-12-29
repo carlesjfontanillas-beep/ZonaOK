@@ -54,3 +54,6 @@
 .zok-group-open-tournament{border:0;min-height:0!important;margin:0!important;cursor:pointer}
 #home-cards[data-visors="4"] .zok-group-dates,#home-cards[data-visors="4"] .zok-group-count {font-size:14px;}
 #home-cards[data-visors="4"] .zok-visor-ultra .zok-group-dates,#home-cards[data-visors="4"] .zok-visor-ultra .zok-group-count {font-size:12px;}
+
+/* Explicit calendar icon and local export fallback, including iPhone PWA. */
+.zok-group-calendar svg{width:72%;height:72%;pointer-events:none}

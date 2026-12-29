@@ -1200,7 +1200,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,campusChoiceInfo,campusChoiceKey,campusCategoryFollowed,campusDateFollowed,campusFavoriteCatalog,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,trainingPictureId,campusMembers,validateCampusRows,trainingWire,savePublicCampus,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,redeemAdminEditorCode,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,campusChoiceInfo,campusChoiceKey,campusCategoryFollowed,campusDateFollowed,campusFavoriteCatalog,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,trainingPictureId,campusMembers,validateCampusRows,trainingWire,savePublicCampus,friendlyCalendar,groupCalendarData,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,redeemAdminEditorCode,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
@@ -1841,9 +1841,9 @@ function showPublicFriendlyDetails(r,source){
 }
 function downloadEntryCalendar(r,kind){
  try{
-   const link=make('a'),url=URL.createObjectURL(new Blob([entryCalendar(r,kind)],{type:'text/calendar;charset=utf-8'}));
-   link.href=url;link.download='ZonaOK-'+(kind==='training'?'entrenament':'amistos')+'-'+r.date+'.ics';
-   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   const name='ZonaOK-'+(kind==='training'?'entrenament':'amistos')+'-'+r.date+'.ics';
+   if(!root.ZonaOKCalendarExport)throw Error('Actualitza ZonaOK per exportar el calendari.');
+   void root.ZonaOKCalendarExport.export(entryCalendar(r,kind),name,{notify:message=>{if(homeStatus)homeStatus.textContent=message;}});
  }catch(e){if(homeStatus)homeStatus.textContent=e.message||'No s’ha pogut preparar el calendari.';}
 }
 function homeDuration(minutes){
@@ -2011,14 +2011,17 @@ function groupCardColor(group){
  if(group.kind==='campus')return first.cardColor&&first.cardColor!=='default'?first.cardColor:'purple';
  return first.tournament.cardColors?.[tournamentColorKey(first.tournament.id)]||(isOK3X3(first)?OK3X3_COLOR:TOURNAMENT_COLOR);
 }
+function groupCalendarData(rows){
+ const entries=rows.filter(r=>r.kind==='training'||!provisionalBracket(r)).filter(r=>r.time||r.allDay);
+ const events=entries.map(r=>entryCalendar(r,r.kind==='training'?'training':'friendly').split('BEGIN:VEVENT\r\n')[1]?.split('END:VCALENDAR')[0]).filter(Boolean);
+ if(!events.length)return '';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Agenda//CA','CALSCALE:GREGORIAN','METHOD:PUBLISH',''].join('\r\n')+events.map(e=>'BEGIN:VEVENT\r\n'+e).join('')+'END:VCALENDAR\r\n';
+}
 function downloadGroupCalendar(group){
- const entries=group.rows.filter(r=>r.kind==='training'||!provisionalBracket(r)).filter(r=>r.time||r.allDay);
  try{
-   const events=entries.map(r=>entryCalendar(r,r.kind==='training'?'training':'friendly').split('BEGIN:VEVENT\r\n')[1]?.split('END:VCALENDAR')[0]).filter(Boolean);
-   if(!events.length)return;
-   const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Agenda//CA','CALSCALE:GREGORIAN',''].join('\r\n')+events.join('')+'END:VCALENDAR\r\n';
-   const link=make('a'),url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));
-   link.href=url;link.download='ZonaOK-'+group.kind+'-'+group.days[0]+'.ics';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   const data=groupCalendarData(group.rows);if(!data)return;
+   if(!root.ZonaOKCalendarExport)throw Error('Actualitza ZonaOK per exportar el calendari.');
+   void root.ZonaOKCalendarExport.export(data,'ZonaOK-'+group.kind+'-'+group.days[0]+'.ics',{notify:message=>{if(homeStatus)homeStatus.textContent=message;}});
  }catch(e){if(homeStatus)homeStatus.textContent=e.message||'No s’ha pogut preparar el calendari.';}
 }
 function drawHomeGroup(group,expanded,onToggle){
@@ -2061,7 +2064,8 @@ function drawHomeGroup(group,expanded,onToggle){
  const count=make('strong','zok-group-count',campus?group.rows.length+' de '+group.total+' sessions':confirmed+(confirmed===1?' partit':' partits')+(group.possible?' · '+group.possible+' possibles ?':''));
  if(!campus&&group.possible)count.setAttribute('aria-label',confirmed+' partits confirmats, '+group.possible+' partits possibles');
  footer.append(count);
- const calendar=button('▦','zok-group-calendar');calendar.title='Calendari de la setmana';calendar.setAttribute('aria-label',calendar.title);
+ const calendar=button('','zok-group-calendar');calendar.title='Afegeix les cites de la setmana al calendari';calendar.setAttribute('aria-label',calendar.title);
+ calendar.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>';
  calendar.disabled=!group.rows.some(r=>(r.kind==='training'||!provisionalBracket(r))&&(r.time||r.allDay));calendar.onclick=e=>{e.stopPropagation();downloadGroupCalendar(group);};footer.append(calendar);
  if(campus){const more=button('⋯','zok-group-more');more.title='Edita el campus';more.setAttribute('aria-label',more.title);more.onclick=e=>{e.stopPropagation();void eventMenu('training',first);};footer.append(more);}
  card.append(head,middle,dates);
