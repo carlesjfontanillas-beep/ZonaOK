@@ -9,7 +9,8 @@
   const migrationOnly = sourceScript.hasAttribute('data-zok-migration-only');
   const OLD_SITE = 'https://carlesjfontanillas-beep.github.io/ZonaOK/';
   const NEW_SITE = 'https://zonaok.github.io/';
-  const MIGRATION_KEY = 'ZONAOK_DOMAIN_NOTICE_20261229_DISMISSED';
+  // The earlier X closed permanently; require a fresh, explicit opt-out.
+  const MIGRATION_KEY = 'ZONAOK_DOMAIN_NOTICE_20261229_OPT_OUT';
   // This notice is only for the old site, including its installed PWA.
   // Never show it in a nested match/editor frame or on the new domain.
   const oldSite = base.href === OLD_SITE && window.top === window;
@@ -157,6 +158,10 @@
       #zok-promo-dialog.zp-migration a.zp-dismiss{color:#061d33;text-decoration:none}
       #zok-promo-dialog.zp-migration .zp-status:empty{display:none}
       #zok-promo-dialog.zp-migration .zp-dismiss{margin:7px 0 4px}
+      #zok-promo-dialog .zp-migration-choice{display:flex;align-items:center;gap:7px;margin:8px 0 4px;text-align:left}
+      #zok-promo-dialog .zp-migration-choice label{display:flex;align-items:center;gap:9px;min-width:0;flex:1;min-height:44px;font-size:14px;line-height:1.2;color:#fff;cursor:pointer}
+      #zok-promo-dialog .zp-migration-choice input{appearance:auto;-webkit-appearance:checkbox;accent-color:#ffd000;width:23px;height:23px;flex:none;margin:0;cursor:pointer}
+      #zok-promo-dialog .zp-migration-accept{min-height:44px;flex:none;padding:7px 12px;border:1px solid #c5a35b;border-radius:10px;background:#214d6d;color:#ffd54a;font-size:14px;font-weight:800}
       #zok-promo-dialog .zp-heart svg{width:54px;height:54px}
       #zok-promo-dialog .zp-milestone{font-size:64px;color:#ffd54a;font-weight:950;line-height:1}
       #zok-promo-dialog .zp-milestone small{display:block;color:#fff;font-size:14px}
@@ -192,9 +197,11 @@
       const b=element('button',label); b.type='button'; b.className=cls;
       b.addEventListener('click',handler); return b;
     };
-    const close=button('×','zp-close',()=>{if(migration&&!preview)dismissMigration();dialog.close();});
-    close.setAttribute('aria-label',migration?'Tanca i no tornis a mostrar l’avís':'Tanca el missatge');
-    if(migration)close.title='No tornis a mostrar l’avís';
+    let migrationOptOut=null;
+    const finishMigration=()=>{if(migration&&!preview&&migrationOptOut?.checked)dismissMigration();dialog.close();};
+    const close=button('×','zp-close',finishMigration);
+    close.setAttribute('aria-label',migration?'Tanca l’avís':'Tanca el missatge');
+    if(migration)close.title='Tanca l’avís';
     const brand=element('div','Zona'); brand.className='zp-brand'; brand.append(element('span','OK'));
     const strap=element('div','El teu hoquei'); strap.className='zp-strap';
     dialog.append(close,brand,strap);
@@ -248,6 +255,12 @@
       address.append(field,copy);content.append(label,address,status);
       const link=element('a','Obre la nova ZonaOK ↗');link.className='zp-dismiss';link.href=NEW_SITE;
       link.target='_blank';link.rel='noopener noreferrer';content.append(link);
+      const choice=element('div');choice.className='zp-migration-choice';
+      const optLabel=element('label');
+      migrationOptOut=element('input');migrationOptOut.type='checkbox';migrationOptOut.id='zp-migration-opt-out';migrationOptOut.checked=false;
+      optLabel.htmlFor=migrationOptOut.id;
+      optLabel.append(migrationOptOut,element('span','No tornar a mostrar aquest avís'));
+      choice.append(optLabel,button('D’acord','zp-migration-accept',finishMigration));content.append(choice);
     }
     if(c.kind==='welcome'||migration){
       const steps=element('div');
@@ -461,10 +474,19 @@
     const elapsed = hiddenAt === null ? 0 : Date.now() - hiddenAt;
     hiddenAt = null;
     if (initialPending) { initial(); return; }
-    if (previewOpening === null && elapsed >= returnAfter && (!migrationOnly||pendingMigration())) void opening();
+    if (previewOpening !== null) return;
+    // Show the migration reminder again on a return to the browser or PWA,
+    // even if the usual campaign cooldown has not elapsed.
+    if (pendingMigration() && !document.querySelector('#zok-promo-dialog')) { void opening(elapsed >= returnAfter); return; }
+    if (elapsed >= returnAfter && !migrationOnly) void opening();
   });
   window.addEventListener('pagehide', () => { hiddenAt = null; });
-  window.addEventListener('pageshow', event => { if (event.persisted) hiddenAt = null; });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      hiddenAt = null;
+      if (previewOpening === null && pendingMigration() && !document.querySelector('#zok-promo-dialog')) void opening(false);
+    }
+  });
   if(!migrationOnly){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindManualHelp,{once:true});else bindManualHelp();}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initial, {once:true});
   else initial();
