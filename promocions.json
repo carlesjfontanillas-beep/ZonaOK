@@ -124,5 +124,29 @@
       "buttonUrl": "jugadors.html"
     }
   ],
-  "welcomeFirstOpen": true
+  "welcomeFirstOpen": true,
+  "migrationNotice": {
+    "enabled": true,
+    "id": "canvi-domini-20261229",
+    "kind": "migration",
+    "title": "ZonaOK canvia d’adreça!",
+    "message": "Aviat passarem de la web antiga a la nova. Ja pots entrar-hi i instal·lar ZonaOK de nou al teu mòbil.",
+    "steps": [
+      {
+        "icon": "phone",
+        "title": "Instal·la la nova app",
+        "message": "iPhone: obre la nova adreça amb Safari → Compartir → Afegir a la pantalla d’inici. Android: Chrome → menú ⋮ → Instal·la l’aplicació o Afegeix a la pantalla d’inici."
+      },
+      {
+        "icon": "star",
+        "title": "Conserva els teus favorits",
+        "message": "A l’app antiga: Preferències → Connectar dispositius. Crea el perfil si cal i prem Vincula un altre dispositiu. Enganxa el codi temporal a Connectar dispositius de l’app nova."
+      },
+      {
+        "icon": "layers",
+        "title": "Comprova la nova ZonaOK",
+        "message": "Comprova favorits, fotos i esdeveniments privats. Activa les notificacions a la nova app si les vols. No eliminis l’antiga fins que tot estigui bé."
+      }
+    ]
+  }
 }

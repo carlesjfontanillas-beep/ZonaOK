@@ -4,7 +4,28 @@
   if (window.ZonaOKPromocions) return;
   window.ZonaOKPromocions = true;
   const KEY = 'ZONAOK_PROMOCIONS_V1';
-  const base = new URL('./', document.currentScript.src);
+  const sourceScript = document.currentScript;
+  const base = new URL('./', sourceScript.src);
+  const migrationOnly = sourceScript.hasAttribute('data-zok-migration-only');
+  const OLD_SITE = 'https://carlesjfontanillas-beep.github.io/ZonaOK/';
+  const NEW_SITE = 'https://zonaok.github.io/';
+  const MIGRATION_KEY = 'ZONAOK_DOMAIN_NOTICE_20261229_DISMISSED';
+  // This notice is only for the old site, including its installed PWA.
+  // Never show it in a nested match/editor frame or on the new domain.
+  const oldSite = base.href === OLD_SITE && window.top === window;
+  let migrationDismissed = false;
+  function pendingMigration(){
+    if(!oldSite || migrationDismissed)return false;
+    try{if(localStorage.getItem(MIGRATION_KEY)==='1')return false;}catch{}
+    try{if(sessionStorage.getItem(MIGRATION_KEY)==='1')return false;}catch{}
+    return true;
+  }
+  function dismissMigration(){
+    migrationDismissed=true;
+    try{localStorage.setItem(MIGRATION_KEY,'1');}catch{
+      try{sessionStorage.setItem(MIGRATION_KEY,'1');}catch{}
+    }
+  }
   const WELCOME_KEY = 'ZONAOK_WELCOME_MODE_V1:';
   // Browser and installed app may share storage or have separate storage.
   // Keep the welcome flag per presentation mode; do not touch prior campaigns.
@@ -88,6 +109,8 @@
     if(continuing)dialog.replaceChildren();
     dialog.id = 'zok-promo-dialog';
     dialog.classList.toggle('zp-welcome',c.kind==='welcome');
+    const migration=c.kind==='migration';
+    dialog.classList.toggle('zp-migration',migration);
     dialog.classList.toggle('zp-gallery',!!gallery);
     dialog.setAttribute('aria-labelledby','zok-promo-title');
     dialog.setAttribute('aria-describedby','zok-promo-message');
@@ -118,6 +141,22 @@
       #zok-promo-dialog .zp-status{font-size:14px;min-height:18px;margin:5px 0;color:#d4e5f3}
       #zok-promo-dialog .zp-dismiss{display:block;width:100%;min-height:46px;background:#ffd000;color:#061d33;border:0;border-radius:99px;padding:11px 15px;font-weight:900;font-size:16px;margin-top:12px}
        #zok-promo-dialog .zp-no-help{display:block;width:100%;margin-top:12px;padding:8px;background:transparent;border:0;color:#b4d2e8;font-size:14px;text-decoration:underline}
+      #zok-promo-dialog .zp-migration-address{display:flex;align-items:center;gap:7px;margin:6px 0 7px}
+      #zok-promo-dialog .zp-migration-address input{flex:1;min-width:0;width:100%;height:44px;background:#102e47;color:#fff;border:1px solid #7295b0;border-radius:10px;padding:8px;font:inherit;font-size:16px;user-select:text}
+      #zok-promo-dialog .zp-migration-copy{display:grid;place-items:center;flex:none;width:44px;height:44px;background:#214d6d;border:1px solid #c5a35b;border-radius:10px;color:#ffd54a;padding:0}
+      #zok-promo-dialog .zp-migration-copy svg{width:23px;height:23px}
+      #zok-promo-dialog.zp-migration{padding:10px 15px 15px}
+      #zok-promo-dialog.zp-migration h2{font-size:clamp(22px,6.6vw,29px);margin:7px 0}
+      #zok-promo-dialog.zp-migration .zp-strap{margin-bottom:6px}
+      #zok-promo-dialog.zp-migration .zp-underline{margin-bottom:9px}
+      #zok-promo-dialog.zp-migration .zp-step{gap:9px;padding:8px 0;align-items:flex-start}
+      #zok-promo-dialog.zp-migration .zp-step svg{width:26px;height:26px}
+      #zok-promo-dialog.zp-migration .zp-step strong{font-size:20px!important}
+      #zok-promo-dialog.zp-migration .zp-old-url{overflow-wrap:anywhere;user-select:text;color:#c5d8e6;font-size:14px}
+      #zok-promo-dialog.zp-migration .zp-migration-label{font-size:14px;color:#ffd54a;font-weight:800;text-align:left;display:block}
+      #zok-promo-dialog.zp-migration a.zp-dismiss{color:#061d33;text-decoration:none}
+      #zok-promo-dialog.zp-migration .zp-status:empty{display:none}
+      #zok-promo-dialog.zp-migration .zp-dismiss{margin:7px 0 4px}
       #zok-promo-dialog .zp-heart svg{width:54px;height:54px}
       #zok-promo-dialog .zp-milestone{font-size:64px;color:#ffd54a;font-weight:950;line-height:1}
       #zok-promo-dialog .zp-milestone small{display:block;color:#fff;font-size:14px}
@@ -153,8 +192,9 @@
       const b=element('button',label); b.type='button'; b.className=cls;
       b.addEventListener('click',handler); return b;
     };
-    const close=button('×','zp-close',()=>dialog.close());
-    close.setAttribute('aria-label','Tanca el missatge');
+    const close=button('×','zp-close',()=>{if(migration&&!preview)dismissMigration();dialog.close();});
+    close.setAttribute('aria-label',migration?'Tanca i no tornis a mostrar l’avís':'Tanca el missatge');
+    if(migration)close.title='No tornis a mostrar l’avís';
     const brand=element('div','Zona'); brand.className='zp-brand'; brand.append(element('span','OK'));
     const strap=element('div','El teu hoquei'); strap.className='zp-strap';
     dialog.append(close,brand,strap);
@@ -163,7 +203,7 @@
       content.className='zp-gallery-slide';content.setAttribute('role','group');content.setAttribute('aria-label','Ajuda '+(gallery.index+1)+' de '+gallery.campaigns.length);
       dialog.append(galleryToolbar(gallery,button),content);
     }
-    if(preview){const mark=element('div','PREVISUALITZACIÓ · '+c.opening+'a obertura');mark.className='zp-preview';content.append(mark);}
+    if(preview){const mark=element('div',migration?'PREVISUALITZACIÓ':'PREVISUALITZACIÓ · '+c.opening+'a obertura');mark.className='zp-preview';content.append(mark);}
     if(c.kind==='support' && c.opening===100){
       const milestone=element('div','100');milestone.className='zp-milestone';milestone.append(element('small','obertures'));content.append(milestone);
     }else if(c.kind==='support' && c.opening===50){
@@ -195,7 +235,21 @@
     content.append(message);
     const imgUrl=safeUrl(c.image,true);
     if(imgUrl){const img=element('img');img.src=imgUrl;img.alt=text(c.imageAlt);img.style.cssText='max-width:100%;max-height:180px;object-fit:contain';img.addEventListener('error',()=>img.remove(),{once:true});content.append(img);}
-    if(c.kind==='welcome'){
+    if(migration){
+      const old=element('p','Adreça antiga: '+OLD_SITE);old.className='zp-old-url';content.append(old);
+      const label=element('label','NOVA ADREÇA');label.className='zp-migration-label';label.htmlFor='zp-migration-url';
+      const address=element('div');address.className='zp-migration-address';
+      const field=element('input');field.id='zp-migration-url';field.type='text';field.readOnly=true;field.value=NEW_SITE;field.spellcheck=false;field.setAttribute('aria-label','Nova adreça de ZonaOK');
+      const status=element('p');status.className='zp-status';status.setAttribute('role','status');
+      const copy=button('','zp-migration-copy',async()=>{
+        try{await navigator.clipboard.writeText(NEW_SITE);status.textContent='Enllaç copiat!';}
+        catch{field.focus();field.select();field.setSelectionRange(0,field.value.length);status.textContent='Selecciona i copia l’adreça.';}
+      });copy.append(icon('copy'));copy.setAttribute('aria-label','Copia la nova adreça');copy.title='Copia l’enllaç';
+      address.append(field,copy);content.append(label,address,status);
+      const link=element('a','Obre la nova ZonaOK ↗');link.className='zp-dismiss';link.href=NEW_SITE;
+      link.target='_blank';link.rel='noopener noreferrer';content.append(link);
+    }
+    if(c.kind==='welcome'||migration){
       const steps=element('div');
       for(const step of Array.isArray(c.steps)?c.steps:[]){
         const row=element('div');row.className='zp-step';
@@ -234,13 +288,13 @@
       content.append(status);
     }
     if(c.kind==='help'){const tip=element('div');tip.className='zp-heart';tip.append(icon(c.icon||'star'));title.before(tip);}
-    const url=safeUrl(c.buttonUrl);
+    const url=migration?'':safeUrl(c.buttonUrl);
     if(url&&text(c.buttonText)){const link=element('a',text(c.buttonText));link.className='zp-link';link.href=url;const internal=new URL(url).origin===base.origin&&new URL(url).pathname.startsWith(base.pathname);
       link.target=firstMode||(gallery&&internal)?'_self':'_blank';link.rel='noopener noreferrer';
       if(firstMode&&(new URL(url).pathname===location.pathname||(window.ZonaOKRoutes?.page&&new URL(url).pathname.split('/').pop()===window.ZonaOKRoutes.page)))link.addEventListener('click',e=>{e.preventDefault();dialog.close();});
       if(gallery&&internal)link.addEventListener('click',e=>{if(new URL(url).href===location.href)e.preventDefault();dialog.close();});
       content.append(link);}
-    content.append(button(text(c.dismissText)||'Tancar','zp-dismiss',()=>dialog.close()));
+    if(!migration)content.append(button(text(c.dismissText)||'Tancar','zp-dismiss',()=>dialog.close()));
     if(c.kind==='help'&&!gallery){const skip=button('No vull veure més consells d’ajuda','zp-no-help',()=>{if(!preview){const current=read();if(!save({...current,hideHelp:true}))return;}dialog.close();});content.append(skip);}
     if(continuing){
       dialog.scrollTop=0;title.focus({preventScroll:true});
@@ -257,7 +311,7 @@
     document.head.append(style);document.body.append(dialog);
     try{dialog.showModal();}catch{dialog.remove();style.remove();return false;}
     if(gallery){gallery.dialog=dialog;gallery.style=style;gallery.opener.setAttribute('aria-expanded','true');attachGalleryGestures(gallery);}
-    if(!preview&&!gallery){
+    if(!preview&&!gallery&&!migration){
       if(firstMode){
         try{localStorage.setItem(WELCOME_KEY+firstMode,'1');if(localStorage.getItem(WELCOME_KEY+firstMode)!=='1')throw Error('storage');}
         catch{dialog.close();return false;}
@@ -354,6 +408,10 @@
       const cfg = await response.json();
       if (cfg?.schema !== 1 || !Array.isArray(cfg.campaigns)) return;
       if (previewOpening !== null) {
+        if(previewOpening==='migracio'&&oldSite&&cfg.migrationNotice?.enabled===true){
+          show(cfg.migrationNotice,null,true);return;
+        }
+        if(migrationOnly)return;
         const c = cfg.campaigns.find(c => String(c.opening) === previewOpening) ||
           (previewOpening==='3'&&cfg.welcomeFirstOpen===true?cfg.campaigns.find(c=>c.id==='benvinguda-1'):null);
         if(c) show(c,null,true);
@@ -361,6 +419,11 @@
       }
       if (Number.isFinite(cfg.returnAfterSeconds) && cfg.returnAfterSeconds >= 10)
         returnAfter = cfg.returnAfterSeconds * 1000;
+      // Migration has its own dismissal key and is independent of paused promotions.
+      if(pendingMigration()&&cfg.migrationNotice?.enabled===true&&cfg.migrationNotice.kind==='migration'){
+        if(show(cfg.migrationNotice,null))return;
+      }
+      if(migrationOnly)return;
       // This separately controlled welcome is safe even if an old cached
       // script still reads cfg.enabled=false. The eight other pop-ups stay paused.
       if(cfg.welcomeFirstOpen===true){
@@ -389,7 +452,8 @@
     const auto=externalEntry();
     // Inici can redirect first-timers to Favorits on the same origin; the
     // welcome must be eligible there as well, but not the old campaigns.
-    if (previewOpening !== null || auto || pendingWelcome()) void opening(auto);
+    if(migrationOnly){if(pendingMigration() || (oldSite&&previewOpening==='migracio'))void opening(false);return;}
+    if (previewOpening !== null || auto || pendingWelcome() || pendingMigration()) void opening(auto);
   }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
@@ -397,11 +461,11 @@
     const elapsed = hiddenAt === null ? 0 : Date.now() - hiddenAt;
     hiddenAt = null;
     if (initialPending) { initial(); return; }
-    if (previewOpening === null && elapsed >= returnAfter) void opening();
+    if (previewOpening === null && elapsed >= returnAfter && (!migrationOnly||pendingMigration())) void opening();
   });
   window.addEventListener('pagehide', () => { hiddenAt = null; });
   window.addEventListener('pageshow', event => { if (event.persisted) hiddenAt = null; });
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindManualHelp,{once:true});else bindManualHelp();
+  if(!migrationOnly){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindManualHelp,{once:true});else bindManualHelp();}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initial, {once:true});
   else initial();
 })();
