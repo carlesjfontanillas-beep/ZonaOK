@@ -3,7 +3,7 @@
 'use strict';
 const KEY='ZONAOK_AMISTOSOS_V1', SCHEMA='zonaok-amistosos-v1', MAX=500, MODE={HC:'cat',HE:'esp',WS:'ws'};
 const TRAIN_KEY='ZONAOK_ENTRENAMENTS_V1', TRAIN_SCHEMA='zonaok-entrenaments-v1', TRAIN_PUBLIC='zonaok-entrenaments-publics.json';
-const TRAIN_TYPES=['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Altres entrenaments'];
+const TRAIN_TYPES=['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Campus','Altres entrenaments'];
 // Keep the stored identifiers so existing public and private entries retain their identity.
 const TRAIN_LABELS={'Selecció catalana':'FECAPA - Selecció Catalana','Selecció espanyola':'RFEP - Selecció Espanyola','Selecció territorial':'FECAPA - Selecció territorial'};
 const trainingLabel=type=>Object.hasOwn(TRAIN_LABELS,type)?TRAIN_LABELS[type]:type;
@@ -62,7 +62,7 @@ function chosenTrainingCategory(ids,selection,record,imported,isPublic){
  if(chosen.length>100)throw Error('La selecció és massa llarga. Treu alguna categoria.');
  return chosen;
 }
-const officialTrainingLabel=r=>trainingOfficialMeta(r)?.area||trainingLabel(r.type);
+const officialTrainingLabel=r=>r?.type==='Campus'?r.campusName:trainingOfficialMeta(r)?.area||trainingLabel(r.type);
 const trainingTypeChoices=()=>TRAIN_TYPES.map(id=>({id,label:trainingLabel(id)}));
 // A whole training type remains a wildcard, including newly published categories.
 const TRAIN_CATEGORY_RULES=[
@@ -123,7 +123,7 @@ function validSide(side){
 const teamKey=t=>[t.scope,norm(t.category),norm(t.name)].join('|');
 const fixtureKey=r=>[teamKey(r.home),teamKey(r.away),r.date,r.time,norm(r.category)].join('|');
 const ENTRY_COLORS={default:'Per defecte',blue:'Blau cel',green:'Verd',purple:'Lila',rose:'Rosa',amber:'Ambre',slate:'Gris'};
-const FRIENDLY_DEFAULT_COLOR='#444444';
+const FRIENDLY_DEFAULT_COLOR='#444444', CAMPUS_DEFAULT_COLOR='#ede1fc';
 const TOURNAMENT_COLOR='#e5b34d',OK3X3_COLOR='#f39142';
 const TOURNAMENT_HORTA='vi-nadal-horta-2027';
 const OK3X3_PROGRAM_ID='copa-ok-3x3-2027';
@@ -532,7 +532,7 @@ async function confirmTournamentPublicScore(fetcher,expected,url=friendlyWriteUr
  return sameFriendlyFixture(real,expected)&&sameFriendlyScore(real,expected);
 }
 
-const entryColor=(row)=>row.cardColor&&row.cardColor!=='default'?row.cardColor:row.kind==='training'?'default':isOK3X3(row)?OK3X3_COLOR:row.tournament?TOURNAMENT_COLOR:FRIENDLY_DEFAULT_COLOR;
+const entryColor=(row)=>row.cardColor&&row.cardColor!=='default'?row.cardColor:row.type==='Campus'?CAMPUS_DEFAULT_COLOR:row.kind==='training'?'default':isOK3X3(row)?OK3X3_COLOR:row.tournament?TOURNAMENT_COLOR:FRIENDLY_DEFAULT_COLOR;
 const ENTRY_COLOR_HEX=/^#[0-9a-f]{6}$/i;
 // Public card colours come from the tournament record, with no device override.
 const tournamentColorKey=(id,categoryId='',fixtureId='',team='')=>JSON.stringify([id,categoryId,fixtureId,team?teamAlias(team):'']);
@@ -715,9 +715,13 @@ function publicationMatch(row,includeDetail){
  return value;
 }
 function cleanTraining(r){
- const id=r?.id,type=r?.type,venue=text(r?.venue,160),category=text(r?.category,100),allDay=r?.allDay===true;
+ const id=r?.id,type=r?.campusId&&r?.type==='Altres entrenaments'?'Campus':r?.type,venue=text(r?.venue,160),category=text(r?.category,100),allDay=r?.allDay===true;
  if(typeof id!=='string'||!/^[a-zA-Z0-9-]{12,60}$/.test(id)||!TRAIN_TYPES.includes(type)||!norm(venue)||!isDay(r.date)||(allDay?r.time!=='':!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)))throw Error('Tria un tipus, una data, una hora i una pista vàlids.');
- return {id,type,date:r.date,time:r.time,venue,category,...(allDay?{allDay:true}:{}),...entryDetails(r)};
+ const campus=type==='Campus';
+ const campusName=campus?text(r.campusName,100):'';
+ if(campus&&(!/^campus-[a-f0-9-]{36}$/.test(r.campusId||'')||!norm(campusName)||/[<>\p{Cc}\p{Cf}]/u.test(campusName)||allDay||id===r.campusId))throw Error('Indica el nom, la data i l’hora del campus.');
+ if(!campus&&(r.campusId!==undefined||r.campusName!==undefined))throw Error('El campus no és vàlid.');
+ return {id,type,date:r.date,time:r.time,venue,category,...(allDay?{allDay:true}:{}),...entryDetails(r),...(campus?{campusId:r.campusId,campusName}: {})};
 }
 function decodeTraining(raw){
  const packet=JSON.parse(raw);
@@ -725,8 +729,12 @@ function decodeTraining(raw){
  const rows=packet.rows.map(cleanTraining);if(new Set(rows.map(r=>r.id)).size!==rows.length)throw Error('Hi ha entrenaments duplicats.');
  return rows;
 }
+const trainingWire=r=>{const row=cleanTraining(r);return row.type==='Campus'?{...row,type:'Altres entrenaments'}:row;};
 const encodeTraining=rows=>JSON.stringify({schema:TRAIN_SCHEMA,rows:rows.map(cleanTraining)});
-const trainingKey=r=>[r.type,r.date,r.time,norm(r.venue),norm(r.category)].join('|');
+const trainingKey=r=>[r.type,r.date,r.time,norm(r.venue),norm(r.category),...(r.type==='Campus'?[r.campusId]:[])].join('|');
+const trainingPictureId=row=>row?.type==='Campus'&&row.campusId&&!row.invitation?row.campusId:row.id;
+function campusMembers(row,rows){return rows.filter(r=>r.type==='Campus'&&r.campusId===row.campusId).sort((a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time));}
+function validateCampusRows(rows,campusId){if(!rows.length||rows.length>60)throw Error('Tria entre 1 i 60 sessions.');const clean=rows.map(cleanTraining);if(clean.some(r=>r.type!=='Campus'||r.campusId!==campusId)||new Set(clean.map(r=>r.id)).size!==clean.length||new Set(clean.map(r=>r.date+'T'+r.time)).size!==clean.length)throw Error('No hi pot haver dues sessions del mateix campus a la mateixa hora.');return clean;}
 const trainingWriteUrl='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/trainings';
 const trainingWriteKey='zonaok.training.publisher.v1';
 const TRAINING_NOTE_PREFIX='zonaok.training.personal-note.v1:';
@@ -820,10 +828,10 @@ async function readPublicTrainingPhoto(id){
 function sharedTrainingPicture(row){
  // Only followed public records already rendered in the agenda are queried.
  if(row.visibility!=='public'||row.invitation)return Promise.resolve(null);
- const previous=publicTrainingPhotos.get(row.id),now=Date.now();
+ const id=trainingPictureId(row),previous=publicTrainingPhotos.get(id),now=Date.now();
  if(previous&&previous.until>now)return previous.promise;
- const current={until:now+30000,promise:readPublicTrainingPhoto(row.id).catch(()=>null)};
- publicTrainingPhotos.set(row.id,current);
+ const current={until:now+30000,promise:readPublicTrainingPhoto(id).catch(()=>null)};
+ publicTrainingPhotos.set(id,current);
  if(publicTrainingPhotos.size>500)publicTrainingPhotos.delete(publicTrainingPhotos.keys().next().value);
  return current.promise;
 }
@@ -911,6 +919,20 @@ async function savePublicTraining(fetcher,key,row){
  return confirmed;
 }
 
+async function savePublicCampus(fetcher,key,campusId,previous,rows){
+ if(!trainingKeyPattern.test(key||''))throw Error('Aquest dispositiu encara no té activada la publicació d’entrenaments.');
+ const expected=rows.length?validateCampusRows(rows,campusId):[];
+ const availability=await fetcher(trainingWriteUrl,{credentials:'omit',cache:'no-store',redirect:'error'});
+ if(!availability.ok||(await availability.json()).capabilities?.campus!==true)throw Error('La publicació de campus encara no està disponible. Les dades no s’han publicat.');
+ const res=await fetcher(trainingWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action:'campus',campusId,previous:previous.map(trainingWire),rows:expected.map(trainingWire)})});
+ if(res.status===401||res.status===403)throw Error('El permís per publicar aquest campus no és vàlid.');
+ if(res.status===409)throw Error('El campus ha canviat o ja hi ha una sessió duplicada. Torna a obrir l’editor.');
+ if(!res.ok)throw Error('No s’ha confirmat la publicació del campus. El formulari continua obert.');
+ const p=await res.json(),confirmed=(p?.rows||[]).map(cleanTraining);
+ const sort=r=>[...r].sort((a,b)=>a.id.localeCompare(b.id));
+ if(p?.action!=='campus'||p.confirmed!==true||p.campusId!==campusId||JSON.stringify(sort(confirmed))!==JSON.stringify(sort(expected)))throw Error('El servidor no ha confirmat totes les sessions.');
+ return confirmed;
+}
 function withoutDuplicates(shared,local,key){
  const ids=new Set(shared.map(r=>r.id)),keys=new Set(shared.map(key));
  return [...shared,...local.filter(r=>!ids.has(r.id)&&!keys.has(key(r)))];
@@ -995,7 +1017,7 @@ function entryCalendar(r,kind,now=new Date()){
  const label=kind==='training'?'entrenament':'amistos';
  const pending=kind==='training'&&r.visibility==='public'&&row.allDay&&publicTrainingMetadata.get(row.id)?.timePending===true;
  const category=kind==='training'?(trainingOfficialMeta(r)?.categoryLabel||row.category):row.category;
- const title=kind==='training'?'Entrenament · '+officialTrainingLabel(r)+(pending?' · Hora pendent':''):'Amistós · '+row.home.name+' – '+row.away.name;
+ const title=kind==='training'?(row.type==='Campus'?'Campus · ':'Entrenament · ')+officialTrainingLabel(r)+(pending?' · Hora pendent':''):(r.tournament?'Torneig · ':'Amistós · ')+row.home.name+' – '+row.away.name;
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Agenda//CA','CALSCALE:GREGORIAN','BEGIN:VEVENT',
   'UID:zonaok-'+label+'-'+row.id+'@zonaok.local','DTSTAMP:'+compact(now),start,...(end?[end]:[]),'SUMMARY:'+esc(title),
   'LOCATION:'+esc(row.venue),...(pending?['STATUS:TENTATIVE','TRANSP:TRANSPARENT']:[]),...(category?['DESCRIPTION:'+esc('Categoria: '+category+(pending?' · Hora pendent de confirmar':''))]:[]),'END:VEVENT','END:VCALENDAR'];
@@ -1129,7 +1151,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanPrivateTrainingPicture,samePrivateTrainingPicture,trainingCategorySelection,chosenTrainingCategory,canonicalTrainingCategory,trainingFavoriteTypes,trainingCategoryChoices,trainingCategories,trainingTerritoryChoices,trainingTerritory,trainingIsFollowed,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,trainingPictureId,campusMembers,validateCampusRows,trainingWire,savePublicCampus,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
@@ -1823,7 +1845,7 @@ function drawTraining(r,home=false,directory=false){
  const meta=trainingOfficialMeta(r), categoryLabel=meta?.categoryLabel||r.category, minutes=officialTrainingDuration(r), eventName=officialTrainingLabel(r);
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
  card.dataset.zokPlanning=JSON.stringify({id:'training:'+r.id,date:r.date,time:r.time,title:eventName,category:categoryLabel,venue:r.venue,duration:minutes,kind:'training'});
- const top=make('div','zok-training-top'),badge=make('strong','zok-training-badge','Entrenament'),scope=make('small','zok-training-scope',shared?'Públic':'Privat');
+ const top=make('div','zok-training-top'),badge=make('strong','zok-training-badge',r.type==='Campus'?'Campus':'Entrenament'),scope=make('small','zok-training-scope',shared?'Públic':'Privat');
  const day=new Date(r.date+'T12:00:00Z'),hour=r.allDay?(meta?.timePending?'Hora pendent':'Tot el dia'):r.time+' h',time=make('time','',longDate.format(day)+' · '+hour);
  if(home){
   card.classList.add('zok-training-home');
@@ -1851,7 +1873,7 @@ function drawTraining(r,home=false,directory=false){
     logo.style.objectFit='contain';logo.style.width='100%';logo.style.height='100%';
     logo.addEventListener('load',()=>{if(card.isConnected&&!icon.classList.contains('zok-training-has-photo')){icon.removeAttribute('aria-hidden');icon.classList.add('zok-training-has-photo');icon.replaceChildren(logo)}},{once:true});
   }
-  Promise.all([sharedTrainingPicture(r),loadTrainingPicture(r.id).catch(()=>null)]).then(([packet,local])=>{
+  Promise.all([sharedTrainingPicture(r),loadTrainingPicture(trainingPictureId(r)).catch(()=>null)]).then(([packet,local])=>{
     const picture=localFormPicture(packet?.photo)||local;
     if(!picture||!card.isConnected)return;
     const img=make('img','zok-training-picture');img.alt='Foto de l’entrenament';img.decoding='async';img.src=picture.value;
@@ -1885,6 +1907,119 @@ function drawTraining(r,home=false,directory=false){
  card.append(actions);return card;
 }
 const homeCardRenderState=new WeakMap();
+const homeGroupState=new WeakMap();
+const campusGroupKey=r=>r?.kind==='training'&&r.type==='Campus'&&r.campusId?'campus:'+(r.visibility==='public'?'public':'private')+':'+r.campusId:'';
+// Group only the already-filtered weekly entries. No name-based guesses,
+// no new fixtures, and no blending of private and public sessions.
+function homeEntryGroups(rows,{allTrainings=rows,selected={}}={}){
+ const byId=new Map(),sequence=[];
+ for(const row of rows){
+   const key=campusGroupKey(row)||(row.tournament?.id&&row.tournament.name?'tournament:'+row.tournament.id:'');
+   if(!key){sequence.push({row});continue;}
+   if(!byId.has(key)){const group={key,kind:key.startsWith('campus:')?'campus':'tournament',rows:[]};byId.set(key,group);sequence.push(group);}
+   byId.get(key).rows.push(row);
+ }
+ const dateOrder=(a,b)=>(a.date+'T'+(a.time||'99:99')).localeCompare(b.date+'T'+(b.time||'99:99'));
+ for(const group of byId.values()){
+   group.rows.sort(dateOrder);
+   const first=group.rows[0];
+   group.days=[...new Set(group.rows.map(r=>r.date))];
+   group.name=group.kind==='campus'?first.campusName||'Campus':first.tournament.name;
+   group.id=group.key+':'+group.days[0]; // the selected week's own summary
+   group.total=group.kind==='campus'?Math.max(group.rows.length,new Set(allTrainings.filter(r=>campusGroupKey(r)===group.key).map(r=>r.id)).size):group.rows.length;
+   group.possible=group.kind==='tournament'?group.rows.filter(provisionalBracket).length:0;
+   group.categories=[...new Set(group.rows.map(r=>r.category).filter(Boolean))].map(category=>{
+     if(group.kind!=='tournament')return category;
+     const ids=new Set(group.rows.filter(r=>r.category===category).map(r=>r.tournament.categoryId));
+     const names=[...new Set((Array.isArray(selected.programs)?selected.programs:[]).filter(p=>p.programId===first.tournament.id&&ids.has(p.categoryId)&&p.teamName).map(p=>p.teamName))];
+     return [category,...names].join(' · ');
+   });
+ }
+ return sequence;
+}
+function groupPlanningRow(row){
+ if(row.kind==='training')return {id:'training:'+row.id,date:row.date,time:row.time,title:row.campusName||officialTrainingLabel(row),category:trainingOfficialMeta(row)?.categoryLabel||row.category,venue:row.venue,duration:officialTrainingDuration(row),kind:'training'};
+ // A possible bracket slot remains visible, but is not a confirmed itinerary stop.
+ if(provisionalBracket(row))return null;
+ return {id:'friendly:'+row.id,date:row.date,time:row.time,title:row.home.name+' – '+row.away.name,category:row.category,venue:row.venue,duration:row.durationMinutes,kind:'friendly'};
+}
+function groupDateLabel(days){
+ const fmt=new Intl.DateTimeFormat('ca-ES',{month:'short',timeZone:'UTC'}),months=new Map();
+ for(const d of days){const key=d.slice(0,7);if(!months.has(key))months.set(key,{month:fmt.format(new Date(d+'T12:00:00Z')),days:[]});months.get(key).days.push(Number(d.slice(-2)));}
+ return [...months.values()].map(m=>m.days.join(', ')+' '+m.month).join(' · ');
+}
+function groupTimeLabel(rows){
+ if(!rows.length||rows.some(r=>r.allDay||!r.time||!r.durationMinutes))return '';
+ const distinct=new Set(rows.map(r=>r.time+'|'+r.durationMinutes));
+ if(distinct.size!==1)return 'Horaris diversos';
+ const r=rows[0],parts=r.time.split(':').map(Number),end=parts[0]*60+parts[1]+r.durationMinutes;
+ return r.time+'–'+String(Math.floor(end/60)%24).padStart(2,'0')+':'+String(end%60).padStart(2,'0')+(end>=1440?' (+1 dia)':'')+' h';
+}
+function groupCardColor(group){
+ const first=group.rows[0];
+ if(group.kind==='campus')return first.cardColor&&first.cardColor!=='default'?first.cardColor:'purple';
+ return first.tournament.cardColors?.[tournamentColorKey(first.tournament.id)]||(isOK3X3(first)?OK3X3_COLOR:TOURNAMENT_COLOR);
+}
+function downloadGroupCalendar(group){
+ const entries=group.rows.filter(r=>r.kind==='training'||!provisionalBracket(r)).filter(r=>r.time||r.allDay);
+ try{
+   const events=entries.map(r=>entryCalendar(r,r.kind==='training'?'training':'friendly').split('BEGIN:VEVENT\r\n')[1]?.split('END:VCALENDAR')[0]).filter(Boolean);
+   if(!events.length)return;
+   const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Agenda//CA','CALSCALE:GREGORIAN',''].join('\r\n')+events.join('')+'END:VCALENDAR\r\n';
+   const link=make('a'),url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));
+   link.href=url;link.download='ZonaOK-'+group.kind+'-'+group.days[0]+'.ics';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(e){if(homeStatus)homeStatus.textContent=e.message||'No s’ha pogut preparar el calendari.';}
+}
+function drawHomeGroup(group,expanded,onToggle){
+ const first=group.rows[0],campus=group.kind==='campus',card=make('article','zok-home-group-card zok-home-group-'+group.kind);
+ const chosen=groupCardColor(group),hex=ENTRY_PRESETS[chosen]||chosen;
+ if(ENTRY_COLOR_HEX.test(hex)){const tones=cardTones(hex);card.style.setProperty('--zok-group-bg',ENTRY_PRESETS[chosen]||tones.light);card.style.setProperty('--zok-group-accent',tones.dark);}
+ card.dataset.friendlyId='summary:'+group.id;card.dataset.zokAgendaTime=first.date+'T'+(first.time||'99:99');
+ card.dataset.zokGroup=group.kind;card.dataset.zokGroupCount=String(group.rows.length);
+ // Planning must see individual real events even when the summary is folded.
+ card.dataset.zokPlanningList=JSON.stringify(group.rows.map(groupPlanningRow).filter(Boolean));
+ const head=make('div','zok-group-heading'),badge=campus?make('span','zok-group-badge','Campus'):button(entryType(first)+' ›','zok-group-badge zok-group-open-tournament');
+ if(!campus){badge.title='Obrir el torneig';badge.setAttribute('aria-label','Obrir '+group.name);badge.onclick=e=>{e.stopPropagation();openTournamentPanel(false,badge,first.tournament);};}
+ const privacy=make('span','zok-group-privacy',first.visibility==='public'?'Públic':'Privat');
+ const toggle=button(expanded?'−':'+','zok-group-toggle');toggle.setAttribute('aria-expanded',String(expanded));
+ toggle.setAttribute('aria-label',(expanded?'Plega ':'Desplega ')+group.name);toggle.title=toggle.getAttribute('aria-label');
+ toggle.onclick=e=>{e.stopPropagation();onToggle();};
+ head.append(badge,privacy,toggle);
+ const middle=make('div','zok-group-main'),titles=make('div','zok-group-titles');
+ titles.append(make('strong','zok-group-title',group.name.toLocaleUpperCase('ca')));
+ const details=group.categories.filter(Boolean).join(' / ');
+ if(details)titles.append(make('span','zok-group-categories',details.toLocaleUpperCase('ca')));
+ if(campus){
+   const picture=make('span','zok-group-picture');
+   picture.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';
+   const pictureId=typeof trainingPictureId==='function'?trainingPictureId(first):first.id;
+   Promise.all([sharedTrainingPicture(first),loadTrainingPicture(pictureId).catch(()=>null)]).then(([packet,local])=>{
+     const photo=localFormPicture(packet?.photo)||local;
+     if(!photo||!card.isConnected)return;
+     const img=make('img');img.src=photo.value;img.alt='Foto del campus';img.decoding='async';
+     const open=button('','zok-group-photo-button');open.setAttribute('aria-label','Amplia la foto del campus');open.append(img);
+     open.onclick=e=>{e.stopPropagation();trainingPhotoViewerStyle();openTrainingPicture(photo,open);};picture.replaceChildren(open);
+   }).catch(()=>{});
+   middle.append(picture);
+ }
+ middle.append(titles);
+ const dates=make('div','zok-group-dates',groupDateLabel(group.days));
+ const time=campus?groupTimeLabel(group.rows):'';
+ if(time)dates.append(make('span','zok-group-time',time));
+ const footer=make('div','zok-group-footer'),confirmed=group.rows.length-group.possible;
+ const count=make('strong','zok-group-count',campus?group.rows.length+' de '+group.total+' sessions':confirmed+(confirmed===1?' partit':' partits')+(group.possible?' · '+group.possible+' possibles ?':''));
+ if(!campus&&group.possible)count.setAttribute('aria-label',confirmed+' partits confirmats, '+group.possible+' partits possibles');
+ footer.append(count);
+ const calendar=button('▦','zok-group-calendar');calendar.title='Calendari de la setmana';calendar.setAttribute('aria-label',calendar.title);
+ calendar.disabled=!group.rows.some(r=>(r.kind==='training'||!provisionalBracket(r))&&(r.time||r.allDay));calendar.onclick=e=>{e.stopPropagation();downloadGroupCalendar(group);};footer.append(calendar);
+ if(campus){const more=button('⋯','zok-group-more');more.title='Edita el campus';more.setAttribute('aria-label',more.title);more.onclick=e=>{e.stopPropagation();void eventMenu('training',first);};footer.append(more);}
+ card.append(head,middle,dates);
+ const venues=[...new Set(group.rows.map(r=>r.venue).filter(Boolean))];
+ if(venues.length)card.append(make('small','zok-group-venue','📍 '+(venues.length===1?(root.ZonaOKVenueLabel?.(venues[0])||venues[0]):'Diverses pistes')));
+ card.append(footer);
+ return card;
+}
+
 let homePaintPreferences='';
 function homeCardFallback(row){
  const card=make('article','match zok-home-official zok-friendly-card');
@@ -1903,16 +2038,43 @@ function homeCardFallback(row){
  if(!provisionalBracket(row))card.append(friendlyActions(row));
  return card;
 }
-function integrateHome(host,rows,counter,render=drawCard){
+function integrateHome(host,rows,counter,render=drawCard,context={}){
  const old=[...host.children],previous=new Map(old.filter(n=>n.dataset.friendlyId).map(n=>[n.dataset.friendlyId,n]));
  const official=old.filter(n=>n.dataset.zokAgendaTime&&!n.dataset.friendlyId);
  const notices=old.filter(n=>!n.dataset.zokAgendaTime&&!n.dataset.friendlyId&&!n.dataset.friendlyDay);
- const cards=[];
- for(const row of rows){
+ const cards=[],groups=homeEntryGroups(rows,context);
+ let stateForHost=homeGroupState.get(host);
+ const groupScope=context.weekStart||rows[0]?.date||'';
+ if(!stateForHost||stateForHost.scope!==groupScope){stateForHost={scope:groupScope,expanded:new Set()};homeGroupState.set(host,stateForHost);}
+ const visibleKeys=new Set(groups.filter(g=>g.rows).map(g=>g.id));
+ for(const k of stateForHost.expanded)if(!visibleKeys.has(k))stateForHost.expanded.delete(k);
+ const visible=[];
+ for(const unit of groups){
+   if(unit.row){visible.push(unit.row);continue;}
+   const group=unit,expanded=stateForHost.expanded.has(group.id),first=group.rows[0],id='summary:'+group.id;
+   const signature=JSON.stringify([group,expanded,homePaintPreferences]);
+   const prev=previous.get(id),state=prev&&homeCardRenderState.get(prev);
+   const pictureId=group.kind==='campus'?(typeof trainingPictureId==='function'?trainingPictureId(first):first.id):null;
+   const localPhoto=pictureId?trainingPictures.get(pictureId):null,sharedPhoto=pictureId?publicTrainingPhotos.get(pictureId):null;
+   let summary;
+   try{
+     if(state?.signature===signature&&state.localPhoto===localPhoto&&state.sharedPhoto===sharedPhoto&&(!sharedPhoto||sharedPhoto.until>Date.now()))summary=prev;
+     else{
+       summary=drawHomeGroup(group,expanded,()=>{
+         if(stateForHost.expanded.has(group.id))stateForHost.expanded.delete(group.id);else stateForHost.expanded.add(group.id);
+         integrateHome(host,rows,counter,render,context);
+       });
+       homeCardRenderState.set(summary,{signature,localPhoto:pictureId?trainingPictures.get(pictureId):null,sharedPhoto:pictureId?publicTrainingPhotos.get(pictureId):null});
+     }
+     cards.push(summary);
+     if(expanded)visible.push(...group.rows);
+   }catch(error){console.warn('ZonaOK: targeta agrupada simplificada',error?.name||'Error');visible.push(...group.rows);}
+ }
+ for(const row of visible){
    const key=row.date+'T'+row.time;
    const prior=previous.get(row.id),state=prior&&homeCardRenderState.get(prior);
-   const training=row.kind==='training',localPhoto=training?trainingPictures.get(row.id):null;
-   const sharedPhoto=training?publicTrainingPhotos.get(row.id):null;
+   const training=row.kind==='training',pictureId=training&&typeof trainingPictureId==='function'?trainingPictureId(row):row.id,localPhoto=training?trainingPictures.get(pictureId):null;
+   const sharedPhoto=training?publicTrainingPhotos.get(pictureId):null;
    const signature=JSON.stringify([row,homePaintPreferences,training?deviceTrainingNote(row.id):'',training?trainingOfficialMeta(row):null]);
    let card;
    if(state?.signature===signature&&(!training||state.localPhoto===localPhoto&&state.sharedPhoto===sharedPhoto&&
@@ -1924,8 +2086,8 @@ function integrateHome(host,rows,counter,render=drawCard){
      try{
        card=applyEntryColor(training?drawTraining(row,true):render(row),row);
        try{if(training)root.ZonaOKHomeEntryButtons?.(card);else styleHomeFriendly(card,row);}catch{/* Base card remains usable. */}
-       homeCardRenderState.set(card,{signature,localPhoto:training?trainingPictures.get(row.id):null,
-         sharedPhoto:training?publicTrainingPhotos.get(row.id):null});
+       homeCardRenderState.set(card,{signature,localPhoto:training?trainingPictures.get(pictureId):null,
+         sharedPhoto:training?publicTrainingPhotos.get(pictureId):null});
      }catch(error){
        console.warn('ZonaOK: targeta d’agenda simplificada',error?.name||'Error');
        card=homeCardFallback(row);
@@ -1933,7 +2095,7 @@ function integrateHome(host,rows,counter,render=drawCard){
    }
    card.dataset.friendlyId=row.id;card.dataset.zokAgendaTime=key;cards.push(card);
  }
- const chronological=[...official,...cards].sort((a,b)=>a.dataset.zokAgendaTime.localeCompare(b.dataset.zokAgendaTime));
+ const chronological=[...official,...cards].sort((a,b)=>a.dataset.zokAgendaTime.localeCompare(b.dataset.zokAgendaTime)||Number(Boolean(b.dataset.zokGroup))-Number(Boolean(a.dataset.zokGroup)));
  const next=[...notices,...chronological];
  for(const node of notices)if(Object.hasOwn(node.dataset,'zokNoOfficialMatches'))node.hidden=cards.length>0;
  // Identical refreshes do not detach images, interrupt scroll snapping or
@@ -1943,7 +2105,7 @@ function integrateHome(host,rows,counter,render=drawCard){
    host.replaceChildren(...next);
  }
  host.classList.toggle('zok-friendly-present',cards.length>0);
- if(counter){const total=official.length+rows.filter(r=>r.kind!=='training').length;counter.textContent=total+(total===1?' partit':' partits');}
+ if(counter){const total=context.trainingView?rows.length:official.length+rows.filter(r=>r.kind!=='training').length;counter.textContent=total+(context.trainingView?(total===1?' entrenament':' entrenaments'):(total===1?' partit':' partits'));}
 }
 function integrate(host,rows,descending=false,counter=null,season=null,officialCount=null,render=drawCard,pageWindow=null){
  if(!host)return;
@@ -2154,7 +2316,7 @@ function paint(){
  const trainingView=root.ZonaOKTrainingFavoriteFilter?.()||'';
  homePaintPreferences=JSON.stringify([selected.clubs,selected.teams,selected.categories,selected.competitions,selected.programs,selected.clubColors,selected.teamColors,selected.clubLogoUrls,selected.teamLogoUrls,[...selected.rosterFavorites],editorState.role,[...editorState.training],[...editorState.friendly]]);
  const visibleHome=(trainingView?weekTrainings.filter(r=>trainingView==='all'||r.type===trainingView):[...homeRows,...weekTrainings]).filter(r=>r.date>=w.start&&r.date<=w.end).sort(order);
- integrate(homeHost,visibleHome,false,homeCount);
+ if(homeHost)integrateHome(homeHost,visibleHome,homeCount,drawCard,{allTrainings:weekTrainings,selected,weekStart:w.start,trainingView});
  if(trainingView&&homeCount)homeCount.textContent=visibleHome.length+(visibleHome.length===1?' entrenament':' entrenaments');
  if(resultsView?.host?.isConnected&&!resultsView.host.closest('[hidden]')){
    const {host,period,missing,club,category,renderCard,matches}=resultsView,clubKey=norm(club),catKey=norm(category);
@@ -2279,7 +2441,12 @@ function activateTournamentView(view,chrome){
    subViews.push(d);parent.inert=true;parent.classList.add('zok-tournament-covered');
    d.classList.add('zok-tournament-in-app-view','zok-tournament-subview');
    measure();d.show();
-   d.addEventListener('close',()=>{
+   // A reusable native options dialog may be closed then immediately opened
+   // as this in-app subview. Safari dispatches the previous close later.
+   // Ignore that stale event rather than exposing the covered directory.
+   const onClose=()=>{
+     if(d.open)return;
+     d.removeEventListener('close',onClose);
      d.classList.remove('zok-tournament-in-app-view','zok-tournament-subview');
      for(const picker of d.querySelectorAll('.zok-entry-search[open]'))picker.close();
      const index=subViews.indexOf(d);
@@ -2288,7 +2455,8 @@ function activateTournamentView(view,chrome){
      if(closed||topView()!==parent)return;
      parent.inert=false;parent.classList.remove('zok-tournament-covered');
      if(parent.open&&focus?.isConnected)focus.focus({preventScroll:true});
-   },{once:true});
+   };
+   d.addEventListener('close',onClose);
  };
  const watcher=new ResizeObserver(measure);watcher.observe(mast);watcher.observe(nav);
  const navigate=e=>{
@@ -2578,14 +2746,14 @@ function colorField(record,kind){
  const wrap=make('div','zok-friendly-color'),label=make('span','','Color de fons'),
    picker=make('input','zok-favorite-color zok-entry-color-picker'),reset=button('Per defecte','zok-entry-reset-color');
  picker.type='color';picker.setAttribute('aria-label','Color de fons');picker.title='Color de fons';
- const base=kind==='training'?'#d0f0e9':record?.tournament?TOURNAMENT_COLOR:FRIENDLY_DEFAULT_COLOR;
+ let base=kind==='training'?(record?.type==='Campus'?CAMPUS_DEFAULT_COLOR:'#d0f0e9'):record?.tournament?TOURNAMENT_COLOR:FRIENDLY_DEFAULT_COLOR;
  let value=record?.cardColor||'default';
  const refresh=()=>{picker.value=ENTRY_COLOR_HEX.test(value)?value:ENTRY_PRESETS[value]||base;reset.disabled=value==='default';};
  picker.addEventListener('input',()=>{value=picker.value;reset.disabled=false;});
  picker.addEventListener('change',()=>{value=picker.value;reset.disabled=false;});
  reset.onclick=()=>{value='default';refresh();};refresh();
  const inner=make('div','zok-entry-color-line');inner.append(picker,reset);wrap.append(label,inner);
- return {wrap,get value(){return value;}};
+ return {wrap,get value(){return value;},setBase(next){base=next;refresh();}};
 }
 function venueChoices(items,id,old){return known(items,id,old,{venue:old});}
 function simple(label,options,value,required=true){
@@ -3359,8 +3527,32 @@ async function openEditor(record=null,draft=false,duplicate=false,prepareOnly=fa
    d.replaceChildren(titleBar(title),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’ha pogut obrir el catàleg.';}
 }
-async function openTraining(record=null,duplicate=false){
- const title=duplicate?'Duplica l’entrenament':record?'Edita l’entrenament':'Afegeix un entrenament';
+function campusSessionEditor(initial,first,disabled=false){
+ const box=make('section','zok-campus-sessions'),heading=make('strong','','Sessions del campus'),list=make('div'),add=button('+ Afegeix un dia','zok-training-choice');
+ box.style.cssText='display:grid;gap:7px;min-width:0';heading.style.cssText='font-size:16px;color:#fbc252';list.style.cssText='display:grid;gap:7px;min-width:0';
+ const sessions=[];
+ const append=(row)=>{
+  const item=make('div','zok-campus-session'),sessionId=row?.id||root.crypto.randomUUID(),controls=dateTimeFields(row,'training'),remove=button('×');
+  item.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:7px;align-items:end;border:1px solid #668da9;border-radius:8px;padding:7px;min-width:0';
+  controls.line.style.setProperty('grid-template-columns','minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr)','important');
+  controls.line.style.setProperty('gap','5px','important');
+  for(const field of controls.line.querySelectorAll('input,select')){field.style.setProperty('min-width','0','important');field.style.setProperty('width','100%','important');}
+  // Campus date/time controls remain editable independently, unlike shared fields.
+  remove.setAttribute('aria-label','Elimina aquest dia');remove.style.cssText='height:36px;width:36px;min-width:36px;padding:0;font-size:23px';
+  const descriptor={id:sessionId,controls,item,remove};
+  remove.onclick=()=>{if(sessions.length<=1)return;const pos=sessions.indexOf(descriptor);sessions.splice(pos,1);item.remove();sync();};
+  item.append(controls.line,remove);list.append(item);sessions.push(descriptor);sync();
+ };
+ const sync=()=>{add.disabled=sessions.length>=60;for(const s of sessions)s.remove.disabled=sessions.length<=1;};
+ const values=()=>sessions.map(({id,controls})=>({id,date:controls.date.value,time:controls.time.value,durationMinutes:controls.duration.value?Number(controls.duration.value):null}));
+ add.onclick=()=>{if(sessions.length>=60)return;const last=values().at(-1)||first();append({...last,id:null,date:isDay(last.date)?dayShift(last.date,1):localNow().slice(0,10)});};
+ for(const row of initial)append(row);
+ if(!initial.length)append(first());
+ box.append(heading,list,add);
+ return {box,values,add,list,append,ensure:()=>{if(!sessions.length)append(first());}};
+}
+async function openTraining(record=null,duplicate=false,oneDay=false){
+ const title=record?.type==='Campus'?(duplicate?'Duplica el campus':oneDay?'Edita la sessió':'Edita el campus'):duplicate?'Duplica l’entrenament':record?'Edita l’entrenament':'Afegeix un entrenament';
  const token=++openingId,d=ensureDialog('training',true), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
  const trainingTitle=()=>titleBar(title);
  d.replaceChildren(trainingTitle(),status);showEventDialog(d);d.scrollTop=0;syncEntryViewport();
@@ -3368,6 +3560,10 @@ async function openTraining(record=null,duplicate=false){
    if(root.indexedDB)await refreshPrivateRecords();
    const c=await choices();if(token!==openingId||!d.open)return;
    const shared=!duplicate&&record?.visibility==='public';
+   const existingCampus=record?.type==='Campus'&&!duplicate;
+   const sourceRows=existingCampus?(shared?publicTrainings:readTrainings().rows):[];
+   const existingMembers=existingCampus?campusMembers(record,sourceRows):[];
+   if(existingCampus&&(!existingMembers.length||existingMembers.some(r=>shared&&!canManage(r,'training'))))throw Error('No es pot editar el campus complet. Torna a obrir l’entrenament.');
    if(shared&&!canManage(record,'training'))throw Error('Només el creador o l’administrador pot editar un entrenament públic.');
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
@@ -3403,9 +3599,9 @@ async function openTraining(record=null,duplicate=false){
    photoField.append(placeholder);
    if(root.ZonaOKPhotoEditor&&root.indexedDB){
      try{
-       oldPicture=!duplicate&&record?await loadTrainingPicture(record.id):null;
+       oldPicture=!duplicate&&record?await loadTrainingPicture(trainingPictureId(record)):null;
        if(shared){
-         try{photoPacket=await readPublicTrainingPhoto(record.id);rememberPublicTrainingPhoto(photoPacket);}
+         try{photoPacket=await readPublicTrainingPhoto(trainingPictureId(record));rememberPublicTrainingPhoto(photoPacket);}
          catch{photoUnavailable=uploadedTrainings.some(r=>r.id===record.id);}
        }
        if(token!==openingId||!d.open)return;
@@ -3449,6 +3645,48 @@ async function openTraining(record=null,duplicate=false){
    const category=trainingMultiPicker('Categories (opcional)',categorySelection.options,categorySelection.selected);
    for(const choice of [venue,category])choice.box.querySelector('.zok-training-label')?.remove();
    const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record,'training');
+   const nameLabel=make('label','zok-friendly-field','Nom del campus'),campusName=make('input');
+   campusName.type='text';campusName.maxLength=100;campusName.placeholder='Nom del campus';campusName.value=record?.campusName||'';nameLabel.append(campusName);
+   const fromMain=()=>({date:date.value,time:time.value,durationMinutes:duration.value&&duration.value!=='legacy'&&duration.value!=='official75'?Number(duration.value):null});
+   const campusSessions=campusSessionEditor(existingCampus&&!oneDay?existingMembers:record&&!duplicate&&!shared?[record]:record?.type==='Campus'&&duplicate?[{...record,id:null}]:[],fromMain);
+   // An existing private entry may become the first campus session. Others
+   // are incorporated only when individually selected by the user.
+   const importExisting=button('Incorpora un entrenament existent','zok-training-choice');
+   const importedPrivate=new Map(record&&!duplicate&&!shared&&!existingCampus?[[record.id,cleanTraining(record)]]:[]);
+   importExisting.onclick=()=>{
+     const state=readTrainings(),chosen=new Set(campusSessions.values().map(r=>r.id));
+     const venueValue=venue.by.get(venue.value)?.venue;
+     const options=state.rows.filter(r=>r.type!=='Campus'&&!chosen.has(r.id)&&norm(r.venue)===norm(venueValue)).sort(order);
+     const pane=make('dialog','zok-friendly-dialog zok-entry-search');
+     pane.setAttribute('aria-label','Incorpora sessions existents');pane.append(titleBar('Entrenaments existents',()=>pane.close()));
+     if(!options.length)pane.append(make('p','zok-friendly-status','No hi ha altres entrenaments privats amb aquesta pista.'));
+     for(const r of options){
+       const add=button(longDate.format(new Date(r.date+'T12:00:00Z'))+' · '+r.time+' · '+trainingLabel(r.type),'zok-training-choice');
+       add.onclick=()=>{if(campusSessions.values().length>=60)return;importedPrivate.set(r.id,cleanTraining(r));campusSessions.append(r);pane.close();};pane.append(add);
+     }
+     d.append(pane);for(const node of d.children)if(node!==pane)node.inert=true;pane.show();
+     pane.addEventListener('close',()=>{pane.remove();for(const node of d.children)node.inert=false;},{once:true});
+   };
+   campusSessions.box.append(importExisting);
+   if(existingCampus){type.box.querySelector('button').disabled=true;}
+   
+   const sharedCampusControls=[nameLabel,photoField,venue.box,category.box,color.wrap];
+   const setControlDisabled=(node,disabled)=>{for(const child of node.querySelectorAll('button,input,select,textarea'))child.disabled=disabled;};
+   const activeCampus=()=>type.value==='Campus';
+   const updateCampusUI=()=>{
+     const active=activeCampus(),full=active&&!oneDay;
+     const h=d.querySelector('.zok-friendly-title-bar h2');if(h&&!record)h.textContent=active?'Afegeix un campus':title;
+
+     nameLabel.hidden=!active;nameLabel.style.display=active?'':'none';campusName.required=active&&!oneDay;
+     campusSessions.box.hidden=!full;campusSessions.box.style.display=full?'grid':'none';importExisting.hidden=!full||shared||visibility.isPublic;importExisting.style.display=importExisting.hidden?'none':'';
+     for(const item of campusSessions.list.querySelectorAll('input,select'))item.disabled=!full;
+     clockLine.hidden=full;clockLine.style.display=full?'none':'';for(const item of clockLine.querySelectorAll('input,select'))item.disabled=full;
+     if(!full)duration.dispatchEvent(new Event('change'));
+     color.setBase(active?CAMPUS_DEFAULT_COLOR:'#d0f0e9');
+     if(oneDay&&active)for(const node of sharedCampusControls)setControlDisabled(node,true);
+   };
+   type.onPick=()=>{refreshLogo();updateCampusUI();};
+   let campusId=existingCampus?record.campusId:'campus-'+root.crypto.randomUUID();
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
    const photoPublishWrap=make('label','zok-training-photo-publish');
@@ -3465,21 +3703,30 @@ async function openTraining(record=null,duplicate=false){
      if(help){help.hidden=!isPublic||!photoUnavailable;help.textContent=help.hidden?'':'No es pot comprovar ara la foto pública. Torna a obrir l’editor per publicar-la.';}
      photoPublishWrap.title='Si marques aquesta opció, els canvis a la foto seran visibles per a tothom, també si la treus.';
    };
-   const visibility=visibilityField(record?.visibility==='public',isPublic=>{status.textContent='';syncPhotoVisibility(isPublic);});
+   const visibility=visibilityField(record?.visibility==='public',isPublic=>{status.textContent='';syncPhotoVisibility(isPublic);if(importExisting.isConnected){importExisting.hidden=isPublic||shared;importExisting.style.display=importExisting.hidden?'none':'';}});
    photoPublish.addEventListener('change',()=>syncPhotoVisibility(visibility.isPublic));
    let draftId=duplicate?null:record?.id;
    if(record&&!duplicate){
-     actions.append(duplicateAction(()=>openTraining(record,true),save));
+     if(existingCampus){
+       const scopeEdit=button(oneDay?'Edita tot el campus':'Edita només aquest dia','zok-friendly-primary');
+       scopeEdit.onclick=()=>void openTraining(record,false,!oneDay);actions.append(scopeEdit);
+     }else actions.append(duplicateAction(()=>openTraining(record,true),save));
      const del=button('Elimina');del.onclick=async()=>{
        const publicNow=shared||publishedDuringSave;
-       if(save.disabled||!root.confirm(publicNow?'Vols eliminar aquest entrenament de l’agenda de tothom?':'Vols eliminar aquest entrenament privat?'))return;
+       if(save.disabled||!root.confirm(existingCampus&&!oneDay?(publicNow?'Vols eliminar tot el campus de l’agenda de tothom?':'Vols eliminar tot el campus privat?'):(publicNow?'Vols eliminar aquest entrenament de l’agenda de tothom?':'Vols eliminar aquest entrenament privat?')))return;
        del.disabled=save.disabled=true;
        try{
-         if(publicNow)await removeSharedTrainingOrMatch('training',record.id);
-         const state=readTrainings();if(!state.error)await writeTrainings(state.rows.filter(r=>r.id!==record.id),state.raw);else if(!publicNow)throw Error(state.error);
-         const removedNote=persistNote(record.id,'');
+         const removing=existingCampus&&!oneDay?existingMembers:[record];
+         const removeIds=new Set(removing.map(r=>r.id)),remaining=existingCampus?existingMembers.filter(r=>!removeIds.has(r.id)):[];
+         if(publicNow&&existingCampus){
+           await savePublicCampus(root.fetch.bind(root),rememberedPublisher(),campusId,existingMembers,remaining);
+           trainingRevision++;for(const id of removeIds){removedTraining.add(id);editorState.training.delete(id);}
+           uploadedTrainings=uploadedTrainings.filter(r=>!removeIds.has(r.id));publicTrainings=publicTrainings.filter(r=>!removeIds.has(r.id));
+         }else if(publicNow)await removeSharedTrainingOrMatch('training',record.id);
+         const state=readTrainings();if(!state.error)await writeTrainings(state.rows.filter(r=>!removeIds.has(r.id)),state.raw);else if(!publicNow)throw Error(state.error);
+         const removedNote=removing.map(r=>persistNote(r.id,'')).every(Boolean);
          let removedPhoto=true;
-         if(root.indexedDB)try{await storeTrainingPicture(record.id,null);}catch{removedPhoto=false;}
+         if(root.indexedDB&&(!existingCampus||!remaining.length))try{await storeTrainingPicture(trainingPictureId(record),null);}catch{removedPhoto=false;}
          paint();
          if(homeStatus)homeStatus.textContent=removedNote&&removedPhoto?'Entrenament eliminat.':'Entrenament eliminat. No s’han pogut netejar tots els annexos del dispositiu.';if(token===openingId&&d.open)d.close();
        }catch(error){status.textContent=error.message||'No s’ha pogut eliminar.';}
@@ -3501,13 +3748,15 @@ async function openTraining(record=null,duplicate=false){
    photoClockDetails.append(clockLine,photoPublishWrap);
    if(photoHelp){photoHelp.style.cssText='color:#c3d9eb;font-size:12px;line-height:1.3';photoClockDetails.append(photoHelp);}
    photoClock.append(photoField,photoClockDetails);
-   fields.append(type.box,noteField,photoClock,venue.box,category.box);
+   fields.append(type.box,nameLabel,noteField,photoClock,campusSessions.box,venue.box,category.box);
    if(imported?.source){
      const source=make('a','zok-training-editor-source','Circular original');source.href=imported.source;source.target='_blank';source.rel='noopener noreferrer';
      source.style.cssText='display:block;color:#fbc252;font-size:14px;text-align:right;padding:0 7px;text-decoration:none';fields.append(source);
    }
    fields.append(color.wrap,visibility.box);
    dock.append(status,actions);form.append(fields,dock);
+   updateCampusUI();
+   if(oneDay&&existingCampus){visibility.box.hidden=true;visibility.box.style.display='none';for(const input of visibility.box.querySelectorAll('input'))input.disabled=true;}
    form.onsubmit=async(event)=>{
      event.preventDefault();
      if(save.disabled)return;
@@ -3517,6 +3766,43 @@ async function openTraining(record=null,duplicate=false){
      try{
        const state=readTrainings();if(state.error)throw Error(state.error);
        const savedCategory=chosenTrainingCategory(category.values,categorySelection,record,imported,visibility.isPublic);
+       if(activeCampus()){
+         if(record&&!existingCampus&&!duplicate&&shared)throw Error('Crea un campus nou per conservar l’entrenament públic original.');
+         if((shared||publishedDuringSave)&&!visibility.isPublic)throw Error('Un campus públic no es pot convertir en privat des d’aquí.');
+         const build=day=>cleanTraining({...day,type:'Campus',campusId,campusName:campusName.value,venue:venue.by.get(venue.value)?.venue,category:savedCategory,cardColor:color.value});
+         const next=oneDay?existingMembers.map(r=>r.id===record.id?cleanTraining({...r,...fromMain()}):cleanTraining(r)):campusSessions.values().map(build);
+         const rows=validateCampusRows(next,campusId),oldIds=new Set(existingMembers.map(r=>r.id)),newIds=new Set(rows.map(r=>r.id));
+         const converted=new Set([...importedPrivate.keys()].filter(id=>newIds.has(id)));
+         if(converted.size&&visibility.isPublic)throw Error('Les sessions privades incorporades han de continuar privades. Crea un campus públic nou si cal.');
+         for(const id of converted)if(JSON.stringify(state.rows.find(r=>r.id===id))!==JSON.stringify(importedPrivate.get(id)))throw Error('Una sessió incorporada ha canviat. Torna a obrir l’editor.');
+         if([...state.rows,...publicTrainings].some(r=>!oldIds.has(r.id)&&r.type==='Campus'&&r.campusId===campusId))throw Error('El campus ha canviat. Torna a obrir l’editor.');
+         if(existingCampus&&!shared&&JSON.stringify(campusMembers(record,state.rows))!==JSON.stringify(existingMembers))throw Error('El campus s’ha modificat en un altre dispositiu. Torna a obrir l’editor.');
+         if(visibility.isPublic){
+           status.textContent='Publicant totes les sessions del campus…';
+           const key=rememberedPublisher(),wantsPhoto=!oneDay&&photoEditor&&photoPublish.checked&&!photoPublish.disabled;
+           const photo=wantsPhoto?await normalizeSharedTrainingPhoto(photoValue,photoState):null;
+           const saved=await savePublicCampus(root.fetch.bind(root),key,campusId,shared?existingMembers:[],rows);
+           publishedDuringSave=true;trainingRevision++;
+           for(const r of saved){editorState.training.add(r.id);removedTraining.delete(r.id);}
+           for(const id of oldIds)if(!newIds.has(id)){removedTraining.add(id);editorState.training.delete(id);}
+           uploadedTrainings=[...uploadedTrainings.filter(r=>r.campusId!==campusId),...saved.map(r=>({...r,visibility:'public'}))];
+           publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
+           const current=readTrainings();if(!current.error)await writeTrainings(current.rows.filter(r=>r.campusId!==campusId),current.raw);
+           if(wantsPhoto){
+             try{
+               if(!photoPacket){photoPacket=await readPublicTrainingPhoto(campusId);if(photoPacket.revision!==0)throw Error('La foto pública ha canviat. Torna a obrir l’editor.');}
+               if(!publicPhotoEqual(photoPacket.photo,photo))photoPacket=await publishTrainingPhoto(campusId,photoPacket.revision,photo,key);
+             }catch(error){paint();status.textContent='Campus publicat; foto no confirmada. '+error.message+' Torna a obrir l’editor.';return;}
+           }
+         }else await writeTrainings([...state.rows.filter(r=>r.campusId!==campusId&&!converted.has(r.id)),...rows],state.raw);
+         if(!oneDay&&photoEditor&&(!sameFormPicture(photoValue,photoState,initialPicture)||!existingCampus&&photoValue))await storeTrainingPicture(campusId,photoValue?{value:photoValue,state:photoState??null}:null);
+         for(const id of oldIds)if(!newIds.has(id))persistNote(id,'');
+         if(record&&newIds.has(record.id))persistNote(record.id,noteInput.value);
+         else if(!record&&rows.length)persistNote(rows[0].id,noteInput.value);
+         paint();if(homeStatus)homeStatus.textContent=visibility.isPublic?'Campus publicat.':'Campus privat desat.';
+         if(token===openingId&&d.open)d.close();
+         return;
+       }
        // The 75-minute federation duration is inherited from its public
        // source; unchanged saves omit this server field instead of rounding.
        const inheritedDuration=duration.value==='official75';
@@ -3635,12 +3921,32 @@ function renderTrainingDirectory(force=false){
  list.replaceChildren();
  function cards(rows,host,key){
    const cap=state.limits[key]||40;
-   for(const r of rows.slice(0,cap)){
+   const groups=[],campuses=new Map();
+   for(const r of rows){
+     if(r.type==='Campus'&&r.campusId&&!r.invitation){
+       const groupKey=(r.visibility==='public'?'public:':'private:')+r.campusId;
+       if(!campuses.has(groupKey)){const group=[];campuses.set(groupKey,group);groups.push(group);}
+       campuses.get(groupKey).push(r);
+     }else groups.push([r]);
+   }
+   const render=r=>{
      const card=applyEntryColor(drawTraining(r,false,true),r);
      if(key==='novel'){card.classList.add('zok-directory-new');card.querySelector('.zok-training-top').prepend(make('span','zok-directory-new-label','Nou'));if(pending.has(r.id))seen.push(r.id);}
-     host.append(card);
+     return card;
+   };
+   for(const group of groups.slice(0,cap)){
+     const r=group[0];
+     if(r.type!=='Campus'||r.invitation){host.append(render(r));continue;}
+     const details=make('details','zok-directory-campus'),summary=make('summary'),label=make('strong','',r.campusName),subtitle=make('span','','CAMPUS · '+group.length+(group.length===1?' sessió':' sessions'));
+     const days=group.map(x=>x.date).sort(), dateLabel=make('span','',shortDay.format(new Date(days[0]+'T12:00:00Z'))+(days.at(-1)!==days[0]?' – '+shortDay.format(new Date(days.at(-1)+'T12:00:00Z')):''));
+     details.style.cssText='border:1px solid #8195b9;border-radius:12px;padding:7px;min-width:0';summary.style.cssText='display:grid;grid-template-columns:1fr max-content;gap:7px;font-size:14px;cursor:pointer;min-height:44px;align-items:center;color:#142d44;border-radius:8px;padding:7px;list-style:none';
+     const base=entryColor(r),bg=ENTRY_COLOR_HEX.test(base)?base:ENTRY_PRESETS[base]||CAMPUS_DEFAULT_COLOR;
+     summary.style.background=cardTones(bg).light;label.style.cssText='font-size:18px;font-weight:800;grid-column:1';subtitle.style.cssText='grid-column:1';dateLabel.style.cssText='grid-column:2;grid-row:2;font-weight:700';
+     const plus=make('span','','+');plus.style.cssText='grid-column:2;grid-row:1;text-align:right;font-size:24px;font-weight:800';details.addEventListener('toggle',()=>{plus.textContent=details.open?'−':'+';if(details.open&&!body.childElementCount)for(const member of group)body.append(render(member));});
+     summary.append(label,plus,subtitle,dateLabel);const body=make('div');body.style.cssText='display:grid;gap:7px;margin-top:7px';details.append(summary,body);host.append(details);
+     if(key==='novel')for(const member of group)if(pending.has(member.id))seen.push(member.id);
    }
-   if(rows.length>cap){const more=button('Més entrenaments ('+(rows.length-cap)+')','zok-directory-more');more.onclick=()=>{state.limits[key]=cap+40;renderTrainingDirectory(true)};host.append(more);}
+   if(groups.length>cap){const more=button('Més entrenaments ('+(groups.length-cap)+')','zok-directory-more');more.onclick=()=>{state.limits[key]=cap+40;renderTrainingDirectory(true)};host.append(more);}
  }
  function section(rows,label,key){
    if(!rows.length)return;

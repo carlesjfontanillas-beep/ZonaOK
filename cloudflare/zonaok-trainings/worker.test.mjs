@@ -146,3 +146,27 @@ test('public match detail round-trips anonymously, rejects private fields, and a
  assert.equal((await match({...record,detail:{...detail,revision:3,stats:{homeKeepers:[{playerId:'4321',goals:2}]}}})).status,422);
  assert.equal((await match({...record,time:'21:00',detail:{...detail,revision:3}})).status,409,'do not silently move a recorded fixture');
 });
+test('campus atomic create, edit, ownership, stale lease, deletion and old reader compatibility',async()=>{
+ const env=setup(),creator=(await (await post(env,{action:'invite'})).json()).token,other=(await (await post(env,{action:'invite'})).json()).token;
+ const campusId='campus-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+ const rows=['2026-12-28','2026-12-29','2027-01-04'].map((date,i)=>({...row,id:'synthetic-campus-day-'+i,type:'Altres entrenaments',campusId,campusName:'Campus sintètic',date,time:'08:45',durationMinutes:540,cardColor:'default'}));
+ const mutate=(previous,rows,key=creator)=>post(env,{action:'campus',campusId,previous,rows},key);
+ const read=async()=>await (await get(env)).json();
+ assert.equal((await mutate([],rows)).status,200);
+ assert.equal((await read()).capabilities.campus,true);
+ assert.deepEqual((await read()).rows,rows);
+ assert.equal((await mutate(rows,rows,other)).status,403);
+ assert.equal((await post(env,{action:'remove',id:rows[0].id},creator)).status,403);
+ assert.equal((await post(env,{action:'upsert',training:{...row,id:rows[0].id}},creator)).status,403);
+ assert.equal((await post(env,{action:'upsert',training:rows[0]},creator)).status,422);
+ const next=[{...rows[0],time:'09:45'},rows[2]];
+ assert.equal((await mutate(rows,next)).status,200);
+ assert.deepEqual((await read()).rows,next);
+ assert.deepEqual((await read()).removed,[rows[1].id]);
+ assert.equal((await mutate(rows,rows)).status,409);
+ assert.equal((await mutate(next,rows)).status,409);
+ assert.equal((await mutate(next,[{...next[0],campusName:'Different'},next[1]])).status,422);
+ assert.equal((await mutate(next,[])).status,200);
+ assert.deepEqual((await read()).rows,[]);
+ assert.equal((await mutate([],rows)).status,409,'removed campus cannot be claimed again');
+});

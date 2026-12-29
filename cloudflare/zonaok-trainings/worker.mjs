@@ -22,23 +22,27 @@ function options(input){
 }
 const keyRe=/^[A-Za-z0-9_-]{43}$/;
 const idRe=/^[a-zA-Z0-9-]{12,60}$/;
+const campusRe=/^campus-[a-f0-9-]{36}$/;
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const headersFor=(origin)=>({'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff',
  ...(origins.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Authorization,Content-Type'}:{})});
 function reply(data,status,origin){return new Response(JSON.stringify(data),{status,headers:headersFor(origin)});}
 function training(input){
  if(!input||typeof input!=='object'||Array.isArray(input))return null;
- const {id,type,date,time,category='',venue,allDay}=input;
- if(Object.keys(input).some(k=>!['id','type','date','time','category','venue','allDay','cardColor','durationMinutes'].includes(k)))return null;
+ const {id,type,date,time,category='',venue,allDay,campusId,campusName}=input;
+ const campus=type==='Altres entrenaments'&&campusId!==undefined;
+ if(Object.keys(input).some(k=>!['id','type','date','time','category','venue','allDay','cardColor','durationMinutes','campusId','campusName'].includes(k)))return null;
  const extra=options(input);if(!extra)return null;
- if(typeof id!=='string'||!idRe.test(id)||!types.has(type)||!validTrainingCategory(category))return null;
+ if(typeof id!=='string'||!idRe.test(id)||campusRe.test(id)||!types.has(type)||!validTrainingCategory(category))return null;
+ if(campus&&(!campusRe.test(campusId)||typeof campusName!=='string'||campusName.length>100||!normalize(campusName)||/[<>\p{Cc}\p{Cf}]/u.test(campusName)||allDay===true))return null;
+ if(!campus&&(campusId!==undefined||campusName!==undefined))return null;
  if(typeof date!=='string'||!/^20\d\d-\d\d-\d\d$/.test(date))return null;
  const d=new Date(date+'T12:00:00Z');
  if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date)return null;
  if(typeof time!=='string'||(allDay===true?time!=='':!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)))return null;
  if(allDay!==undefined&&typeof allDay!=='boolean')return null;
  if(typeof venue!=='string'||venue.length>160||/[<>\p{Cc}\p{Cf}]/u.test(venue)||!normalize(venue))return null;
- return {id,type,date,time,venue:venue.trim(),category,...(allDay===true?{allDay:true}:{}),...extra};
+ return {id,type,date,time,venue:venue.trim(),category,...(allDay===true?{allDay:true}:{}),...extra,...(campus?{campusId,campusName:campusName.trim()}: {})};
 }
 const matchPhases=new Set(['start','first','break','second','final']);
 const matchEventKinds=new Set(['goal','foul','direct','penalty','yellow','blue','red','timeout']);
@@ -707,10 +711,11 @@ async function publicPhotoBody(req){
 }
 async function publicPhotoTraining(db,id){
  try{
-  const row=await db.prepare("SELECT data FROM public_trainings WHERE id=? AND substr(id,1,7)<>'friend:' AND json_extract(data,'$.deleted') IS NULL").bind(id).first();
+  const grouped=campusRe.test(id);
+  const row=grouped?await db.prepare("SELECT data FROM public_trainings WHERE json_extract(data,'$.record.campusId')=? AND json_extract(data,'$.deleted') IS NULL ORDER BY id LIMIT 1").bind(id).first():await db.prepare("SELECT data FROM public_trainings WHERE id=? AND substr(id,1,7)<>'friend:' AND json_extract(data,'$.deleted') IS NULL").bind(id).first();
   if(!row)return null;
   const data=JSON.parse(row.data),record=training(data?.record||data);
-  return record&&record.id===id?{owner:typeof data.owner==='string'?data.owner:'admin'}:null;
+  return record&&(grouped?record.campusId===id:record.id===id)?{owner:typeof data.owner==='string'?data.owner:'admin'}:null;
  }catch(e){if(publicPhotoMissing(e,'public_trainings'))return null;throw e;}
 }
 async function publicPhotoCanonicalRowExists(db){
@@ -797,7 +802,8 @@ async function publicPhotoRoute(req,env,origin,url){
   // Compare-and-swap keeps a deletion as a tombstone; revisions cannot be reset.
   // Training ownership/public existence is rechecked in the same SQL statement to
   // prevent writes to a deleted row even if removal races this request.
-  const trainingGuard=kind==='training'?" AND EXISTS (SELECT 1 FROM public_trainings WHERE id=? AND json_extract(data,'$.deleted') IS NULL AND (?=1 OR json_extract(data,'$.owner')=?))":'';
+  const guardColumn=campusRe.test(id)?"json_extract(data,'$.record.campusId')":'id';
+  const trainingGuard=kind==='training'?" AND EXISTS (SELECT 1 FROM public_trainings WHERE "+guardColumn+"=? AND json_extract(data,'$.deleted') IS NULL AND (?=1 OR json_extract(data,'$.owner')=?))":'';
   const sql='INSERT INTO public_event_photos(kind,id,revision,data) SELECT ?,?,1,? WHERE (?=0 OR EXISTS (SELECT 1 FROM public_event_photos WHERE kind=? AND id=? AND revision=?))'+trainingGuard+' ON CONFLICT(kind,id) DO UPDATE SET revision=public_event_photos.revision+1,data=excluded.data WHERE public_event_photos.revision=? RETURNING revision';
   const args=[kind,id,data,revision,kind,id,revision,...(kind==='training'?[id,+(auth.role==='admin'),auth.owner]:[]),revision];
   const saved=await db.prepare(sql).bind(...args).first();
@@ -1109,6 +1115,46 @@ async function contactRoute(req,env,origin,url){
  }catch{return err('storage_unavailable',503);}
 }
 
+// Campus sessions use ordinary training rows and a single group photo.  A
+// compare-and-swap lease covers all active and removed members. This one SQL
+// statement changes the complete group or nothing, so retries cannot leave
+// half a campus or resurrect an explicitly removed session.
+async function campusSave(db,auth,p){
+ const fail=(error,status)=>({error,status});
+ if(!shape(p,['action','campusId','previous','rows'])||!campusRe.test(p.campusId||'')||!Array.isArray(p.previous)||!Array.isArray(p.rows)||p.previous.length>60||p.rows.length>60||(!p.rows.length&&!p.previous.length))return fail('invalid_campus',422);
+ const cid=p.campusId,prev=p.previous.map(training),rows=p.rows.map(training);
+ const valid=list=>list.every(r=>r?.campusId===cid)&&new Set(list.map(r=>r.id)).size===list.length&&new Set(list.map(r=>r.date+'T'+r.time)).size===list.length;
+ if(!valid(prev)||!valid(rows))return fail('invalid_campus',422);
+ if(rows.some(r=>r.campusName!==rows[0].campusName||r.venue!==rows[0].venue||r.category!==rows[0].category||r.cardColor!==rows[0].cardColor))return fail('inconsistent_campus',422);
+ const {results}=await db.prepare("SELECT id,data FROM public_trainings WHERE json_extract(data,'$.record.campusId')=? OR json_extract(data,'$.campusId')=? ORDER BY id").bind(cid,cid).all();
+ const parsed=results.map(x=>({...x,parsed:JSON.parse(x.data)})),active=parsed.filter(x=>!x.parsed.deleted);
+ const owner=parsed[0]?.parsed.owner||auth.owner;
+ if(parsed.some(x=>x.parsed.owner!==owner)||auth.role!=='admin'&&owner!==auth.owner)return fail('permission',403);
+ if(parsed.length&&!active.length)return fail('removed_campus',409);
+ const sort=list=>list.slice().sort((a,b)=>a.id.localeCompare(b.id));
+ const current=active.map(x=>training(x.parsed.record));
+ if(current.some(r=>!r)||JSON.stringify(sort(current))!==JSON.stringify(sort(prev)))return fail('conflict',409);
+ if(rows.some(r=>parsed.some(x=>x.id===r.id&&x.parsed.deleted)))return fail('removed_session',409);
+ const nextById=new Map(rows.map(r=>[r.id,r]));
+ const records=rows.map(r=>({id:r.id,signature:'campus:'+cid+':'+r.id,day:r.date,time:r.time,data:JSON.stringify({owner,record:r})}));
+ for(const r of current)if(!nextById.has(r.id))records.push({id:r.id,signature:'removed:'+r.id,day:r.date,time:r.time,data:JSON.stringify({deleted:1,owner,campusId:cid})});
+ if(!records.length)return fail('invalid_campus',422);
+ const lease=JSON.stringify(results.map(x=>({id:x.id,data:x.data})));
+ const statement=`WITH wanted AS MATERIALIZED(SELECT json_extract(value,'$.id') id,json_extract(value,'$.signature') signature,json_extract(value,'$.day') day,json_extract(value,'$.time') time,json_extract(value,'$.data') data FROM json_each(?)),
+ old AS MATERIALIZED(SELECT id,data FROM public_trainings WHERE json_extract(data,'$.record.campusId')=? OR json_extract(data,'$.campusId')=?),
+ expected AS MATERIALIZED(SELECT json_extract(value,'$.id') id,json_extract(value,'$.data') data FROM json_each(?)),
+ guard AS MATERIALIZED(SELECT ((SELECT COUNT(*) FROM old)=(SELECT COUNT(*) FROM expected)
+ AND NOT EXISTS(SELECT 1 FROM old WHERE NOT EXISTS(SELECT 1 FROM expected WHERE expected.id=old.id AND expected.data=old.data))
+ AND NOT EXISTS(SELECT 1 FROM wanted JOIN public_trainings p ON p.id=wanted.id WHERE NOT EXISTS(SELECT 1 FROM old WHERE old.id=p.id))
+ AND ((SELECT COUNT(*) FROM public_trainings WHERE substr(id,1,7)<>'friend:' AND json_extract(data,'$.deleted') IS NULL)-?+?)<=500
+ AND ((SELECT COUNT(*) FROM public_trainings WHERE substr(id,1,7)<>'friend:')+(SELECT COUNT(*) FROM wanted WHERE NOT EXISTS(SELECT 1 FROM old WHERE old.id=wanted.id)))<=1500) ok)
+ INSERT INTO public_trainings(id,signature,day,time,data) SELECT id,signature,day,time,data FROM wanted WHERE (SELECT ok FROM guard)
+ ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=excluded.data RETURNING id`;
+ const saved=await db.prepare(statement).bind(JSON.stringify(records),cid,cid,lease,current.length,rows.length).all();
+ if(saved.results.length!==records.length)return fail('conflict',409);
+ return {rows};
+}
+
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
@@ -1132,10 +1178,10 @@ export default {async fetch(req,env){
      const {results}=await env.TRAININGS.prepare("SELECT id,data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 1500").bind(+match).all();
      const rows=[],removed=[];
      for(const r of results){const data=JSON.parse(r.data);if(data?.deleted)removed.push(match?r.id.slice(7):r.id);else rows.push(data?.record||data);}
-     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(match?{publicMatchDetail:1}:{training3x3:true,customCardColors:true})}},200,origin);
+     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(match?{publicMatchDetail:1}:{training3x3:true,customCardColors:true,campus:true})}},200,origin);
    }
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
-   const payload=await body(req, match?48000:2048);
+   const payload=await body(req, match?48000:70000);
    if(!payload||typeof payload!=='object'||Array.isArray(payload))return err('payload',400);
    if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify',role:auth.role},200,origin);
    if(payload.action==='invite'&&Object.keys(payload).length===1){
@@ -1148,15 +1194,20 @@ export default {async fetch(req,env){
      const x=await env.TRAININGS.prepare("SELECT id FROM public_trainings WHERE json_extract(data,'$.owner')=? AND json_extract(data,'$.deleted') IS NULL LIMIT 1000").bind(auth.owner).all();
      return reply({confirmed:true,action:'mine',role:auth.role,trainingIds:x.results.map(r=>r.id).filter(id=>!id.startsWith('friend:')),friendlyIds:x.results.map(r=>r.id).filter(id=>id.startsWith('friend:')).map(id=>id.slice(7))},200,origin);
    }
+   if(!match&&payload.action==='campus'){
+     const changed=await campusSave(env.TRAININGS,auth,payload);
+     if(changed.error)return err(changed.error,changed.status);
+     return reply({confirmed:true,action:'campus',campusId:payload.campusId,rows:changed.rows},200,origin);
+   }
    if(payload.action==='remove'&&Object.keys(payload).length===2&&typeof payload.id==='string'&&idRe.test(payload.id)){
      const id=(match?'friend:':'')+payload.id;
-     const result=await env.TRAININGS.prepare("UPDATE public_trainings SET signature='removed:'||id,data=json_object('deleted',1,'owner',json_extract(data,'$.owner')) WHERE id=? AND (?=1 OR json_extract(data,'$.owner')=?) RETURNING id").bind(id,+(auth.role==='admin'),auth.owner).first();
+     const result=await env.TRAININGS.prepare("UPDATE public_trainings SET signature='removed:'||id,data=json_object('deleted',1,'owner',json_extract(data,'$.owner')) WHERE id=? AND json_extract(data,'$.record.campusId') IS NULL AND (?=1 OR json_extract(data,'$.owner')=?) RETURNING id").bind(id,+(auth.role==='admin'),auth.owner).first();
      if(!result)return err('permission_or_missing',403);
      return reply({confirmed:true,action:'remove',id:payload.id},200,origin);
    }
    if(payload.action!=='upsert'||Object.keys(payload).length!==2)return err('action',400);
    const event=match?friendly(payload.match):training(payload.training);
-   if(!event)return err(match?'friendly':'training',422);
+   if(!event||(!match&&event.campusId))return err(match?'friendly':'training',422);
    const sideKey=t=>[t.scope,normalize(t.category),normalize(t.name)].join('|');
    const signature=match?['friend:',sideKey(event.home),sideKey(event.away),event.date,event.time,normalize(event.category)].join('|'):
      [event.type,event.date,event.time,normalize(event.venue),normalize(event.category)].join('|');
@@ -1171,7 +1222,7 @@ export default {async fetch(req,env){
    const result=await env.TRAININGS.prepare(`INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,json_object('owner',?,'record',json(?)) WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR ((SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=? AND json_extract(data,'$.deleted') IS NULL)<500 AND (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<1500) ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=json_object('owner',COALESCE(json_extract(public_trainings.data,'$.owner'),'admin'),'record',json_patch(json(?),json_patch(
    CASE WHEN json_type(excluded.data,'$.record.cardColor') IS NULL AND json_type(public_trainings.data,'$.record.cardColor')='text' THEN json_object('cardColor',json_extract(public_trainings.data,'$.record.cardColor')) ELSE '{}' END,
    CASE WHEN COALESCE(json_extract(excluded.data,'$.record.allDay'),0)=0 AND json_type(excluded.data,'$.record.durationMinutes') IS NULL AND json_type(public_trainings.data,'$.record.durationMinutes')='integer' THEN json_object('durationMinutes',json_extract(public_trainings.data,'$.record.durationMinutes')) ELSE '{}' END
- ))) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) AND
+ ))) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND json_extract(public_trainings.data,'$.record.campusId') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) AND
    ((?=0 AND json_extract(public_trainings.data,'$.record.detail.revision') IS NULL) OR
     (?=1+COALESCE(json_extract(public_trainings.data,'$.record.detail.revision'),0) AND
       signature=excluded.signature)) RETURNING data`).bind(storageId,signature,event.date,event.time,auth.owner,JSON.stringify(event),storageId,+match,+match,JSON.stringify(event),+(auth.role==='admin'),auth.owner,detailRev,detailRev).first();

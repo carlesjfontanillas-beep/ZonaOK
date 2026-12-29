@@ -94,13 +94,13 @@ function mapURL(a,b){return 'https://www.google.com/maps/dir/?api=1&travelmode=d
 function normalizeRow(r){
  if(!r||! /^\d{4}-\d{2}-\d{2}$/.test(r.date)||minute(r.time)==null)return null;
  const id=clean(r.id)||[r.kind,r.date,r.time,r.title,r.category].map(clean).join('|');
- return {id,date:r.date,time:r.time,title:clean(r.title)||'Partit',category:clean(r.category),venue:clean(r.venue),duration:limit(r.duration,15,480,null),kind:clean(r.kind)};
+ return {id,date:r.date,time:r.time,title:clean(r.title)||'Partit',category:clean(r.category),venue:clean(r.venue),duration:limit(r.duration,15,r.kind==='training'?720:480,null),kind:clean(r.kind)};
 }
 function favoriteRows(includeHidden=false){
  const result=new Map();
- for(const card of document.querySelectorAll('#home-cards > [data-zok-planning]')){
+ for(const card of document.querySelectorAll('#home-cards > [data-zok-planning], #home-cards > [data-zok-planning-list]')){
   if(!includeHidden&&(card.hidden||card.classList.contains('hide')))continue;
-  try{const r=normalizeRow(JSON.parse(card.dataset.zokPlanning));if(r)result.set(r.id,r);}catch(_){}
+  try{const records=card.dataset.zokPlanningList?JSON.parse(card.dataset.zokPlanningList):[JSON.parse(card.dataset.zokPlanning)];for(const raw of records){const r=normalizeRow(raw);if(r)result.set(r.id,r);}}catch(_){}
  }
  return [...result.values()].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 }

@@ -104,7 +104,7 @@ function bindOrder(host){
 const GROUP_LIMITS={clubs:3,teams:6,leagues:6};
 let picker=null;
 const groupTitles={clubs:'Clubs',teams:'Equips',leagues:'Lligues'};
-const trainingTypes=['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Altres entrenaments'];
+const trainingTypes=['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Campus','Altres entrenaments'];
 const trainingLabels={'Selecció catalana':'FECAPA - Selecció Catalana','Selecció espanyola':'RFEP - Selecció Espanyola','Selecció territorial':'FECAPA - Selecció territorial'};
 const trainingChoice=type=>type==='all'?'Entrenaments':trainingTypes.includes(type)?trainingLabels[type]||type:'';
 function leagueEntries(s){

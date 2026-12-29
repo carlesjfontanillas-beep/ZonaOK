@@ -10,11 +10,12 @@ const D1={prepare(sql){return {...query(sql),bind(...args){return query(sql,args
 const env={PROFILE_SYNC_ENABLED:'yes',TRAININGS:D1,TRAINING_PUBLISH_KEY:'TEST ONLY'};
 const clone=structuredClone,plain=v=>JSON.parse(JSON.stringify(v));
 let i=0;
-function device(name,id,photo,legacy=false){
+function device(name,id,photo,legacy=false,campus=false){
  const storage=new Map([['ZONAOK_FAVORITS_V1',JSON.stringify({clubs:[name]})],['ZONAOK_NAV_ORDER_V1',JSON.stringify([name])]]);
  const metadata=new Map(),history=[],reads=[],fault={failRead:0,conditionalOnly:false,rate:false};
- const rows=[{id,type:'Tecnificació',date:'2027-01-03',time:'10:00',venue:name,category:'Aleví'}];
- let events={friendlies:{raw:'[]',rows:[]},trainings:{raw:JSON.stringify(rows),rows,notes:{[id]:'nota '+name}},invites:{raw:'[]',rows:[]},photos:{[id]:photo}};
+ const campusId='campus-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+ const rows=campus?['2027-01-03','2027-01-08'].map((date,n)=>({id:id+'-'+n,type:'Campus',campusId,campusName:'Campus sintètic',date,time:'08:45',venue:name,category:'Aleví',durationMinutes:540,cardColor:'#ddddff'})):[{id,type:'Tecnificació',date:'2027-01-03',time:'10:00',venue:name,category:'Aleví'}];
+ let events={friendlies:{raw:'[]',rows:[]},trainings:{raw:JSON.stringify(rows),rows,notes:{[rows[0].id]:'nota '+name}},invites:{raw:'[]',rows:[]},photos:{[campus?campusId:id]:photo}};
  const readEvents=({includePhotos=true}={})=>({...clone(events),photos:includePhotos?clone(events.photos):null});
  const fakeDB={open(){let req={};queueMicrotask(()=>{req.result={close(){},transaction(){const tx={};const write=(k,v,del)=>{if(del)metadata.delete(k);else metadata.set(k,clone(v));const r={};queueMicrotask(()=>tx.oncomplete?.());return r};tx.objectStore=()=>({get(k){const r={result:clone(metadata.get(k))};queueMicrotask(()=>tx.oncomplete?.());return r},put(v,k){return write(k,v,false)},delete(k){return write(k,null,true)}});return tx}};req.onsuccess?.()});return req}};
  const context={indexedDB:fakeDB,crypto,TextEncoder,TextDecoder,AbortController,Event,CustomEvent,Date,JSON,Uint8Array,btoa,atob,console,structuredClone,navigator:{},setTimeout,clearTimeout,setInterval:()=>0,addEventListener(){},dispatchEvent(){},document:{hidden:false,querySelector(){return null},addEventListener(){}},
@@ -26,10 +27,11 @@ function device(name,id,photo,legacy=false){
 }
 const p1={value:'data:image/jpeg;base64,'+'A'.repeat(200000),state:{source:'data:image/png;base64,'+'B'.repeat(1200000),zoom:1.75}};
 const p2={value:'data:image/jpeg;base64,CCCC',state:{source:'data:image/png;base64,DDDD',zoom:1.25}};
-const one=device('ORIGEN','event-origin-1234',p1),two=device('ANTIC','event-old-456789',p2);
+const one=device('ORIGEN','event-origin-1234',p1,false,true),two=device('ANTIC','event-old-456789',p2);
 await one.api.create();const code=await one.api.invite();const before=two.history.length;await two.api.link(code);
 assert.equal(two.history.slice(before).includes('write'),false,'receiving device never uploads previous local data');
 assert.deepEqual(two.event().trainings.rows,one.event().trainings.rows);
+assert.equal(two.event().trainings.rows.length,2);assert.equal(two.event().trainings.rows[0].type,'Campus');assert.equal(two.event().trainings.rows[0].campusId,two.event().trainings.rows[1].campusId);assert.equal(two.event().trainings.rows[0].durationMinutes,540);
 assert.deepEqual(two.event().photos,one.event().photos);
 assert.deepEqual(JSON.parse(two.storage.get('ZONAOK_FAVORITS_V1')).clubs,['ORIGEN']);
 assert.deepEqual(JSON.parse(two.storage.get('ZONAOK_NAV_ORDER_V1')),['ORIGEN']);

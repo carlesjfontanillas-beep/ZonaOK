@@ -81,6 +81,22 @@ assert.equal((await post('training',train.id,4,photo,creator)).status,404);
 assert.equal(db.prepare("SELECT count(*) AS n FROM public_event_photos WHERE kind='training'").get().n,1);
 assert.deepEqual(await(await get('training',other.id)).json(),tidy('training',other.id,0,null));
 console.log('PASS training public existence; anonymous read; real owner/admin auth; foreign origin; strict bounded raster + body; atomic conflicts and tombstones; deleted event cannot be read or changed.');
+const campusId='campus-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+const campus=[{...train,id:'campus-photo-session-alpha',type:'Altres entrenaments',campusId,campusName:'Campus sintètic'},{...train,id:'campus-photo-session-beta',type:'Altres entrenaments',campusId,campusName:'Campus sintètic',date:'2027-01-04'}];
+const changeCampus=(previous,rows,token=creator)=>req('/v1/trainings','POST',{action:'campus',campusId,previous,rows},token);
+assert.equal((await get('training',campusId)).status,404);
+assert.equal((await changeCampus([],campus)).status,200);
+assert.equal((await post('training',campusId,0,photo,creator2)).status,403);
+assert.equal((await post('training',campusId,0,photo,creator)).status,200);
+assert.deepEqual(await(await get('training',campusId)).json(),tidy('training',campusId,1,photo));
+assert.equal((await changeCampus(campus,[campus[1]])).status,200);
+assert.deepEqual(await(await get('training',campusId)).json(),tidy('training',campusId,1,photo));
+assert.equal((await changeCampus([campus[1]],[])).status,200);
+assert.equal((await get('training',campusId)).status,404);
+assert.equal((await post('training',campusId,1,photo,creator)).status,404);
+assert.equal((await changeCampus([],campus,creator2)).status,403);
+console.log('PASS campus single public photo, ownership, member deletion and group tombstone.');
+
 
 const h=seed.tournaments.find(t=>t.id==='vi-nadal-horta-2027');
 assert.ok(h);
