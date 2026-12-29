@@ -45,3 +45,35 @@ test('only verified master issues one-time public editor code; target origin, ex
  env.ADMIN_DEVICE_PAIRING='no';assert.equal((await issue()).status,503);
  assert.equal((await post('trainings',{action:'verify'},master,old)).status,200);
 });
+
+test('master grants code generation to a chosen active new-domain device only; manager cannot promote, revoke, invite or read contacts',async()=>{
+ const {env,post}=setup(),path='admin-device';
+ const issue=(token=master,label='Mac',targetOrigin=next,origin=old)=>post(path,{action:'issue',label,targetOrigin},token,origin);
+ const verify=async token=>(await (await post('trainings',{action:'verify'},token)).json());
+ const redeem=async res=>(await (await post(path,{action:'redeem',code:(await res.json()).code},'',next)).json()).token;
+ const mac=await redeem(await issue()),phone=await redeem(await issue(master,'iPhone'));
+ const list=async()=>(await (await post(path,{action:'list'},master,old)).json()).devices;
+ const macId=(await list()).find(d=>d.label==='Mac').id,phoneId=(await list()).find(d=>d.label==='iPhone').id;
+ const grant=(id,enabled,token=master)=>post(path,{action:'set-code-manager',id,enabled},token,old);
+ assert.equal((await verify(mac)).canLinkAdmin,undefined);
+ assert.equal((await grant(macId,true,mac)).status,403);
+ assert.equal((await grant(macId,true)).status,200);
+ assert.equal((await verify(mac)).canLinkAdmin,true);
+ assert.equal((await verify(phone)).canLinkAdmin,undefined);
+ assert.equal((await list()).find(d=>d.id===macId).canIssue,1);
+ assert.equal((await issue(mac,'iPhone',old,next)).status,403);
+ const child=await redeem(await issue(mac,'iPhone',next,next));
+ assert.equal((await verify(child)).publicEditor,true);
+ assert.equal((await verify(child)).canLinkAdmin,undefined);
+ assert.equal((await post(path,{action:'set-code-manager',id:phoneId,enabled:true},mac,next)).status,403);
+ assert.equal((await post(path,{action:'list'},mac,next)).status,403);
+ assert.equal((await post(path,{action:'revoke',id:phoneId},mac,next)).status,403);
+ assert.equal((await post('trainings',{action:'invite'},mac,next)).status,403);
+ assert.equal((await post('contact',{action:'list',offset:0},mac,next)).status,403);
+ assert.equal((await grant(macId,false)).status,200);
+ assert.equal((await verify(mac)).canLinkAdmin,undefined);
+ assert.equal((await issue(mac,'Mac',next,next)).status,403);
+ assert.equal((await verify(mac)).role,'admin'); // edit permission preserved
+ assert.equal((await verify(child)).role,'admin');
+ assert.equal((await verify(phone)).role,'admin');
+});

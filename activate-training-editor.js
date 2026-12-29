@@ -11,7 +11,7 @@
  };
  const incoming=location.hash.slice(1);if(incoming)history.replaceState(null,'',location.pathname);
  const authority='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/trainings';
- let verifiedKey='',busy=false,pairTimer;
+ let verifiedKey='',busy=false,pairTimer,canManageDevices=false;
  const pairUrl=authority.replace('/trainings','/admin-device');
  async function request(key,action,url){
   const r=await fetch(url,{signal:AbortSignal.timeout(9000),method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
@@ -23,7 +23,7 @@
   const p=r.ok?await r.json():null;if(!p?.confirmed||p.action!==action)throw Error('pairing');return p;
  }
  async function refreshDevices(){
-  if(!verifiedKey||pair.hidden)return;
+  if(!verifiedKey||pair.hidden||!canManageDevices)return;
   try{
    const {devices:rows}=await pairRequest('list',{},verifiedKey);devices.replaceChildren();
    if(!rows.length)devices.textContent='Encara no hi ha dispositius vinculats amb codi.';
@@ -31,7 +31,13 @@
     const box=document.createElement('div'),label=document.createElement('span'),del=document.createElement('button');box.className='device';
     label.textContent=row.label+' · '+(row.origin==='https://zonaok.github.io'?'web nou':'web original')+' · '+(row.activated?'Actiu':'Codi pendent');
     del.type='button';del.textContent='Revoca';del.onclick=async()=>{if(!confirm('Vols revocar el permís d’aquest dispositiu?'))return;del.disabled=true;try{await pairRequest('revoke',{id:row.id},verifiedKey);await refreshDevices();}catch{status.textContent='No s’ha pogut revocar el permís.';del.disabled=false;}};
-    box.append(label,del);devices.append(box);
+    box.append(label,del);
+    if(row.origin==='https://zonaok.github.io'&&row.activated){
+     const manager=document.createElement('button');manager.type='button';manager.textContent=row.canIssue?'Treu permís de codis':'Permet crear codis';
+     manager.onclick=async()=>{if(!confirm(row.canIssue?'Revocar només el permís de crear codis d’aquest dispositiu?':'Permetre que aquest '+row.label+' del web nou generi codis d’edició pública? No podrà donar a altres dispositius el permís de crear codis ni accedir als missatges privats.'))return;manager.disabled=true;try{await pairRequest('set-code-manager',{id:row.id,enabled:!row.canIssue},verifiedKey);await refreshDevices();}catch{status.textContent='No s’ha pogut canviar el permís de codis.';manager.disabled=false;}};
+     box.append(manager);
+    }
+    devices.append(box);
    }
   }catch{devices.textContent='No s’han pogut comprovar els dispositius.';}
  }
@@ -51,12 +57,15 @@
   status.textContent='Comprovant el permís…';
   try{
    if(!pattern.test(key))throw Error('invalid');
-   const {role,canLinkAdmin,publicEditor}=await Promise.any([authority,'https://zonaok-publicacio.pages.dev/v1/trainings'].map(url=>request(key,'verify',url)));
+   const {role,canLinkAdmin,publicEditor,canManageAdminDevices}=await Promise.any([authority,'https://zonaok-publicacio.pages.dev/v1/trainings'].map(url=>request(key,'verify',url)));
    if(!['admin','creator'].includes(role))throw Error('role');
    // Only a successful server verification can change this device’s key.
    localStorage.setItem(keyName,key);verifiedKey=key;field.value='';
    status.textContent=role==='admin'?'Administrador verificat. Ja pots crear, editar i eliminar les entrades públiques de ZonaOK.':'Organitzador verificat. Pots publicar i editar les teves entrades.';
-   invite.hidden=role!=='admin'||publicEditor===true;pair.hidden=canLinkAdmin!==true;form.hidden=role==='admin';if(!pair.hidden)void refreshDevices();
+   invite.hidden=role!=='admin'||publicEditor===true;pair.hidden=canLinkAdmin!==true;form.hidden=role==='admin';
+   canManageDevices=canManageAdminDevices===true;document.getElementById('pair-device-list').hidden=!canManageDevices;
+   if(!canManageDevices){const select=document.getElementById('pair-origin');select.value='https://zonaok.github.io';for(const option of select.options)option.disabled=option.value!=='https://zonaok.github.io';}
+   if(!pair.hidden)void refreshDevices();
   }catch{field.value='';verifiedKey='';status.textContent='No s’ha pogut activar el permís. Comprova l’enllaç privat i torna-ho a provar. No s’ha modificat cap dada.';form.hidden=false;}
   finally{busy=false;activate.disabled=false;}
  }

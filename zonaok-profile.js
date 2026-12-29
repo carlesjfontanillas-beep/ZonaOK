@@ -22,7 +22,8 @@
   preferencies:()=>svg('<circle cx="12" cy="12" r="3.1"/><path d="M9.6 3.5h4.8l.6 2.5 1.5.9 2.4-.7 2.4 4.1-1.8 1.8v1.8l1.8 1.8-2.4 4.1-2.4-.7-1.5.9-.6 2.5H9.6L9 20l-1.5-.9-2.4.7-2.4-4.1 1.8-1.8v-1.8l-1.8-1.8 2.4-4.1 2.4.7L9 6z" transform="translate(0 -1) scale(1 .96)"/>'),
   ajuda:()=>svg('<path d="M8.8 8a3.3 3.3 0 0 1 6.4 1c0 2.5-3.2 2.5-3.2 5M12 17.5h.01"/>'),
   alertes:()=>svg('<path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5m0 3h.01"/>'),
-  contacte:()=>svg('<path d="M3 4h18v13H9l-6 4V4Z"/><path d="M7 8h10M7 12h7"/>')
+  contacte:()=>svg('<path d="M3 4h18v13H9l-6 4V4Z"/><path d="M7 8h10M7 12h7"/>'),
+  codisAdmin:()=>svg('<circle cx="8" cy="8" r="4"/><path d="m11 11 10 10m-5-5 3-3m0 7 3-3"/>')
  };
  // Resolve and activate the actual existing controls; no second editor or
  // parallel navigation implementation. From another page, enter Home first.
@@ -439,10 +440,30 @@
   }
   fitLabels();
  }
+ // The local 'admin device' switch is not a permission. Every open checks
+ // the real publishing authority, and unauthorized users have no admin tile.
+ let codeMenuGeneration=0,adminCodeSection=null;
+ function removeAdminCodes(){adminCodeSection?.remove();adminCodeSection=null;}
+ async function refreshAdminCodes(){
+  const generation=++codeMenuGeneration;removeAdminCodes();
+  const origin=location.origin;
+  const pages={'https://zonaok.github.io':'https://zonaok.github.io/activate-training-editor.html','https://carlesjfontanillas-beep.github.io':'https://carlesjfontanillas-beep.github.io/ZonaOK/activate-training-editor.html'};
+  let key='';try{key=localStorage.getItem('zonaok.training.publisher.v1')||'';}catch{}
+  if(!Object.hasOwn(pages,origin)||! /^[A-Za-z0-9_-]{43}$/.test(key))return;
+  try{
+   const response=await fetch('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/trainings',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(7000),headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action:'verify'})});
+   const data=response.ok?await response.json():null;
+   if(generation!==codeMenuGeneration||!active||!profile.open||localStorage.getItem('zonaok.training.publisher.v1')!==key)return;
+   if(!data?.confirmed||data.action!=='verify'||data.role!=='admin'||data.canLinkAdmin!==true)return;
+   const grid=panel.querySelector('.zok-profile-agenda .zok-profile-grid');if(!grid)return;
+   const b=tile('Codis admin',icons.codisAdmin(),()=>{location.href=pages[origin]});b.dataset.zokShortcut='codisAdmin';
+   adminCodeSection=b;grid.append(b);applyAllOrders();measure();
+  }catch{/* No verified capability, no tile. */}
+ }
  function open(){
   if(active)return;build();rebuildNav();active=true;
   void loadAlerts().then(()=>window.ZonaOKAlerts?.refresh()).catch(()=>{});
-  body.classList.add('zok-profile-hub-open');summary.setAttribute('aria-expanded','true');
+  body.classList.add('zok-profile-hub-open');summary.setAttribute('aria-expanded','true');void refreshAdminCodes();
   panel.scrollTop=0;measure();
   const dock=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');
   for(const n of mast.parentElement.children)if(n!==mast&&n!==dock&&!(dock&&n.contains(dock))&&!n.inert){n.inert=true;restored.push(n)}
@@ -458,7 +479,7 @@
  function close(restore=false){
   if(profile.open)profile.open=false;
   if(!active)return;
-  active=false;endDrag(false);dirtyNav=false;body.classList.remove('zok-profile-hub-open');summary.setAttribute('aria-expanded','false');
+  active=false;codeMenuGeneration++;removeAdminCodes();endDrag(false);dirtyNav=false;body.classList.remove('zok-profile-hub-open');summary.setAttribute('aria-expanded','false');
   for(const n of restored)n.inert=false;restored=[];
   observer?.disconnect();navObserver?.disconnect();observer=null;navObserver=null;
   if(navFrame)cancelAnimationFrame(navFrame);navFrame=0;
