@@ -44,3 +44,9 @@ test('Planning conserva cites de la targeta plegada i no duplica les desplegades
  });
  const actual=favoriteRows();assert.equal(actual.length,2);assert.equal(actual[0].duration,540);assert.equal(actual[1].duration,540);
 });
+
+test('les dates del campus mostren el nom complet del mes, inclòs el canvi d’any',()=>{
+ assert.equal(api.groupDateLabel(['2026-12-22','2026-12-23'],true),'22, 23 Desembre');
+ assert.equal(api.groupDateLabel(['2026-12-31','2027-01-01'],true),'31 Desembre · 1 Gener');
+ assert.equal(api.groupDateLabel(['2026-12-22','2026-12-23']),'22, 23 des.');
+});

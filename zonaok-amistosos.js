@@ -1994,9 +1994,10 @@ function groupPlanningRow(row){
  if(provisionalBracket(row))return null;
  return {id:'friendly:'+row.id,date:row.date,time:row.time,title:row.home.name+' – '+row.away.name,category:row.category,venue:row.venue,duration:row.durationMinutes,kind:'friendly'};
 }
-function groupDateLabel(days){
- const fmt=new Intl.DateTimeFormat('ca-ES',{month:'short',timeZone:'UTC'}),months=new Map();
- for(const d of days){const key=d.slice(0,7);if(!months.has(key))months.set(key,{month:fmt.format(new Date(d+'T12:00:00Z')),days:[]});months.get(key).days.push(Number(d.slice(-2)));}
+function groupDateLabel(days,fullMonth=false){
+ const fmt=new Intl.DateTimeFormat('ca-ES',{month:fullMonth?'long':'short',timeZone:'UTC'}),months=new Map();
+ const monthLabel=d=>{const name=fmt.format(new Date(d+'T12:00:00Z'));return fullMonth?name.charAt(0).toLocaleUpperCase('ca-ES')+name.slice(1):name;};
+ for(const d of days){const key=d.slice(0,7);if(!months.has(key))months.set(key,{month:monthLabel(d),days:[]});months.get(key).days.push(Number(d.slice(-2)));}
  return [...months.values()].map(m=>m.days.join(', ')+' '+m.month).join(' · ');
 }
 function groupTimeLabel(rows){
@@ -2057,7 +2058,7 @@ function drawHomeGroup(group,expanded,onToggle){
    middle.append(picture);
  }
  middle.append(titles);
- const dates=make('div','zok-group-dates',groupDateLabel(group.days));
+ const dates=make('div','zok-group-dates',groupDateLabel(group.days,campus));
  const time=campus?groupTimeLabel(group.rows):'';
  if(time)dates.append(make('span','zok-group-time',time));
  const footer=make('div','zok-group-footer'),confirmed=group.rows.length-group.possible;
