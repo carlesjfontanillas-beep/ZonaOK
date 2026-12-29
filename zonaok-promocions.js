@@ -160,7 +160,10 @@
       #zok-promo-dialog.zp-migration .zp-dismiss{margin:7px 0 4px}
       #zok-promo-dialog .zp-migration-choice{display:flex;align-items:center;gap:7px;margin:8px 0 4px;text-align:left}
       #zok-promo-dialog .zp-migration-choice label{display:flex;align-items:center;gap:9px;min-width:0;flex:1;min-height:44px;font-size:14px;line-height:1.2;color:#fff;cursor:pointer}
-      #zok-promo-dialog .zp-migration-choice input{appearance:auto;-webkit-appearance:checkbox;accent-color:#ffd000;width:23px;height:23px;flex:none;margin:0;cursor:pointer}
+      #zok-promo-dialog .zp-migration-choice input{-webkit-appearance:none;appearance:none;width:23px;height:23px;flex:none;margin:0;cursor:pointer;border:2px solid #ffd54a;border-radius:5px;background:#102e47;display:grid;place-content:center}
+      #zok-promo-dialog .zp-migration-choice input:checked{background:#ffd000}
+      #zok-promo-dialog .zp-migration-choice input:checked::after{content:'';width:10px;height:6px;border-left:3px solid #061d33;border-bottom:3px solid #061d33;transform:rotate(-45deg) translateY(-1px)}
+      #zok-promo-dialog .zp-migration-choice input:focus-visible{outline:2px solid #fff;outline-offset:3px}
       #zok-promo-dialog .zp-migration-accept{min-height:44px;flex:none;padding:7px 12px;border:1px solid #c5a35b;border-radius:10px;background:#214d6d;color:#ffd54a;font-size:14px;font-weight:800}
       #zok-promo-dialog .zp-heart svg{width:54px;height:54px}
       #zok-promo-dialog .zp-milestone{font-size:64px;color:#ffd54a;font-weight:950;line-height:1}
