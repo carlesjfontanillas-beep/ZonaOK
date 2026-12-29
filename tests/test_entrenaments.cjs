@@ -64,3 +64,22 @@ test('campus favorites are scoped to a real campus, and only its defined categor
  assert.deepEqual(api.followedTrainingRows([a,b,c],[privateRow],[],{trainingTypes:['Campus|alevi']}).map(x=>x.id),[a.id,privateRow.id]);
  assert.deepEqual(api.trainingFavoriteTypes({trainingTypes:[key('p',id,'alevi'),key('l',id,'none'),'Campus|fake|all','Club o equip']}),['Club o equip',key('l',id,'none'),key('p',id,'alevi')]);
 });
+
+test('campus dates refine categories independently and retain existing selections and private events',()=>{
+ const id='campus-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',other='campus-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+ const make=(campusId,date,category,i)=>({...t,id:'synthetic-date-session-'+i,type:'Campus',campusId,campusName:'Campus '+campusId[7],date,category});
+ const a=make(id,'2026-12-22','Aleví',1),b=make(id,'2026-12-23','Infantil',2),c=make(id,'2026-12-28','Aleví',3),d=make(id,'2026-12-29','Aleví',4),e=make(other,'2026-12-29','Infantil',5);
+ const own1={...make(id,'2026-12-28','Aleví',6),time:'18:00'},own2=make(id,'2026-12-30','Aleví',7),ownOrdinary={...t,id:'ordinary-local'};
+ const p=x=>api.campusChoiceKey('p',id,x),l=x=>api.campusChoiceKey('l',id,x);
+ const rows=[a,b,c,d,e],own=[own1,own2,ownOrdinary];
+ const found=(...trainingTypes)=>api.followedTrainingRows(rows,own,[],{trainingTypes}).map(x=>x.id);
+ assert.deepEqual(api.campusFavoriteCatalog(rows,own)[0].dates,['2026-12-29']);
+ assert.deepEqual(api.campusFavoriteCatalog(rows,own).find(g=>g.id===id&&g.scope==='p').dates,['2026-12-22','2026-12-23','2026-12-28','2026-12-29']);
+ assert.deepEqual(found('Campus',p('day-2026-12-28')),[c.id,e.id,own1.id,own2.id,ownOrdinary.id]);
+ assert.deepEqual(found(p('alevi'),p('day-2026-12-23'),p('day-2026-12-29'),l('day-2026-12-30')),[d.id,own2.id,ownOrdinary.id]);
+ assert.deepEqual(found(p('all'),p('day-none')),[own1.id,own2.id,ownOrdinary.id]);
+ assert.deepEqual(found(p('all')),[a.id,b.id,c.id,d.id,own1.id,own2.id,ownOrdinary.id]);
+ assert.deepEqual(found('Campus|alevi'),[a.id,c.id,d.id,own1.id,own2.id,ownOrdinary.id]);
+ assert.deepEqual(api.trainingFavoriteTypes({trainingTypes:[p('day-2026-02-31'),p('day-2026-12-29'),p('alevi'),p('day-all')]}),[p('alevi'),p('day-2026-12-29')]);
+ assert.equal(api.campusCategoryFollowed(a,'alevi',[p('day-2026-12-22'),'Campus']),true);
+});

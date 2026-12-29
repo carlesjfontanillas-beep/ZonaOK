@@ -625,11 +625,14 @@
     const campusGroups=campusCatalog||[];
     const campusChecks=[];
     const getCampusChoice=g=>c=>api.campusChoiceKey(g.scope,g.id,c);
-    const clearCampusGroup=g=>{for(const k of [...marked]){const v=api.campusChoiceInfo?.(k);if(v&&v.scope===g.scope&&v.id===g.id)marked.delete(k);}};
+    const clearCampusGroup=(g,dimension='all')=>{for(const k of [...marked]){const v=api.campusChoiceInfo?.(k);if(v&&v.scope===g.scope&&v.id===g.id&&(dimension==='all'||(dimension==='dates')===v.choice.startsWith('day-')))marked.delete(k);}};
     const clearAllCampus=()=>{resetType('Campus');for(const k of [...marked])if(api.campusChoiceInfo?.(k))marked.delete(k);};
     const campusCategorySelected=(g,id)=>api.campusCategoryFollowed({type:'Campus',campusId:g.id},id,[...marked],g.scope);
-    const resetCampusChoice=(g,ids)=>{clearCampusGroup(g);const key=getCampusChoice(g);if(!ids.length)marked.add(key('none'));else if(ids.length===g.categories.length)marked.add(key('all'));else for(const id of ids)marked.add(key(id));};
-    const campusTotal=()=>campusGroups.filter(g=>g.categories.some(c=>campusCategorySelected(g,c.id))).length;
+    const resetCampusChoice=(g,ids)=>{clearCampusGroup(g,'categories');const key=getCampusChoice(g);if(!ids.length)marked.add(key('none'));else if(ids.length===g.categories.length)marked.add(key('all'));else for(const id of ids)marked.add(key(id));};
+    const campusHasCategory=g=>g.categories.some(c=>campusCategorySelected(g,c.id));
+    const campusDateSelected=(g,date)=>campusHasCategory(g)&&api.campusDateFollowed({type:'Campus',campusId:g.id},date,[...marked],g.scope);
+    const resetCampusDates=(g,dates)=>{clearCampusGroup(g,'dates');const key=getCampusChoice(g);if(!dates.length)marked.add(key('day-none'));else if(dates.length!==g.dates.length)for(const d of dates)marked.add(key('day-'+d));};
+    const campusTotal=()=>campusGroups.filter(g=>g.dates.some(d=>campusDateSelected(g,d))).length;
     const sync=()=>{
       let any=0,whole=0;
       for(const [type,{input,children,status,regionChecks,regionAll}] of checks){
@@ -638,17 +641,19 @@
         if(type==='Campus'){
           const total=campusTotal(),hasSaved=[...marked].some(k=>api.campusChoiceInfo?.(k)?.choice!=='none'&&api.campusChoiceInfo?.(k));
           const enabled=full||num>0||hasSaved||total>0;
-          const complete=campusGroups.every(g=>g.categories.every(c=>campusCategorySelected(g,c.id)));
+          const complete=campusGroups.every(g=>g.categories.every(c=>campusCategorySelected(g,c.id))&&g.dates.every(d=>campusDateSelected(g,d)));
           const override=[...marked].some(k=>api.campusChoiceInfo?.(k)?.choice==='none');
           input.checked=campusGroups.length?complete&&enabled:full&&!override;
           input.indeterminate=enabled&&!input.checked;
           if(enabled)any++;if(full&&complete&&!override)whole++;
           status.textContent=campusGroups.length?total+'/'+campusGroups.length:enabled?'Desat':'';
-          for(const {g,control,rows,badge} of campusChecks){
-            const n=g.categories.filter(c=>campusCategorySelected(g,c.id)).length;
-            control.checked=n===g.categories.length;control.indeterminate=n>0&&!control.checked;
-            badge.textContent=g.scope==='l'?'Privat':n>0?(control.checked?'Tot':n+'/'+g.categories.length):'';
+          for(const {g,control,rows,dateRows,dateAll,badge} of campusChecks){
+            const n=g.categories.filter(c=>campusCategorySelected(g,c.id)).length,d=g.dates.filter(x=>campusDateSelected(g,x)).length;
+            control.checked=n===g.categories.length&&d===g.dates.length;control.indeterminate=d>0&&!control.checked;
+            badge.textContent=(g.scope==='l'?'Privat · ':'')+d+'/'+g.dates.length+' dies';
             for(const [id,el] of rows)el.checked=campusCategorySelected(g,id);
+            for(const [date,el] of dateRows)el.checked=campusDateSelected(g,date);
+            dateAll.checked=d>0&&d===g.dates.length;dateAll.indeterminate=d>0&&!dateAll.checked;
           }
           continue;
         }
@@ -705,29 +710,46 @@
         }
         for(const g of campusGroups){
           const groupId=g.scope+':'+g.id,wrap=document.createElement('div'),line=document.createElement('div'),detail=document.createElement('div'),expandCampus=document.createElement('button'),badge=document.createElement('small'),caret=document.createElement('span');
-          const whole=makeCheck(g.name,getCampusChoice(g)('all')),rows=new Map();
+          const whole=makeCheck(g.name,getCampusChoice(g)('all')),rows=new Map(),dateRows=new Map();
           wrap.className='zok-training-campus-group';line.className='zok-training-favorite-line';detail.className='zok-training-favorite-categories';
           whole.input.setAttribute('aria-label',g.name+(g.scope==='l'?' · Privat':''));
           whole.name.style.fontWeight='700';
           const format=d=>d.split('-').reverse().join('/');
           whole.row.title=format(g.startDate)+(g.endDate===g.startDate?'':' – '+format(g.endDate));
-          expandCampus.type='button';expandCampus.className='zok-training-favorite-expand';expandCampus.setAttribute('aria-label','Categories · '+g.name);
+          expandCampus.type='button';expandCampus.className='zok-training-favorite-expand';expandCampus.setAttribute('aria-label','Categories i dies · '+g.name);
           caret.setAttribute('aria-hidden','true');expandCampus.append(badge,caret);
           const toggle=()=>{detail.hidden=!openCampuses.has(groupId);expandCampus.setAttribute('aria-expanded',String(!detail.hidden));caret.textContent=detail.hidden?'⌄':'⌃';};
           expandCampus.addEventListener('click',()=>{if(openCampuses.has(groupId))openCampuses.delete(groupId);else openCampuses.add(groupId);toggle();});
-          whole.input.addEventListener('change',()=>{resetCampusChoice(g,whole.input.checked?g.categories.map(c=>c.id):[]);commit();});
+          whole.input.addEventListener('change',()=>{clearCampusGroup(g);resetCampusChoice(g,whole.input.checked?g.categories.map(c=>c.id):[]);commit();});
+          if(g.categories.some(c=>c.id!=='unspecified')||g.categories.length>1){const label=document.createElement('strong');label.className='zok-training-territory-heading';label.textContent='Categories';detail.append(label);}
           for(const c of g.categories){
             if(c.id==='unspecified'&&g.categories.length===1)continue;
             const child=makeCheck(c.label,getCampusChoice(g)(c.id));rows.set(c.id,child.input);
             child.input.setAttribute('aria-label',g.name+' · '+c.label);
             child.input.addEventListener('change',()=>{
               const ids=g.categories.filter(x=>x.id===c.id?child.input.checked:campusCategorySelected(g,x.id)).map(x=>x.id);
-              resetCampusChoice(g,ids);commit();
+              const previouslyFollowed=campusHasCategory(g);resetCampusChoice(g,ids);if(!previouslyFollowed&&ids.length&&!g.dates.some(d=>api.campusDateFollowed({type:'Campus',campusId:g.id},d,[...marked],g.scope)))clearCampusGroup(g,'dates');commit();
             });detail.append(child.row);
           }
-          line.append(whole.row);
-          if(rows.size)line.append(expandCampus);else{badge.className='zok-training-campus-badge';line.append(badge);}
-          wrap.append(line,detail);body.append(wrap);campusChecks.push({g,control:whole.input,rows,badge});toggle();
+          const datesHeading=document.createElement('strong');datesHeading.className='zok-training-territory-heading';datesHeading.textContent='Dies del campus';detail.append(datesHeading);
+          const master=makeCheck('Tots els dies',getCampusChoice(g)('day-all'));master.name.style.fontWeight='700';
+          master.input.setAttribute('aria-label',g.name+' · Tots els dies');detail.append(master.row);
+          master.input.addEventListener('change',()=>{
+            if(master.input.checked&&!campusHasCategory(g))resetCampusChoice(g,g.categories.map(c=>c.id));
+            resetCampusDates(g,master.input.checked?g.dates:[]);commit();
+          });
+          const dateFormat=new Intl.DateTimeFormat('ca-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+          for(const date of g.dates){
+            const label=dateFormat.format(new Date(date+'T12:00:00Z')),child=makeCheck(label,getCampusChoice(g)('day-'+date));
+            child.input.setAttribute('aria-label',g.name+' · '+label);dateRows.set(date,child.input);
+            child.input.addEventListener('change',()=>{
+              const dates=g.dates.filter(d=>d===date?child.input.checked:campusDateSelected(g,d));
+              if(child.input.checked&&!campusHasCategory(g))resetCampusChoice(g,g.categories.map(c=>c.id));
+              resetCampusDates(g,dates);commit();
+            });detail.append(child.row);
+          }
+          line.append(whole.row,expandCampus);
+          wrap.append(line,detail);body.append(wrap);campusChecks.push({g,control:whole.input,rows,dateRows,dateAll:master.input,badge});toggle();
         }
       }else for(const c of categories){
         const child=makeCheck(c.label,key(type,c.id));children.set(c.id,child.input);
