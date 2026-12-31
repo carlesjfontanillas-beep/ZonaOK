@@ -4,7 +4,7 @@ import projector from '../scripts/zonaok_alerts_cards.cjs';
 const date=n=>'2026-10-'+String(n).padStart(2,'0');
 let pid='123';
 function game(n,b=0,r=0,{t='HC:ALEVI:1',category='ALEVI',phase='regular',phaseEnded=false,final=true,y=0,who=pid}={}){
- return {id:'1|'+n+'|'+t,league:'1',match:String(n),date:date(n),time:'10:00',competition:phase==='short'?'COPA '+category:category+' OR 1',category,home:'CLUB A',away:'CLUB B',clubs:['CLUB','CLUB B'],teams:[t,'opponent:'+t],final,covered:true,state:final?'available':'',phase,phaseKey:phase,phaseEnded,cards:b||r?[[who,0,b,r,y]]:[]};
+ return {id:'1|'+n+'|'+t,league:'1',match:String(n),date:date(n),time:'10:00',competition:phase==='short'?'COPA '+category:category+' OR 1',category,home:'CLUB A',away:'CLUB B',clubs:['CLUB','CLUB B'],teams:[t,'opponent:'+t],final,covered:true,state:final?'available':'',...(final?{presence:[[],[]]}:{}),phase,phaseKey:phase,phaseEnded,cards:b||r?[[who,0,b,r,y]]:[]};
 }
 function calc(fed,matches){return computeAlerts({schema:'zonaok-cards-'+fed.toLowerCase()+'-v1',names:{'123':'Prova','HE:123':'Prova HE'},matches},fed,'2026-10-25')}
 let g=[game(1,1),game(2,1),game(3,1),game(4,1),game(5),game(6,1),game(7,1),game(8,1),game(9,0,0,{final:false})];

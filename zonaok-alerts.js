@@ -19,16 +19,26 @@ export function computeAlerts(packet,fed,day=today()){
  const group=(m,s)=>key(fed,teamKey(m,s));
  for(const m of matches)for(const s of [0,1]){const k=group(m,s);if(!timeline.has(k))timeline.set(k,[]);timeline.get(k).push(m);const f=key(m.phase||'regular',norm(m.competition),norm(team(m,s)));if(!fallbackTimeline.has(f))fallbackTimeline.set(f,[]);fallbackTimeline.get(f).push(m);}
  const after=(m,n)=>n.date>m.date||n.date===m.date&&m.time&&n.time&&n.time>m.time;
- function nextMatch(m,s){const same=timeline.get(group(m,s))||[],exact=fallbackTimeline.get(key(m.phase||'regular',norm(m.competition),norm(team(m,s))))||[];return [...new Set([...same,...exact.filter(n=>!n.id)])].filter(n=>n!==m&&after(m,n)).sort((a,b)=>dateKey(a).localeCompare(dateKey(b)))[0]||null;}
+ function candidates(m,s){const same=timeline.get(group(m,s))||[],exact=fallbackTimeline.get(key(m.phase||'regular',norm(m.competition),norm(team(m,s))))||[];return [...new Set([...same,...exact.filter(n=>!n.id)])].filter(n=>n!==m);}
+ function nextMatch(m,s){return candidates(m,s).filter(n=>after(m,n)).sort((a,b)=>dateKey(a).localeCompare(dateKey(b)))[0]||null;}
+ // FCP: a missing time or two indistinguishable fixtures cannot establish
+ // which match follows the sanction. No assertion from chronological guessing.
+ function ambiguousNext(m,s,next){
+  if(fed!=='HC')return false;
+  const rows=candidates(m,s);
+  if(rows.some(n=>n.date===m.date&&(!m.time||!n.time||n.time===m.time)))return true;
+  return !!next&&rows.some(n=>n!==next&&after(m,n)&&n.date===next.date&&(!next.time||!n.time||n.time===next.time));
+ }
  function event(pid,m,s,kind,count,history,cycle=0){
   const k=key(pid,m.id,s,kind,cycle);if(seen.has(k))return;seen.add(k);
   const next=nextMatch(m,s);
   const expired=m.phase==='short'&&m.phaseEnded&&!next&&!['red','red_review'].includes(kind);
   const old=kind!=='near'&&(expired||!!next&&next.final&&next.state!=='administrative');
-  alerts.push({id:k,pid,name:packet.names[pid]||'',fed,kind,count,cycle,team:team(m,s),club:club(m,s),category:m.category,competition:m.competition,match:m,side:s,next,old,expired,history:history.slice()});
+  const uncertain=ambiguousNext(m,s,next);
+  alerts.push({id:k,pid,name:packet.names[pid]||'',fed,kind,count,cycle,team:team(m,s),club:club(m,s),category:m.category,competition:m.competition,match:m,side:s,next:uncertain?null:next,old:uncertain?false:old,expired,history:history.slice(),...(uncertain?{pendingReason:'Calendari ambigu · partit pendent de confirmar'}:{})});
  }
  for(const m of matches){
-  if(!m.final||m.date>day||!m.id||!Array.isArray(m.cards)||seenMatches.has(m.id)||m.phase==='unverified')continue;
+  if(!m.final||m.date>day||!m.id||!Array.isArray(m.cards)||seenMatches.has(m.id)||m.phase==='unverified'||fed==='HC'&&m.state==='administrative')continue;
   seenMatches.add(m.id);
   const perMatch=new Set();
   for(const [pid,s,b,r,y] of m.cards){
@@ -76,12 +86,61 @@ export function computeAlerts(packet,fed,day=today()){
    event(pid,st.last,st.side,'near',st.carry,st.history,st.cycle+1);
   }
  }
+ if(fed==='HC'){
+  // FCP Bases 2026/27 art. 1.11.1(2)-(3), checked 31/12/2026:
+  // the absolute 10-blue-card jornada comes FIRST. The team cycle follows
+  // in a DIFFERENT consecutive jornada. The public compact packet has dates
+  // and team rosters, not a verified cross-category jornada or all possible
+  // memberships. One absent roster never proves the whole jornada served.
+  const generals=alerts.filter(a=>a.kind==='general');
+  for(const g of generals){
+   g.pendingReason='Jornada completa · pendent de verificar totes les categories';
+   for(const a of alerts){
+    if(a.pid!==g.pid||a.kind!=='cycle'||a.expired||a.match.phase==='short')continue;
+    // A prior team cycle with a match strictly before the general trigger
+    // cannot overlap that subsequent jornada. Preserve that independent check.
+    if(a.next&&a.next.date<g.match.date)continue;
+    // A team cycle triggered strictly after the general candidate's date
+    // is not a simultaneous trigger. Do not blanket-block later cycles.
+    if(g.next&&a.match.date>g.next.date)continue;
+    // For simultaneous/unresolved candidates do not choose a second match
+    // by calendar order alone: different dates may still be one jornada.
+    a.next=null;
+    a.pendingReason='Després de la jornada completa · partit pendent de confirmar';
+   }
+  }
+  // Even outside the 10-card case, a single roster must not appear
+  // as proof of two independent sanctions. A red of uncertain origin is
+  // left for review; otherwise the order requires independent evidence.
+  const absentByAct=new Map();
+  for(const a of alerts){
+   if(!a.next?.id||nextActaPresence(a,day)?.state!=='absent')continue;
+   const k=key(a.pid,a.next.id),list=absentByAct.get(k)||[];
+   list.push(a);absentByAct.set(k,list);
+  }
+  for(const list of absentByAct.values())if(list.length>1){
+   const unambiguous=list.filter(a=>a.kind!=='red_review');
+   for(const a of list)if(unambiguous.length!==1||a.kind==='red_review'){
+    a.pendingReason='Coincidència de possibles sancions · ordre pendent de verificar';
+   }
+  }
+  for(const a of alerts){
+   if(a.kind==='near')continue;
+   if(a.expired){a.old=true;continue;}
+   // Retain administrative outcomes in Històric, with a pending triangle:
+   // no acta, no proof, and no indefinitely active administrative badge.
+   if(a.next?.final&&a.next.state==='administrative'&&a.next.date<=day){a.old=true;continue;}
+   const check=nextActaPresence(a,day);
+   a.old=check?.state==='present'||check?.state==='absent';
+  }
+ }
  return alerts.sort((a,b)=>Number(a.old)-Number(b.old)||Number(a.kind==='near')-Number(b.kind==='near')||dateKey(b.match).localeCompare(dateKey(a.match))||a.name.localeCompare(b.name,'ca'));
 }
 // Check the exact next match and side, using the verified full-roster
 // projection. The absence of a disciplinary card alone is NOT evidence.
 export function nextActaPresence(a,day=today()){
  const n=a.next;if(a.kind==='near'||a.expired)return null;
+ if(a.fed==='HC'&&(a.pendingReason||a.kind==='general'))return {state:'pending',label:a.pendingReason||'Jornada completa · pendent de verificar totes les categories'};
  if(!n||!n.final||n.date>day||n.state==='administrative')return {state:'pending',label:n?.state==='administrative'?'Resultat administratiu · acta no verificable':n&&n.date<day?'Acta o resultat pendent':'Partit pendent'};
  const roster=n.presence,identity=teamKey(a.match,a.side),sides=[0,1].filter(i=>teamKey(n,i)===identity);
  if(n.state!=='available'||!n.id||sides.length!==1||!Array.isArray(roster)||roster.length!==2||!roster.every(x=>Array.isArray(x)&&x.every(pid=>typeof pid==='string'&&/^(?:HE:)?[1-9]\d*$/.test(pid))))return {state:'pending',label:'Acta pendent de verificar'};
@@ -423,8 +482,8 @@ function card(a){
  const check=nextActaPresence(a),href=n?.final?actLink(n,a.fed):'',actLinks=new Set();
  if(check||href){const line=make('div',null,'za-detail-presence');
   if(check)line.append(make('span',check.label));
-  if(href){actLinks.add(href);const l=make('a','Acta següent');l.href=href;l.title='Acta del partit següent';l.setAttribute('aria-label','Acta del partit següent');l.target='_blank';l.rel='noopener noreferrer';line.append(l)}detail.append(line);}
- if(a.kind==='general')detail.append(make('p','Revisa tota la jornada i categories.'));
+  if(href){actLinks.add(href);const label=a.kind==='general'?'Acta candidata':'Acta següent',title=a.kind==='general'?'Acta candidata · jornada completa no acreditada':'Acta del partit següent';const l=make('a',label);l.href=href;l.title=title;l.setAttribute('aria-label',title);l.target='_blank';l.rel='noopener noreferrer';line.append(l)}detail.append(line);}
+ if(a.kind==='general')detail.append(make('p','Cal contrastar tota la jornada. La sanció d’equip coincident va després, en una altra jornada.'));
  if(a.fed==='HC'&&a.kind==='red')detail.append(make('p','Jornada actual i següent · CCDE.'));
  if(a.match.phase==='short')detail.append(make('p','Fase final curta · protocol específic.'));
  const historyTeams=new Set(a.history.map(e=>team(e.m,e.s)+'|'+e.m.competition)),multiple=historyTeams.size>1;
