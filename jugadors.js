@@ -1101,13 +1101,35 @@ function comparePlayerMembershipAge(a,b){
 function playerStandingAge(m){
  return (playerAgeCategory(m.groupName)||playerAgeCategory(m.leagueName))?.rank??Infinity;
 }
+// A FECAPA league may contain multiple groups, while a player's membership
+// sometimes only names the parent category (e.g. "3ª CATALANA").
+// Scope all candidates to the same league and resolve by the official team ID.
+function playerStandingRowId(row){
+ return String(row.teamFilterId||row.filterId||row.filtro||row.teamId||'').trim();
+}
+function playerStandingMemberMatches(row,groupId,member){
+ const rowId=playerStandingRowId(row),memberId=String(member.teamFilterId||'').trim();
+ if(rowId&&memberId)return rowId===memberId;
+ const raw=String(row.team||''),display=zonaokStandingDisplayName(groupId,raw);
+ return !!member.teamName&&[raw,display].some(v=>v&&zokCategoryKey(v)===zokCategoryKey(member.teamName));
+}
 function playerStandingGroups(catalog,selected){
  const result=new Map();
  for(const m of selected){
-  const wanted=zokCategoryKey(m.groupName||m.leagueName),matches=Object.entries(catalog).filter(([id,g])=>String(g?.leagueId||id.split(':')[0])===String(m.leagueId)&&zokCategoryKey(g?.name)===wanted&&Array.isArray(g.standings)&&g.standings.length);
-  const match=matches.length===1?matches[0]:null;
-  const id=match?match[0]:m.leagueId+'|'+wanted;
-  if(!result.has(id))result.set(id,{id,group:match?.[1],name:m.groupName||m.leagueName,members:[]});
+  const wanted=zokCategoryKey(m.groupName||m.leagueName);
+  const candidates=Object.entries(catalog).filter(([id,g])=>String(g?.leagueId||id.split(':')[0])===String(m.leagueId)&&Array.isArray(g.standings)&&g.standings.length);
+  const exact=entries=>entries.filter(([,g])=>zokCategoryKey(g.name)===wanted);
+  const memberId=String(m.teamFilterId||'').trim();
+  const byId=memberId?candidates.filter(([,g])=>g.standings.some(r=>playerStandingRowId(r)===memberId)):[];
+  const byTeam=byId.length?byId:candidates.filter(([id,g])=>g.standings.some(r=>playerStandingMemberMatches(r,id,m)));
+  // A unique team match is sufficient even with a generic category name.
+  // If a team belongs to multiple published groups, require an exact group
+  // label; never pick an arbitrary group from the same league.
+  const scoped=byTeam.length?byTeam:exact(candidates);
+  const named=exact(scoped);
+  const match=scoped.length===1?scoped[0]:named.length===1?named[0]:null;
+  const id=match?match[0]:m.leagueId+'|'+wanted+'|'+(memberId||zokCategoryKey(m.teamName));
+  if(!result.has(id))result.set(id,{id,group:match?.[1],name:match?.[1]?.name||m.groupName||m.leagueName,members:[]});
   result.get(id).members.push(m);
  }
  return [...result.values()].sort((a,b)=>{
@@ -1116,11 +1138,7 @@ function playerStandingGroups(catalog,selected){
  });
 }
 function playerStandingTeamMatches(r,group){
- const raw=String(r.team||''),display=zonaokStandingDisplayName(group.id,raw);
- return group.members.some(m=>{
-  const id=String(r.teamFilterId||r.filterId||r.filtro||'');
-  return (id&&id===String(m.teamFilterId))||[raw,display].some(v=>zokCategoryKey(v)===zokCategoryKey(m.teamName));
- });
+ return group.members.some(m=>playerStandingMemberMatches(r,group.id,m));
 }
 async function renderPlayerStandings(selected,id,parent=root){
  const host=el('section','zok-jp-standings-panel');parent.append(host);
