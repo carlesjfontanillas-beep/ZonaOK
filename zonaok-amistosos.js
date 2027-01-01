@@ -1047,7 +1047,12 @@ function catalogFrom(rows){
     }).sort((a,b)=>cmp(a.label,b.label)),
  };
 }
+function tournamentCalendarMatch(r){
+ if(!r.tournament||provisionalBracket(r)||!isDay(r.date)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)||!r.home?.name||!r.away?.name||!r.id)throw Error('No hi ha data, hora i equips confirmats.');
+ return {date:r.date,time:r.time,home:r.home.name,away:r.away.name,category:[r.category,r.tournament.name,r.tournament.phase].filter(Boolean).join(' · '),venue:r.venue,uid:'zonaok-amistos-'+r.id+'@zonaok.local',source:r.tournament.name||'Torneig',url:'https://zonaok.github.io/torneigs',durationMinutes:r.durationMinutes??90};
+}
 function entryCalendar(r,kind,now=new Date()){
+ if(kind==='friendly'&&r.tournament){const exporter=typeof module!=='undefined'&&module.exports?require('./zonaok-calendar-export.js'):root.ZonaOKCalendarExport;return exporter.matchICS(tournamentCalendarMatch(r),now);}
  const row=kind==='training'?cleanTraining(r):cleanRow(r),compact=d=>d.toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
  const esc=v=>String(v).replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
  let start,end='';
@@ -1721,7 +1726,7 @@ function friendlyActions(r,onlyIfRecorded=false){
  const detail=button('Detall del partit','zok-home-acta zok-friendly-read');detail.setAttribute('aria-haspopup','dialog');
  const icon=make('span','zok-duel-button-glyph','⌕'),label=make('span','zok-duel-button-text','Detall del partit');icon.setAttribute('aria-hidden','true');detail.classList.add('zok-duel-button-layout');detail.replaceChildren(icon,document.createTextNode(' '),label);
  detail.onclick=e=>{e.stopPropagation();showPublicFriendlyDetails(r,detail);};
- const cal=button('▦ Calendari','zok-calendar-btn');cal.onclick=()=>downloadEntryCalendar(r,'friendly');
+ const cal=button('▦ Calendari','zok-calendar-btn');cal.type='button';cal.title='Afegir al calendari';cal.setAttribute('aria-label','Afegir al calendari: '+r.home.name+' contra '+r.away.name);cal.disabled=!isDay(r.date)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)||provisionalBracket(r);cal.onclick=e=>{e.stopPropagation();downloadEntryCalendar(r,'friendly');};
  actions.append(maps);
  if(!onlyIfRecorded||hasFriendlyMatchDetails(r)){actions.append(detail);actions.classList.add('zok-has-acta');}
  actions.append(cal);return actions;
@@ -1843,7 +1848,9 @@ function downloadEntryCalendar(r,kind){
  try{
    const name='ZonaOK-'+(kind==='training'?'entrenament':'amistos')+'-'+r.date+'.ics';
    if(!root.ZonaOKCalendarExport)throw Error('Actualitza ZonaOK per exportar el calendari.');
-   void root.ZonaOKCalendarExport.export(entryCalendar(r,kind),name,{notify:message=>{if(homeStatus)homeStatus.textContent=message;}});
+   const options={notify:message=>{if(homeStatus)homeStatus.textContent=message;}};
+   if(kind==='friendly'&&r.tournament){void root.ZonaOKCalendarExport.exportMatch(tournamentCalendarMatch(r),options);return;}
+   void root.ZonaOKCalendarExport.export(entryCalendar(r,kind),name,options);
  }catch(e){if(homeStatus)homeStatus.textContent=e.message||'No s’ha pogut preparar el calendari.';}
 }
 function homeDuration(minutes){

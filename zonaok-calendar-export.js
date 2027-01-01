@@ -2,6 +2,35 @@
 (function(root){
  'use strict';
  const MIME='text/calendar';
+ // Official league and confirmed tournament fixtures use a single VEVENT format.
+ const utc=d=>d.toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+ const esc=value=>String(value??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+ function fold(line){
+  const encoder=new TextEncoder();let out='',bytes=0;
+  for(const c of line){const n=encoder.encode(c).length;if(bytes+n>75){out+='\r\n ';bytes=1;}out+=c;bytes+=n;}
+  return out;
+ }
+ function madridTime(date,time){
+  if(!/^20\d{2}-\d{2}-\d{2}$/.test(date)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('No hi ha data i hora confirmades.');
+  const wanted=Date.parse(date+'T'+time+':00Z');
+  if(!Number.isFinite(wanted)||new Date(wanted).toISOString().slice(0,10)!==date)throw Error('No hi ha data i hora confirmades.');
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const localAsUTC=ms=>{
+   const parts=Object.fromEntries(fmt.formatToParts(new Date(ms)).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
+   return Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute);
+  };
+  const near=wanted-(localAsUTC(wanted)-wanted),actual=new Date(wanted-(localAsUTC(near)-near));
+  if(localAsUTC(actual.getTime())!==wanted)throw Error('No hi ha data i hora confirmades.');
+  return actual;
+ }
+ function matchICS({date,time,home,away,category,venue,uid,source,url,durationMinutes=90},now=new Date()){
+  const start=madridTime(date,time),end=new Date(start.getTime()+durationMinutes*60000);
+  if(!home||!away||!uid||!Number.isFinite(durationMinutes)||durationMinutes<=0)throw Error('No hi ha dades del partit confirmades.');
+  const description=['Partit d’hoquei patins','Competició: '+(category||'No indicada'),'Hora local: '+date+' '+time+' (Europe/Madrid)',...(venue?['Pista: '+venue,'Google Maps: https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue)]:[]),'Font: '+source].join('\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Partits//CA','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+esc(uid),'DTSTAMP:'+utc(now),'DTSTART:'+utc(start),'DTEND:'+utc(end),'SUMMARY:'+esc(home+' - '+away),'DESCRIPTION:'+esc(description),...(venue?['LOCATION:'+esc(venue)]:[]),...(url?['URL:'+url]:[]),'END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+ }
+ function matchFilename(row){return 'ZonaOK-'+row.date+'-'+row.time.replace(':','')+'.ics';}
+ function exportMatch(row,options){return exportCalendar(matchICS(row),matchFilename(row),options);}
  function isMobileApple(nav){
   return /iPhone|iPad|iPod/.test(nav?.userAgent||'')||(/Macintosh|MacIntel/.test((nav?.userAgent||'')+' '+(nav?.platform||''))&&Number(nav?.maxTouchPoints)>1);
  }
@@ -61,6 +90,6 @@
   }
   try{ordinaryDownload(data,name);return 'downloaded';}catch{fallback(data,name,file,notify);return 'fallback';}
  }
- if(typeof module==='object'&&module.exports)module.exports={isMobileApple,shareableFile,exportCalendar};
- else root.ZonaOKCalendarExport={export:exportCalendar};
+ if(typeof module==='object'&&module.exports)module.exports={isMobileApple,shareableFile,exportCalendar,matchICS,matchFilename,exportMatch};
+ else root.ZonaOKCalendarExport={export:exportCalendar,matchICS,matchFilename,exportMatch};
 })(typeof window==='object'?window:globalThis);

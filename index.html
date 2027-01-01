@@ -3514,70 +3514,16 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     else crest.append(el('span','crest-fallback',name.slice(0,1).toUpperCase()));
     side.append(crest,el('strong','',label));window.ZonaOKTeamLink?.bind(side,row,sideKey,label);return side;
   }
-  // Dates i hores de FECAPA estan en hora local Europe/Madrid.
-  // El fitxer ICS usa UTC real: evita desfasaments a l'estiu i a l'hivern.
-  function madridToUTC(iso,time){
-    const [year,month,day]=iso.split('-').map(Number);
-    const [hour,minute]=time.split(':').map(Number);
-    const wanted=Date.UTC(year,month-1,day,hour,minute);
-    const fmt=new Intl.DateTimeFormat('en-GB',{
-      timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',
-      hour:'2-digit',minute:'2-digit',hourCycle:'h23'
-    });
-    const localAsUTC=ms=>{
-      const parts=Object.fromEntries(fmt.formatToParts(new Date(ms)).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
-      return Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute);
-    };
-    let actual=wanted-(localAsUTC(wanted)-wanted);
-    actual=wanted-(localAsUTC(actual)-actual);
-    return new Date(actual);
-  }
-  const icsUTC=d=>d.toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
-  const icsText=value=>String(value??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
-  function icsFold(line){
-    // RFC 5545: continuaci\u00F3 de l\u00EDnies llargues (m\u00E0xim 75 octets).
-    const encoder=new TextEncoder();let result='',bytes=0;
-    for(const ch of line){
-      const count=encoder.encode(ch).length;
-      if(bytes+count>75){result+='\r\n ';bytes=1;}
-      result+=ch;bytes+=count;
-    }
-    return result;
-  }
   function mapsURL(venue){
     return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue);
   }
-  function calendarICS(r){
-    const start=madridToUTC(r.iso,r.time);
-    const end=new Date(start.getTime()+90*60000); // Durada estimada: 1 h 30 min.
-    const title=`${r.home} - ${r.away}`;
-    const description=[
-      'Partit d\u2019hoquei patins',
-      'Competici\u00F3: '+(r.competition||'No indicada'),
-      'Hora local: '+r.iso+' '+r.time+' (Europe/Madrid)',
-      ...(r.venue?['Pista: '+r.venue,'Google Maps: '+mapsURL(r.venue)]:[]),
-      'Font: Agenda FECAPA'
-    ].join('\n');
-    let hash=2166136261;
-    for(const ch of rowKey(r))hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
-    const lines=[
-      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Partits FECAPA//CA',
-      'CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
-      'UID:zonaok-'+r.iso.replace(/-/g,'')+'-'+hash.toString(16)+'@zonaok.local',
-      'DTSTAMP:'+icsUTC(new Date()),
-      'DTSTART:'+icsUTC(start),'DTEND:'+icsUTC(end),
-      'SUMMARY:'+icsText(title),
-      'DESCRIPTION:'+icsText(description),
-      ...(r.venue?['LOCATION:'+icsText(r.venue)]:[]),
-      'URL:'+AGENDA,
-      'END:VEVENT','END:VCALENDAR'
-    ];
-    return lines.map(icsFold).join('\r\n')+'\r\n';
-  }
   function addCalendar(r){
     if(!validDate(r.iso)||!validTime(r.time))return;
-    if(window.ZonaOKCalendarExport)void window.ZonaOKCalendarExport.export(calendarICS(r),'ZonaOK-'+r.iso+'-'+r.time.replace(':','')+'.ics');
-    else toast('Actualitza ZonaOK per exportar el calendari.');
+    if(!window.ZonaOKCalendarExport?.exportMatch)return toast('Actualitza ZonaOK per exportar el calendari.');
+    let hash=2166136261;
+    for(const ch of rowKey(r))hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
+    try{void window.ZonaOKCalendarExport.exportMatch({date:r.iso,time:r.time,home:r.home,away:r.away,category:r.competition,venue:r.venue,uid:'zonaok-'+r.iso.replace(/-/g,'')+'-'+hash.toString(16)+'@zonaok.local',source:'Agenda FECAPA',url:AGENDA});}
+    catch(e){toast(e.message||'No s’ha pogut preparar el calendari.');}
   }
   function inferLeague(r){const n=norm(r.competition);if(/ALEVI OR 0?3/.test(n))return '4789';if(/INFANTIL OR 0?10/.test(n))return '4786';if(/JUVENIL OR 0?6/.test(n))return '4784';return String(r.league||'');}
   function card(r,compact){
@@ -6262,7 +6208,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>
   <script defer src="zonaok-photo-editor.js?v=20261222-foto-pessic1"></script>
-  <link rel="stylesheet" href="zonaok-calendar-export.css?v=20261229-calendari1"><script defer src="zonaok-calendar-export.js?v=20261229-calendari1"></script><script defer src="zonaok-amistosos.js?v=20261229-mescomplet1"></script>
+  <link rel="stylesheet" href="zonaok-calendar-export.css?v=20261229-calendari1"><script defer src="zonaok-calendar-export.js?v=20270101-torneigcal1"></script><script defer src="zonaok-amistosos.js?v=20270101-torneigcal1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261225-he-video2"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>
