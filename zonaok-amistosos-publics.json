@@ -226,8 +226,8 @@
       "venue": "CEM Horta · Pista Eduard Toda (terratzo)",
       "date": "2027-01-02",
       "time": "13:40",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 0,
+      "awayScore": 5
     },
     {
       "id": "amistos-horta-20270102-1340-feliu",
@@ -245,8 +245,8 @@
       "venue": "CEM Horta · Pista Feliu i Codina (parquet)",
       "date": "2027-01-02",
       "time": "13:40",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "id": "amistos-horta-20270103-0900-toda",
@@ -473,6 +473,82 @@
       "venue": "CEM Horta · Pista Feliu i Codina (parquet)",
       "date": "2027-01-03",
       "time": "12:40",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "amistos-horta-2027-i-sf1",
+      "category": "Infantil",
+      "home": {
+        "name": "CP BLANES",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "away": {
+        "name": "CLUB HOQUEI VILA-SECA",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "venue": "CEM Horta · Pista Eduard Toda (terratzo)",
+      "date": "2027-01-02",
+      "time": "15:30",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "amistos-horta-2027-i-sf2",
+      "category": "Infantil",
+      "home": {
+        "name": "BARÇA",
+        "category": "INFANTIL OR  1",
+        "scope": "HC"
+      },
+      "away": {
+        "name": "IGUALADA HC",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "venue": "CEM Horta · Pista Feliu i Codina (parquet)",
+      "date": "2027-01-02",
+      "time": "15:30",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "amistos-horta-2027-i-78",
+      "category": "Infantil",
+      "home": {
+        "name": "UNIÓ ESPORTIVA D’HORTA B",
+        "category": "INFANTIL OR 9",
+        "scope": "HC"
+      },
+      "away": {
+        "name": "UNIÓ ESPORTIVA D’HORTA A",
+        "category": "INFANTIL OR 7",
+        "scope": "HC"
+      },
+      "venue": "CEM Horta · Pista Eduard Toda (terratzo)",
+      "date": "2027-01-02",
+      "time": "16:30",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "amistos-horta-2027-i-56",
+      "category": "Infantil",
+      "home": {
+        "name": "CH CALDES",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "away": {
+        "name": "PATÍ VIC",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "venue": "CEM Horta · Pista Feliu i Codina (parquet)",
+      "date": "2027-01-02",
+      "time": "16:30",
       "homeScore": null,
       "awayScore": null
     }
