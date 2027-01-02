@@ -1,6 +1,15 @@
 {
   "schema": "zonaok-torneig-resultats-v1",
-  "ranks": {},
+  "ranks": {
+    "i": {
+      "B": [
+        "BARÇA",
+        "CLUB HOQUEI VILA-SECA",
+        "PATÍ VIC",
+        "UNIÓ ESPORTIVA D’HORTA A"
+      ]
+    }
+  },
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -57,6 +66,20 @@
       "away": "CH CALDES",
       "homeScore": 1,
       "awayScore": 1
+    },
+    {
+      "id": "amistos-horta-20270102-1300-toda",
+      "home": "UNIÓ ESPORTIVA D’HORTA A",
+      "away": "PATÍ VIC",
+      "homeScore": 0,
+      "awayScore": 4
+    },
+    {
+      "id": "amistos-horta-20270102-1300-feliu",
+      "home": "BARÇA",
+      "away": "CLUB HOQUEI VILA-SECA",
+      "homeScore": 4,
+      "awayScore": 2
     }
   ]
 }
