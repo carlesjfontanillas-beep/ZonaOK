@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-horta-details-v1",
-  "checkedAt": "2027-01-02T14:42:50.880Z",
+  "checkedAt": "2027-01-02T15:17:35.378Z",
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -4133,9 +4133,7 @@
         "away": "IGUALADA"
       },
       "actaPath": "actes-horta-2027/amistos-horta-20270102-1340-feliu.pdf"
-    }
-  ],
-  "live": [
+    },
     {
       "id": "i-sf1",
       "phase": "Semifinal 1",
@@ -4146,11 +4144,14 @@
       "away": "CLUB HOQUEI VILA-SECA",
       "category": "Infantil",
       "homeScore": 1,
-      "awayScore": 0,
-      "status": "live",
-      "phaseLabel": "1a part · 06:12",
-      "checkedAt": "2027-01-02T14:42:50.880Z",
+      "awayScore": 2,
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/0e68eb09-dabb-49a4-aea0-198a46226c7c",
+      "actaCode": "SF1",
+      "actaAvailable": true,
+      "actaRead": true,
+      "videoUrl": null,
+      "videoCheckedAt": "2027-01-02T15:16:48.510Z",
+      "checkedAt": "2027-01-02T15:16:48.510Z",
       "lineups": {
         "home": [
           {
@@ -4219,7 +4220,7 @@
             "number": 7,
             "name": "Blai R.",
             "role": "",
-            "goals": 0
+            "goals": 2
           },
           {
             "number": 10,
@@ -4244,44 +4245,125 @@
       "staff": {
         "home": [
           {
-            "name": "Albert G."
+            "name": "Albert G.",
+            "role": "delegat"
           },
           {
-            "name": "Xavier L."
+            "name": "Xavier L.",
+            "role": "entrenador"
           }
         ],
         "away": [
           {
-            "name": "Andreu V."
+            "name": "Andreu V.",
+            "role": "delegat"
           },
           {
-            "name": "Alejandro D."
+            "name": "Alejandro D.",
+            "role": "entrenador"
           },
           {
-            "name": "Marc V."
+            "name": "Marc V.",
+            "role": "auxiliar"
           }
         ]
       },
       "events": [
         {
-          "part": "1A PART",
+          "part": "1a",
           "clock": "11:15",
           "team": "away",
           "type": "Falta d'equip"
         },
         {
-          "part": "1A PART",
+          "part": "1a",
           "clock": "11:01",
           "team": "home",
           "type": "Falta d'equip"
         },
         {
-          "part": "1A PART",
+          "part": "1a",
           "clock": "08:08",
           "team": "home",
           "type": "Gol",
           "number": 10,
           "name": "Ramon G."
+        },
+        {
+          "part": "1a",
+          "clock": "02:52",
+          "team": "away",
+          "type": "Gol",
+          "number": 7,
+          "name": "Blai R."
+        },
+        {
+          "part": "1a",
+          "clock": "01:13",
+          "team": null,
+          "type": "Fi de part"
+        },
+        {
+          "part": "2a",
+          "clock": "14:28",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "06:45",
+          "team": "away",
+          "type": "Gol",
+          "number": 7,
+          "name": "Blai R."
+        },
+        {
+          "part": "2a",
+          "clock": "06:09",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "04:21",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "03:47",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "02:41",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "01:02",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "00:35",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "00:22",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "00:00",
+          "team": null,
+          "type": "Fi de part"
         }
       ],
       "stats": [
@@ -4292,8 +4374,8 @@
         },
         {
           "label": "Faltes d'equip 2a part",
-          "home": "0",
-          "away": "0"
+          "home": "6",
+          "away": "2"
         },
         {
           "label": "Targetes blaves",
@@ -4316,9 +4398,42 @@
           "away": "0/0"
         }
       ],
-      "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T14:42:50.880Z"
-    },
+      "scorers": [
+        {
+          "number": 7,
+          "name": "Blai R.",
+          "team": "away",
+          "goals": 2
+        },
+        {
+          "number": 10,
+          "name": "Ramon G.",
+          "team": "home",
+          "goals": 1
+        }
+      ],
+      "periods": [
+        {
+          "label": "1a part",
+          "home": 1,
+          "away": 1
+        },
+        {
+          "label": "2a part",
+          "home": 0,
+          "away": 1
+        }
+      ],
+      "observations": "Cap",
+      "referees": null,
+      "sourceTeams": {
+        "home": "BLANES",
+        "away": "VILA-SECA"
+      },
+      "actaPath": "actes-horta-2027/i-sf1.pdf"
+    }
+  ],
+  "live": [
     {
       "id": "i-sf2",
       "phase": "Semifinal 2",
@@ -4328,11 +4443,11 @@
       "home": "BARÇA",
       "away": "IGUALADA HC",
       "category": "Infantil",
-      "homeScore": 1,
-      "awayScore": 2,
+      "homeScore": 2,
+      "awayScore": 3,
       "status": "live",
-      "phaseLabel": "1a part · 10:14",
-      "checkedAt": "2027-01-02T14:42:50.880Z",
+      "phaseLabel": "2a part · 00:08",
+      "checkedAt": "2027-01-02T15:17:35.378Z",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/1afdcec8-6724-4678-b4b7-f0f74a28b2f9",
       "lineups": {
         "home": [
@@ -4370,7 +4485,7 @@
             "number": 52,
             "name": "Gabriel E.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 57,
@@ -4426,7 +4541,7 @@
             "number": 67,
             "name": "Nil P.",
             "role": "",
-            "goals": 0
+            "goals": 1
           }
         ]
       },
@@ -4490,18 +4605,94 @@
           "type": "Gol",
           "number": 27,
           "name": "Egoitz V."
+        },
+        {
+          "part": "1A PART",
+          "clock": "08:09",
+          "team": "home",
+          "type": "Gol",
+          "number": 52,
+          "name": "Gabriel E."
+        },
+        {
+          "part": "1A PART",
+          "clock": "07:42",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "06:16",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "03:23",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "01:47",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2A PART",
+          "clock": "12:19",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2A PART",
+          "clock": "11:59",
+          "team": "away",
+          "type": "Gol",
+          "number": 67,
+          "name": "Nil P."
+        },
+        {
+          "part": "2A PART",
+          "clock": "11:31",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2A PART",
+          "clock": "11:07",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2A PART",
+          "clock": "08:58",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2A PART",
+          "clock": "02:39",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2A PART",
+          "clock": "01:21",
+          "team": "home",
+          "type": "Falta d'equip"
         }
       ],
       "stats": [
         {
           "label": "Faltes d'equip 1a part",
-          "home": "2",
-          "away": "0"
+          "home": "3",
+          "away": "3"
         },
         {
           "label": "Faltes d'equip 2a part",
-          "home": "0",
-          "away": "0"
+          "home": "3",
+          "away": "3"
         },
         {
           "label": "Targetes blaves",
@@ -4525,7 +4716,7 @@
         }
       ],
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T14:42:50.880Z"
+      "videoCheckedAt": "2027-01-02T15:17:13.353Z"
     }
   ]
 }
