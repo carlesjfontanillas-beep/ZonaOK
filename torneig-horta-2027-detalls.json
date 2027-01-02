@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-horta-details-v1",
-  "checkedAt": "2027-01-02T11:13:05.705Z",
+  "checkedAt": "2027-01-02T11:47:22.702Z",
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -2227,9 +2227,7 @@
         "away": "VIC"
       },
       "actaPath": "actes-horta-2027/amistos-horta-20270102-1100-feliu.pdf"
-    }
-  ],
-  "live": [
+    },
     {
       "id": "amistos-horta-20270102-1140-toda",
       "date": "2027-01-02",
@@ -2238,78 +2236,16 @@
       "phase": "Grup A",
       "home": "UNIÓ ESPORTIVA D’HORTA B",
       "away": "CP BLANES",
-      "homeScore": 0,
-      "awayScore": 3,
-      "status": "live",
       "category": "Infantil",
+      "homeScore": 0,
+      "awayScore": 4,
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/fc7b9abb-2622-4361-b45e-082e65a90223",
-      "phaseLabel": "2a part · 06:45",
-      "checkedAt": "2027-01-02T11:13:05.705Z",
+      "actaCode": "A3",
+      "actaAvailable": true,
+      "actaRead": true,
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T11:13:05.705Z",
-      "referees": null,
-      "events": [
-        {
-          "part": "1a part",
-          "clock": "11:32",
-          "team": "away",
-          "type": "Gol",
-          "number": 9,
-          "name": "Quique M."
-        },
-        {
-          "part": "1a part",
-          "clock": "10:11",
-          "team": "away",
-          "type": "Gol",
-          "number": 20,
-          "name": "Nil M."
-        },
-        {
-          "part": "1a part",
-          "clock": "00:31",
-          "team": "away",
-          "type": "Gol",
-          "number": 78,
-          "name": "Aleix L."
-        },
-        {
-          "part": "2a part",
-          "clock": "11:10",
-          "team": "home",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "2a part",
-          "clock": "11:07",
-          "team": "away",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "2a part",
-          "clock": "11:05",
-          "team": "away",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "2a part",
-          "clock": "11:03",
-          "team": "away",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "2a part",
-          "clock": "11:02",
-          "team": "away",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "2a part",
-          "clock": "08:10",
-          "team": "home",
-          "type": "Falta d'equip"
-        }
-      ],
+      "videoCheckedAt": "2027-01-02T11:47:10.553Z",
+      "checkedAt": "2027-01-02T11:47:10.553Z",
       "lineups": {
         "home": [
           {
@@ -2360,7 +2296,7 @@
             "number": 7,
             "name": "Pol G.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 9,
@@ -2409,21 +2345,107 @@
       "staff": {
         "home": [
           {
-            "name": "Juan Carlos R."
+            "name": "Juan Carlos R.",
+            "role": "entrenador"
           },
           {
-            "name": "Alberto G."
+            "name": "Alberto G.",
+            "role": "delegat"
           }
         ],
         "away": [
           {
-            "name": "Albert G."
+            "name": "Albert G.",
+            "role": "delegat"
           },
           {
-            "name": "Xavier L."
+            "name": "Xavier L.",
+            "role": "entrenador"
           }
         ]
       },
+      "events": [
+        {
+          "part": "1a",
+          "clock": "11:32",
+          "team": "away",
+          "type": "Gol",
+          "number": 9,
+          "name": "Quique M."
+        },
+        {
+          "part": "1a",
+          "clock": "10:11",
+          "team": "away",
+          "type": "Gol",
+          "number": 20,
+          "name": "Nil M."
+        },
+        {
+          "part": "1a",
+          "clock": "00:31",
+          "team": "away",
+          "type": "Gol",
+          "number": 78,
+          "name": "Aleix L."
+        },
+        {
+          "part": "1a",
+          "clock": "00:00",
+          "team": null,
+          "type": "Fi de part"
+        },
+        {
+          "part": "2a",
+          "clock": "11:10",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "11:07",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "11:05",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "11:03",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "11:02",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "08:10",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "00:47",
+          "team": "away",
+          "type": "Gol",
+          "number": 7,
+          "name": "Pol G."
+        },
+        {
+          "part": "2a",
+          "clock": "00:00",
+          "team": null,
+          "type": "Fi de part"
+        }
+      ],
       "stats": [
         {
           "label": "Faltes d'equip 1a part",
@@ -2455,7 +2477,52 @@
           "home": "0/0",
           "away": "0/0"
         }
-      ]
+      ],
+      "scorers": [
+        {
+          "number": 7,
+          "name": "Pol G.",
+          "team": "away",
+          "goals": 1
+        },
+        {
+          "number": 9,
+          "name": "Quique M.",
+          "team": "away",
+          "goals": 1
+        },
+        {
+          "number": 20,
+          "name": "Nil M.",
+          "team": "away",
+          "goals": 1
+        },
+        {
+          "number": 78,
+          "name": "Aleix L.",
+          "team": "away",
+          "goals": 1
+        }
+      ],
+      "periods": [
+        {
+          "label": "1a part",
+          "home": 0,
+          "away": 3
+        },
+        {
+          "label": "2a part",
+          "home": 0,
+          "away": 1
+        }
+      ],
+      "observations": "Cap",
+      "referees": null,
+      "sourceTeams": {
+        "home": "UEH B",
+        "away": "BLANES"
+      },
+      "actaPath": "actes-horta-2027/amistos-horta-20270102-1140-toda.pdf"
     },
     {
       "id": "amistos-horta-20270102-1140-feliu",
@@ -2465,56 +2532,16 @@
       "phase": "Grup A",
       "home": "IGUALADA HC",
       "away": "CH CALDES",
-      "homeScore": 0,
-      "awayScore": 1,
-      "status": "live",
       "category": "Infantil",
+      "homeScore": 1,
+      "awayScore": 1,
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/3e2e049b-9715-4e12-986d-e202c9cfcb0c",
-      "phaseLabel": "2a part · 11:29",
-      "checkedAt": "2027-01-02T11:13:05.705Z",
+      "actaCode": "A4",
+      "actaAvailable": true,
+      "actaRead": true,
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T11:13:05.705Z",
-      "referees": "Pau Rodríguez",
-      "events": [
-        {
-          "part": "1a part",
-          "clock": "11:58",
-          "team": "away",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "1a part",
-          "clock": "07:49",
-          "team": "home",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "1a part",
-          "clock": "03:31",
-          "team": "home",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "1a part",
-          "clock": "02:01",
-          "team": "away",
-          "type": "Falta d'equip"
-        },
-        {
-          "part": "1a part",
-          "clock": "01:02",
-          "team": "away",
-          "type": "Gol",
-          "number": 5,
-          "name": "Biel B."
-        },
-        {
-          "part": "2a part",
-          "clock": "15:34",
-          "team": "home",
-          "type": "Falta d'equip"
-        }
-      ],
+      "videoCheckedAt": "2027-01-02T11:47:10.553Z",
+      "checkedAt": "2027-01-02T11:47:10.553Z",
       "lineups": {
         "home": [
           {
@@ -2557,7 +2584,7 @@
             "number": 67,
             "name": "Nil P.",
             "role": "",
-            "goals": 0
+            "goals": 1
           }
         ],
         "away": [
@@ -2626,30 +2653,109 @@
       "staff": {
         "home": [
           {
-            "name": "Bruno P."
+            "name": "Susana C.",
+            "role": "delegat"
           },
           {
-            "name": "Susana C."
+            "name": "Jaume G.",
+            "role": "entrenador"
           },
           {
-            "name": "Jaume G."
+            "name": "Bruno P.",
+            "role": "auxiliar"
           }
         ],
         "away": [
           {
-            "name": "Oriol V."
+            "name": "Jordi M.",
+            "role": "delegat"
           },
           {
-            "name": "Jordi M."
+            "name": "Montserrat F.",
+            "role": "auxiliar"
           },
           {
-            "name": "Sergi R."
+            "name": "Oriol V.",
+            "role": "entrenador"
           },
           {
-            "name": "Montserrat F."
+            "name": "Sergi R.",
+            "role": "delegat"
           }
         ]
       },
+      "events": [
+        {
+          "part": "1a",
+          "clock": "11:58",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a",
+          "clock": "07:49",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a",
+          "clock": "03:31",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a",
+          "clock": "02:01",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a",
+          "clock": "01:02",
+          "team": "away",
+          "type": "Gol",
+          "number": 5,
+          "name": "Biel B."
+        },
+        {
+          "part": "1a",
+          "clock": "00:00",
+          "team": null,
+          "type": "Fi de part"
+        },
+        {
+          "part": "2a",
+          "clock": "15:34",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "07:06",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "00:26",
+          "team": "home",
+          "type": "Gol",
+          "number": 67,
+          "name": "Nil P."
+        },
+        {
+          "part": "2a",
+          "clock": "00:00",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a",
+          "clock": "00:00",
+          "team": null,
+          "type": "Fi de part"
+        }
+      ],
       "stats": [
         {
           "label": "Faltes d'equip 1a part",
@@ -2658,7 +2764,7 @@
         },
         {
           "label": "Faltes d'equip 2a part",
-          "home": "1",
+          "home": "3",
           "away": "0"
         },
         {
@@ -2681,7 +2787,41 @@
           "home": "0/0",
           "away": "0/0"
         }
-      ]
+      ],
+      "scorers": [
+        {
+          "number": 5,
+          "name": "Biel B.",
+          "team": "away",
+          "goals": 1
+        },
+        {
+          "number": 67,
+          "name": "Nil P.",
+          "team": "home",
+          "goals": 1
+        }
+      ],
+      "periods": [
+        {
+          "label": "1a part",
+          "home": 0,
+          "away": 1
+        },
+        {
+          "label": "2a part",
+          "home": 1,
+          "away": 0
+        }
+      ],
+      "observations": "Cap",
+      "referees": "Pau Rodríguez",
+      "sourceTeams": {
+        "home": "IGUALADA",
+        "away": "CALDES"
+      },
+      "actaPath": "actes-horta-2027/amistos-horta-20270102-1140-feliu.pdf"
     }
-  ]
+  ],
+  "live": []
 }
