@@ -595,7 +595,7 @@
     return link;
   }
   function buildCard(row, friendlyBadge, friendlyMore, friendlyActions) {
-    if(activePeriod==='live')row=window.ZonaOKLiveIncidents?.overlayScore(row)||row;
+    if(activePeriod==='live'&&!friendlyBadge)row=window.ZonaOKLiveIncidents?.overlayScore(row)||row;
     const card = make('article', 'match gray');
     card.classList.add('zok-recent-card');
     window.ZonaOKApplyFavoriteCardColor?.(card,row);
@@ -613,6 +613,8 @@
       const extra=make('div','zok-friendly-header-extra');extra.append(friendlyBadge,friendlyMore);top.append(extra);
       const teams=make('div','teams'),center=make('div','middle');
       center.append(make('strong','score',validResult(row)?Number(row.homeScore)+' : '+Number(row.awayScore):'– : –'));
+      if(row.friendlyLive){card.classList.add('zok-live-card');if(validResult(row))card.classList.add('zok-live-score');const status=make('small','zok-recent-live is-live'),dot=make('span','zok-live-dot');dot.setAttribute('aria-hidden','true');status.append(dot,make('span','',row.friendlyLive.phaseLabel==='Descans'?'Descans':'En joc'));status.title=row.friendlyLive.official?'Marcador provisional · UE Horta':'Partit en joc';center.append(status);}
+      else if(row.friendlyFinal)center.append(make('small','score-note','Final'));
       teams.append(buildTeam(row.home,row.homeLogo,row,'home'),center,buildTeam(row.away,row.awayLogo,row,'away'));
       card.append(top,teams);if(friendlyActions)card.append(friendlyActions);return card;
     }
@@ -681,7 +683,7 @@
 
   function updateClubOptions() {
     const clubs = new Map();
-    for (const r of matches) for (const [name, logo] of [[r.home,r.homeLogo],[r.away,r.awayLogo]]) {
+    for (const r of [...matches,...(activePeriod==='live'?(window.ZonaOKFriendlies?.liveResultFixtures?.()||[]):[])]) for (const [name, logo] of [[r.home,r.homeLogo],[r.away,r.awayLogo]]) {
       const k=teamKey(name,logo,r,name===r.home?'home':'away');
       const label = teamLabel(name,k,r,name===r.home?'home':'away');
       const isUnresolvedCode = /^[A-Z0-9]{2,6}$/.test(norm(label)) && !clubOf(label);
@@ -754,7 +756,7 @@
   }
   function updateCategoryOptions(){
     const club=clubFilter.value;
-    availableCategories=categoryChoices(matches.filter(r=>clubMatches(r,club)));
+    availableCategories=categoryChoices([...matches,...(activePeriod==='live'?(window.ZonaOKFriendlies?.liveResultFixtures?.()||[]):[])].filter(r=>clubMatches(r,club)));
     categoryFilter._zokDraw?.();
   }
 

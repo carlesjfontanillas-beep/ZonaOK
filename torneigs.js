@@ -269,6 +269,8 @@ if(typeof document!=='undefined')(()=>{
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
+ let hortaDetails=null,hortaDetailModule=null;
+ const hortaDetailReader=()=>import('./zonaok-horta-detall.js?v=20270102-horta1');
  let localTournaments=[],archive=null,archiveDraftId=null;
  const archiveDraftIds=new Set(['vi-nadal-horta-2027','geieg-la-bola-2026','reus-deportiu-2026','patins-de-gel-4x4-caldes-2026','copa-ok-3x3-2027'].map(id=>'copia-'+id));
  async function loadCanonical(){
@@ -650,6 +652,7 @@ if(typeof document!=='undefined')(()=>{
     drawStandings(stage,c,title,fixtures,qualified);
     for(const f of fixtures){
      const row=elt('article',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'zok-t-public-duel');
+     const hortaMatch=publicView&&selected===hortaId&&f.home&&f.away, live=hortaMatch&&!f.result?hortaDetailModule?.hortaLiveState(hortaDetails,f.id,f.home,f.away):null;
      row.dataset.fixtureId=f.id;
      if(publicView||draft?.id){row.dataset.zokColorFixture='1';tintCard(row,publicView?selected:draft.id,c,f);}
      if(showFlow&&score(f.result)&&!f.provisional)row.classList.add('zok-t-complete');
@@ -657,7 +660,7 @@ if(typeof document!=='undefined')(()=>{
      const local=elt('div',null,'zok-t-duel-side'), visit=elt('div',null,'zok-t-duel-side');
      local.append(elt('small','Local'),elt('strong',displayTeam(c,f.home)||label(f.homeRef),!f.provisional&&f.winner&&same(f.winner,f.home)?'zok-t-winner':null));
      visit.append(elt('small','Visitant'),elt('strong',displayTeam(c,f.away)||label(f.awayRef),!f.provisional&&f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
-     duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:'vs','zok-t-duel-score'),visit);
+     duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:live?live.homeScore+'–'+live.awayScore:'vs','zok-t-duel-score'),visit);
      if(title==='Final')row.classList.add('zok-t-final');
      row.append(dt);if(f.homeRef||f.awayRef||f.home||f.away||f.phase!=='Grup únic')row.append(duel);
      if(f.result?.confirmedScore===true&&c.points?.directWin===1&&[f.result.homePoints,f.result.awayPoints].every(Number.isInteger))row.append(elt('small','FD: '+(f.result.directWinner==='tie'?'empat':f.result.directWinner==='home'?displayTeam(c,f.home):f.result.directWinner==='away'?displayTeam(c,f.away):'pendent de confirmar')+' · Punts: '+f.result.homePoints+'–'+f.result.awayPoints));
@@ -666,6 +669,12 @@ if(typeof document!=='undefined')(()=>{
      else if(!f.home||!f.away){
       if(f.homeRef||f.awayRef)row.append(elt('small','Pendent de la classificació o del desempat'));
       else if(f.phase!=='Grup únic')row.append(elt('small','El programa no indica els equips.'));
+     }
+     if(hortaMatch&&host===$('bracket')&&(f.result||live)){
+      if(live){const b=elt('span','● En joc · '+(live.phaseLabel||'Provisional'),'zok-t-horta-live');row.append(b);}
+      const btn=elt('button','Detall / Acta','zok-t-horta-detail-button');btn.type='button';
+      btn.onclick=()=>void hortaDetailReader().then(m=>m.openHortaDetail(f.id,{home:f.home,away:f.away,category:c.label,phase:f.phase,date:f.date,time:f.time,venue:f.venue},btn)).catch(()=>{btn.textContent='Detall no disponible';});
+      row.append(btn);
      }
      if(inApp&&selected&&host===$('bracket')&&f.date&&(f.home||f.away||f.homeRef||f.awayRef)){
       const click=elt('button',null,'zok-t-fixture-open'),hint=elt('small',null,'zok-t-fixture-notice');
@@ -1416,6 +1425,7 @@ if(typeof document!=='undefined')(()=>{
    }
    if(!base)throw Error('Programa de l’Horta no disponible.');
    const resultats=base.officialResults;
+   try{hortaDetailModule=await hortaDetailReader();hortaDetails=await hortaDetailModule.readHortaPacket();}catch{hortaDetails=null;}
    const [manifest,worker]=await Promise.allSettled([pull('zonaok-amistosos-publics.json'),pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies')]);
    if(manifest.status==='fulfilled'||worker.status==='fulfilled'){
     feed=new Map([...(manifest.value?.rows||[]),...(worker.value?.rows||[])].map(r=>[r.id,r]));
