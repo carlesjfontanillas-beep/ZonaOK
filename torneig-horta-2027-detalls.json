@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-horta-details-v1",
-  "checkedAt": "2027-01-02T10:46:20Z",
+  "checkedAt": "2027-01-02T11:13:05.705Z",
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -2239,22 +2239,16 @@
       "home": "UNIÓ ESPORTIVA D’HORTA B",
       "away": "CP BLANES",
       "homeScore": 0,
-      "awayScore": 1,
+      "awayScore": 3,
       "status": "live",
       "category": "Infantil",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/fc7b9abb-2622-4361-b45e-082e65a90223",
-      "phaseLabel": "1a part · 10:01",
-      "checkedAt": "2027-01-02T10:46:20Z",
+      "phaseLabel": "2a part · 06:45",
+      "checkedAt": "2027-01-02T11:13:05.705Z",
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T10:46:20Z",
+      "videoCheckedAt": "2027-01-02T11:13:05.705Z",
       "referees": null,
       "events": [
-        {
-          "part": "1a part",
-          "clock": "14:04",
-          "team": "away",
-          "type": "Falta d'equip"
-        },
         {
           "part": "1a part",
           "clock": "11:32",
@@ -2262,6 +2256,58 @@
           "type": "Gol",
           "number": 9,
           "name": "Quique M."
+        },
+        {
+          "part": "1a part",
+          "clock": "10:11",
+          "team": "away",
+          "type": "Gol",
+          "number": 20,
+          "name": "Nil M."
+        },
+        {
+          "part": "1a part",
+          "clock": "00:31",
+          "team": "away",
+          "type": "Gol",
+          "number": 78,
+          "name": "Aleix L."
+        },
+        {
+          "part": "2a part",
+          "clock": "11:10",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a part",
+          "clock": "11:07",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a part",
+          "clock": "11:05",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a part",
+          "clock": "11:03",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a part",
+          "clock": "11:02",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a part",
+          "clock": "08:10",
+          "team": "home",
+          "type": "Falta d'equip"
         }
       ],
       "lineups": {
@@ -2332,7 +2378,7 @@
             "number": 20,
             "name": "Nil M.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 77,
@@ -2344,7 +2390,7 @@
             "number": 78,
             "name": "Aleix L.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 88,
@@ -2382,12 +2428,12 @@
         {
           "label": "Faltes d'equip 1a part",
           "home": "0",
-          "away": "1"
+          "away": "0"
         },
         {
           "label": "Faltes d'equip 2a part",
-          "home": "0",
-          "away": "0"
+          "home": "2",
+          "away": "4"
         },
         {
           "label": "Targetes blaves",
@@ -2420,16 +2466,55 @@
       "home": "IGUALADA HC",
       "away": "CH CALDES",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 1,
       "status": "live",
       "category": "Infantil",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/3e2e049b-9715-4e12-986d-e202c9cfcb0c",
-      "phaseLabel": "1a part · 15:05",
-      "checkedAt": "2027-01-02T10:46:20Z",
+      "phaseLabel": "2a part · 11:29",
+      "checkedAt": "2027-01-02T11:13:05.705Z",
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T10:46:20Z",
+      "videoCheckedAt": "2027-01-02T11:13:05.705Z",
       "referees": "Pau Rodríguez",
-      "events": [],
+      "events": [
+        {
+          "part": "1a part",
+          "clock": "11:58",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "07:49",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "03:31",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "02:01",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "01:02",
+          "team": "away",
+          "type": "Gol",
+          "number": 5,
+          "name": "Biel B."
+        },
+        {
+          "part": "2a part",
+          "clock": "15:34",
+          "team": "home",
+          "type": "Falta d'equip"
+        }
+      ],
       "lineups": {
         "home": [
           {
@@ -2492,7 +2577,7 @@
             "number": 5,
             "name": "Biel B.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 7,
@@ -2568,12 +2653,12 @@
       "stats": [
         {
           "label": "Faltes d'equip 1a part",
-          "home": "0",
-          "away": "0"
+          "home": "2",
+          "away": "2"
         },
         {
           "label": "Faltes d'equip 2a part",
-          "home": "0",
+          "home": "1",
           "away": "0"
         },
         {
