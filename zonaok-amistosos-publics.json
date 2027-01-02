@@ -511,8 +511,8 @@
       "venue": "CEM Horta · Pista Feliu i Codina (parquet)",
       "date": "2027-01-02",
       "time": "15:30",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 2,
+      "awayScore": 3
     },
     {
       "id": "amistos-horta-2027-i-78",
@@ -549,6 +549,44 @@
       "venue": "CEM Horta · Pista Feliu i Codina (parquet)",
       "date": "2027-01-02",
       "time": "16:30",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "amistos-horta-2027-i-34",
+      "category": "Infantil",
+      "home": {
+        "name": "CP BLANES",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "away": {
+        "name": "BARÇA",
+        "category": "INFANTIL OR  1",
+        "scope": "HC"
+      },
+      "venue": "CEM Horta · Pista Eduard Toda (terratzo)",
+      "date": "2027-01-02",
+      "time": "17:30",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "amistos-horta-2027-i-final",
+      "category": "Infantil",
+      "home": {
+        "name": "CLUB HOQUEI VILA-SECA",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "away": {
+        "name": "IGUALADA HC",
+        "category": "Infantil",
+        "scope": "HC"
+      },
+      "venue": "CEM Horta · Pista Eduard Toda (terratzo)",
+      "date": "2027-01-02",
+      "time": "19:00",
       "homeScore": null,
       "awayScore": null
     }
