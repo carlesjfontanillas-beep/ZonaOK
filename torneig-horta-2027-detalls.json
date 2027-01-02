@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-horta-details-v1",
-  "checkedAt": "2027-01-02T12:49:53.196Z",
+  "checkedAt": "2027-01-02T13:11:02.182Z",
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -3530,15 +3530,48 @@
       "away": "CH CALDES",
       "category": "Infantil",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 2,
       "status": "live",
-      "checkedAt": "2027-01-02T12:49:53.196Z",
-      "events": [],
+      "checkedAt": "2027-01-02T13:11:02.182Z",
+      "events": [
+        {
+          "part": "1A PART",
+          "clock": "12:02",
+          "team": "away",
+          "type": "Gol",
+          "number": 7,
+          "name": "Oriol F."
+        },
+        {
+          "part": "1A PART",
+          "clock": "08:35",
+          "team": "home",
+          "type": "Falta d'equip",
+          "number": 5,
+          "name": "Hector B."
+        },
+        {
+          "part": "1A PART",
+          "clock": "01:28",
+          "team": "away",
+          "type": "Gol",
+          "number": 11,
+          "name": "Oleguer C."
+        },
+        {
+          "part": "1A PART",
+          "clock": "00:00",
+          "team": "away",
+          "type": "Falta d'equip",
+          "number": 11,
+          "name": "Oleguer C."
+        }
+      ],
       "stats": [
         {
           "label": "Faltes d'equip 1a part",
-          "home": "0",
-          "away": "0"
+          "home": "1",
+          "away": "1"
         },
         {
           "label": "Faltes d'equip 2a part",
@@ -3567,8 +3600,8 @@
         }
       ],
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T12:49:53.196Z",
-      "phaseLabel": "1a part · 14:05",
+      "videoCheckedAt": "2027-01-02T13:11:02.182Z",
+      "phaseLabel": "2a part · 15:36",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/aa1bd26d-d594-4e37-b173-7742bccf167d",
       "lineups": {
         "home": [
@@ -3638,7 +3671,7 @@
             "number": 7,
             "name": "Oriol F.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 8,
@@ -3656,7 +3689,7 @@
             "number": 11,
             "name": "Oleguer C.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 22,
@@ -3713,15 +3746,56 @@
       "away": "IGUALADA HC",
       "category": "Infantil",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 1,
       "status": "live",
-      "checkedAt": "2027-01-02T12:49:53.196Z",
-      "events": [],
+      "checkedAt": "2027-01-02T13:11:02.182Z",
+      "events": [
+        {
+          "part": "1A PART",
+          "clock": "15:50",
+          "team": "away",
+          "type": "Gol",
+          "number": 38,
+          "name": "Marc B."
+        },
+        {
+          "part": "1A PART",
+          "clock": "10:44",
+          "team": "home",
+          "type": "Penal · fallada",
+          "number": 77,
+          "name": "Uriel V."
+        },
+        {
+          "part": "1A PART",
+          "clock": "04:03",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "02:27",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "00:35",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "00:00",
+          "team": "home",
+          "type": "Falta d'equip"
+        }
+      ],
       "stats": [
         {
           "label": "Faltes d'equip 1a part",
-          "home": "0",
-          "away": "0"
+          "home": "3",
+          "away": "1"
         },
         {
           "label": "Faltes d'equip 2a part",
@@ -3745,13 +3819,13 @@
         },
         {
           "label": "Penals (marcats/llançats)",
-          "home": "0/0",
+          "home": "0/1",
           "away": "0/0"
         }
       ],
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T12:49:53.196Z",
-      "phaseLabel": "1a part · 16:00",
+      "videoCheckedAt": "2027-01-02T13:11:02.182Z",
+      "phaseLabel": "2a part · 14:45",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/e6066c0c-3c81-4d52-b1cd-c933229cef05",
       "referees": "Pau Rodríguez",
       "lineups": {
@@ -3822,7 +3896,7 @@
             "number": 38,
             "name": "Marc B.",
             "role": "",
-            "goals": 0
+            "goals": 1
           },
           {
             "number": 57,
