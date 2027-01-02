@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-horta-details-v1",
-  "checkedAt": "2027-01-02T10:12:38Z",
+  "checkedAt": "2027-01-02T10:17:20Z",
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -1417,12 +1417,12 @@
       "home": "UNIÓ ESPORTIVA D’HORTA A",
       "away": "CLUB HOQUEI VILA-SECA",
       "homeScore": 0,
-      "awayScore": 2,
+      "awayScore": 3,
       "status": "live",
       "category": "Infantil",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/c4dc08ef-1b5c-4b54-b73a-af9f8f6bf2b4",
-      "phaseLabel": "Descans",
-      "checkedAt": "2027-01-02T10:12:38Z",
+      "phaseLabel": "2a part · 12:51",
+      "checkedAt": "2027-01-02T10:17:20Z",
       "referees": null,
       "videoUrl": null,
       "videoCheckedAt": "2027-01-02T10:12:38Z",
@@ -1478,6 +1478,26 @@
           "type": "Gol",
           "number": 2,
           "name": "Pol Robert S."
+        },
+        {
+          "part": "2a part",
+          "clock": "15:34",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a part",
+          "clock": "14:06",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "2a part",
+          "clock": "13:54",
+          "team": "away",
+          "type": "Gol",
+          "number": 3,
+          "name": "Martí M."
         }
       ],
       "lineups": {
@@ -1554,7 +1574,7 @@
             "number": 3,
             "name": "Martí M.",
             "role": "",
-            "goals": 1
+            "goals": 2
           },
           {
             "number": 7,
@@ -1614,8 +1634,8 @@
         },
         {
           "label": "Faltes d'equip 2a part",
-          "home": "0",
-          "away": "0"
+          "home": "1",
+          "away": "1"
         },
         {
           "label": "Targetes blaves",
@@ -1648,15 +1668,15 @@
       "home": "BARÇA",
       "away": "PATÍ VIC",
       "homeScore": 2,
-      "awayScore": 0,
+      "awayScore": 1,
       "status": "live",
       "category": "Infantil",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/aa748523-3d91-41fc-a985-2617671284a0",
-      "phaseLabel": "1a part · 02:25",
-      "checkedAt": "2027-01-02T10:12:38Z",
+      "phaseLabel": "Descans",
+      "checkedAt": "2027-01-02T10:17:20Z",
       "referees": "MUIÑOS DURAN, ZIUMA",
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T10:12:38Z",
+      "videoCheckedAt": "2027-01-02T10:17:20Z",
       "events": [
         {
           "part": "1a part",
@@ -1741,6 +1761,26 @@
           "type": "Blava",
           "number": 48,
           "name": "Èric S."
+        },
+        {
+          "part": "1a part",
+          "clock": "01:51",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "00:42",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "00:26",
+          "team": "away",
+          "type": "Gol",
+          "number": 87,
+          "name": "Jan Biel C."
         }
       ],
       "lineups": {
@@ -1829,7 +1869,7 @@
             "number": 87,
             "name": "Jan Biel C.",
             "role": "",
-            "goals": 0
+            "goals": 1
           }
         ]
       },
@@ -1857,8 +1897,8 @@
       "stats": [
         {
           "label": "Faltes d'equip 1a part",
-          "home": "5",
-          "away": "5"
+          "home": "6",
+          "away": "6"
         },
         {
           "label": "Faltes d'equip 2a part",
