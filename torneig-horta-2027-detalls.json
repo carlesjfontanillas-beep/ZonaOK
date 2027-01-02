@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-horta-details-v1",
-  "checkedAt": "2027-01-02T11:47:22.702Z",
+  "checkedAt": "2027-01-02T12:15:22.255Z",
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -2823,5 +2823,459 @@
       "actaPath": "actes-horta-2027/amistos-horta-20270102-1140-feliu.pdf"
     }
   ],
-  "live": []
+  "live": [
+    {
+      "id": "amistos-horta-20270102-1300-toda",
+      "date": "2027-01-02",
+      "time": "13:00",
+      "venue": "Pista Eduard Toda (terratzo)",
+      "phase": "Grup B",
+      "home": "UNIÓ ESPORTIVA D’HORTA A",
+      "away": "PATÍ VIC",
+      "category": "Infantil",
+      "homeScore": 0,
+      "awayScore": 3,
+      "status": "live",
+      "phaseLabel": "Descans",
+      "checkedAt": "2027-01-02T12:15:22.255Z",
+      "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/6dd8dfd6-609e-4abb-bcc1-673f18a2959f",
+      "referees": "Pau Aguilar",
+      "lineups": {
+        "home": [
+          {
+            "number": 6,
+            "name": "Marti F.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 12,
+            "name": "Theo B.",
+            "role": "C",
+            "goals": 0
+          },
+          {
+            "number": 14,
+            "name": "Biel S.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 21,
+            "name": "Oriol J.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 23,
+            "name": "Jordi C.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 27,
+            "name": "Bernat M.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 33,
+            "name": "Bruno C.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 77,
+            "name": "David R.",
+            "role": "P",
+            "goals": 0
+          },
+          {
+            "number": 88,
+            "name": "Biel B.",
+            "role": "",
+            "goals": 0
+          }
+        ],
+        "away": [
+          {
+            "number": 1,
+            "name": "Jofre E.",
+            "role": "P",
+            "goals": 0
+          },
+          {
+            "number": 2,
+            "name": "Noah M.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 5,
+            "name": "Ferran A.",
+            "role": "C",
+            "goals": 1
+          },
+          {
+            "number": 34,
+            "name": "Aniol O.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 79,
+            "name": "Pau P.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 87,
+            "name": "Jan Biel C.",
+            "role": "",
+            "goals": 0
+          }
+        ]
+      },
+      "staff": {
+        "home": [
+          {
+            "name": "Pol F."
+          },
+          {
+            "name": "Marc R."
+          },
+          {
+            "name": "Daniel B."
+          }
+        ],
+        "away": [
+          {
+            "name": "Xavier A."
+          },
+          {
+            "name": "Victor M."
+          }
+        ]
+      },
+      "events": [
+        {
+          "part": "1A PART",
+          "clock": "07:55",
+          "team": "home",
+          "type": "Falta d'equip",
+          "number": 21,
+          "name": "Oriol J."
+        },
+        {
+          "part": "1A PART",
+          "clock": "07:36",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "06:36",
+          "team": "away",
+          "type": "Gol",
+          "number": 5,
+          "name": "Ferran A."
+        },
+        {
+          "part": "1A PART",
+          "clock": "05:45",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "05:12",
+          "team": "away",
+          "type": "Gol",
+          "number": 2,
+          "name": "Noah M."
+        },
+        {
+          "part": "1A PART",
+          "clock": "04:10",
+          "team": "away",
+          "type": "Gol",
+          "number": 79,
+          "name": "Pau P."
+        },
+        {
+          "part": "1A PART",
+          "clock": "01:55",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "01:05",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "00:56",
+          "team": "home",
+          "type": "Falta d'equip"
+        }
+      ],
+      "stats": [
+        {
+          "label": "Faltes d'equip 1a part",
+          "home": "4",
+          "away": "2"
+        },
+        {
+          "label": "Faltes d'equip 2a part",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Targetes blaves",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Targetes vermelles",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Directes (marcades/llançades)",
+          "home": "0/0",
+          "away": "0/0"
+        },
+        {
+          "label": "Penals (marcats/llançats)",
+          "home": "0/0",
+          "away": "0/0"
+        }
+      ],
+      "videoUrl": null,
+      "videoCheckedAt": "2027-01-02T12:15:22.255Z"
+    },
+    {
+      "id": "amistos-horta-20270102-1300-feliu",
+      "date": "2027-01-02",
+      "time": "13:00",
+      "venue": "Pista Feliu i Codina (parquet)",
+      "phase": "Grup B",
+      "home": "BARÇA",
+      "away": "CLUB HOQUEI VILA-SECA",
+      "category": "Infantil",
+      "homeScore": 3,
+      "awayScore": 0,
+      "status": "live",
+      "phaseLabel": "1a part · 00:37",
+      "checkedAt": "2027-01-02T12:15:22.255Z",
+      "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/968ced4d-dfab-4ec2-bab1-e03f37d9b28c",
+      "referees": "Pau Rodríguez",
+      "lineups": {
+        "home": [
+          {
+            "number": 10,
+            "name": "Marc d.",
+            "role": "PC",
+            "goals": 0
+          },
+          {
+            "number": 15,
+            "name": "Nil P.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 17,
+            "name": "Jordi G.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 27,
+            "name": "Egoitz V.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 48,
+            "name": "Èric S.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 52,
+            "name": "Gabriel E.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 57,
+            "name": "Carlos C.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 83,
+            "name": "Pau M.",
+            "role": "",
+            "goals": 0
+          }
+        ],
+        "away": [
+          {
+            "number": 2,
+            "name": "Pol Robert S.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 3,
+            "name": "Martí M.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 7,
+            "name": "Blai R.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 10,
+            "name": "Xavi S.",
+            "role": "PC",
+            "goals": 0
+          },
+          {
+            "number": 17,
+            "name": "Nil S.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 72,
+            "name": "Biel V.",
+            "role": "",
+            "goals": 0
+          }
+        ]
+      },
+      "staff": {
+        "home": [
+          {
+            "name": "Cristina R."
+          },
+          {
+            "name": "Marta R."
+          },
+          {
+            "name": "Oriol P."
+          }
+        ],
+        "away": [
+          {
+            "name": "Andreu V."
+          },
+          {
+            "name": "Alejandro D."
+          },
+          {
+            "name": "Marc V."
+          }
+        ]
+      },
+      "events": [
+        {
+          "part": "1A PART",
+          "clock": "15:39",
+          "team": "home",
+          "type": "Gol",
+          "number": 52,
+          "name": "Gabriel E."
+        },
+        {
+          "part": "1A PART",
+          "clock": "14:52",
+          "team": "home",
+          "type": "Gol",
+          "number": 27,
+          "name": "Egoitz V."
+        },
+        {
+          "part": "1A PART",
+          "clock": "13:14",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "08:58",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "04:49",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "04:47",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1A PART",
+          "clock": "02:46",
+          "team": "home",
+          "type": "Gol",
+          "number": 15,
+          "name": "Nil P."
+        },
+        {
+          "part": "1A PART",
+          "clock": "01:32",
+          "team": "home",
+          "type": "Falta d'equip"
+        }
+      ],
+      "stats": [
+        {
+          "label": "Faltes d'equip 1a part",
+          "home": "2",
+          "away": "3"
+        },
+        {
+          "label": "Faltes d'equip 2a part",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Targetes blaves",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Targetes vermelles",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Directes (marcades/llançades)",
+          "home": "0/0",
+          "away": "0/0"
+        },
+        {
+          "label": "Penals (marcats/llançats)",
+          "home": "0/0",
+          "away": "0/0"
+        }
+      ],
+      "videoUrl": null,
+      "videoCheckedAt": "2027-01-02T12:15:22.255Z"
+    }
+  ]
 }
