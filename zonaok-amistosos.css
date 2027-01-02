@@ -574,3 +574,11 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards):is([data-visors="4"],[
 @media (hover:hover) {
   .zok-friendly-dialog .zok-training-options-head button:hover{background:#214969}
 }
+
+/* Match status has priority over the tournament's gold/personal tint, without changing its category. */
+body main.app .match.zok-friendly-card.zok-live-card .middle .score,
+body main.app #home-cards .match.zok-friendly-card.zok-live-card .middle .score{color:#087b3b!important;font-variant-numeric:tabular-nums}
+body main.app .match.zok-friendly-card.zok-live-card .middle .zok-recent-live.is-live,
+body main.app #home-cards .match.zok-friendly-card.zok-live-card .middle .zok-recent-live.is-live{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;max-width:100%;margin:2px auto 0;padding:2px 6px!important;border-radius:999px;background:#e2f5e8!important;color:#087b3b!important;font-size:clamp(10px,2.7vw,13px)!important;font-weight:850!important;line-height:1.2;white-space:nowrap}
+body main.app .match.zok-friendly-card.zok-live-card .middle .zok-recent-live.is-live span{color:#087b3b!important}
+body main.app .match.zok-friendly-card.zok-live-card .middle .zok-live-dot{display:inline-block!important;width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#159447!important}

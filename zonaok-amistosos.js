@@ -995,7 +995,7 @@ function mergeRows(local,incoming){
  return merged;
 }
 let hortaDetailPacket=null,hortaReadModule=null;
-const loadHortaDetail=()=>import('./zonaok-horta-detall.js?v=20270102-horta2');
+const loadHortaDetail=()=>import('./zonaok-horta-detall.js?v=20270102-verd1');
 function officialHortaLive(r){
  if(r?.tournament?.id!==TOURNAMENT_HORTA||r.tournament.finished||!hortaReadModule)return null;
  return hortaReadModule.hortaLiveState(hortaDetailPacket,r.tournament.fixtureId,r.home.tournamentName||r.home.name,r.away.tournamentName||r.away.name);

@@ -270,7 +270,7 @@ if(typeof document!=='undefined')(()=>{
  }
  const hortaId='vi-nadal-horta-2027';
  let hortaDetails=null,hortaDetailModule=null;
- const hortaDetailReader=()=>import('./zonaok-horta-detall.js?v=20270102-horta2');
+ const hortaDetailReader=()=>import('./zonaok-horta-detall.js?v=20270102-verd1');
  let localTournaments=[],archive=null,archiveDraftId=null;
  const archiveDraftIds=new Set(['vi-nadal-horta-2027','geieg-la-bola-2026','reus-deportiu-2026','patins-de-gel-4x4-caldes-2026','copa-ok-3x3-2027'].map(id=>'copia-'+id));
  async function loadCanonical(){
@@ -671,7 +671,7 @@ if(typeof document!=='undefined')(()=>{
       else if(f.phase!=='Grup únic')row.append(elt('small','El programa no indica els equips.'));
      }
      if(hortaMatch&&host===$('bracket')&&(f.result||live)){
-      if(live){const b=elt('span','● En joc · '+(live.phaseLabel||'Provisional'),'zok-t-horta-live');row.append(b);}
+      if(live){row.classList.add('zok-t-horta-inplay');const b=elt('span','● En joc · '+(live.phaseLabel||'Provisional'),'zok-t-horta-live');row.append(b);}
       const btn=elt('button','Detall / Acta','zok-t-horta-detail-button');btn.type='button';
       btn.onclick=()=>void hortaDetailReader().then(m=>m.openHortaDetail(f.id,{home:f.home,away:f.away,category:c.label,phase:f.phase,date:f.date,time:f.time,venue:f.venue},btn)).catch(()=>{btn.textContent='Detall no disponible';});
       row.append(btn);

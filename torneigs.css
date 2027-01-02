@@ -350,4 +350,4 @@ html body .zok-tournaments .zok-t-standings{table-layout:auto}
 html body .zok-tournaments .zok-t-standings :is(td,th){padding-inline:3px}
 html body .zok-tournaments .zok-t-standings th[scope="row"]{min-width:0;width:100%;overflow-wrap:anywhere}
 
-.zok-t-horta-detail-button{border:1px solid #ffbf48;color:#ffbf48;background:#173c58;padding:6px 9px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;min-height:32px}.zok-t-horta-live{color:#ffb6b6;font-size:14px;font-weight:750}
+.zok-t-horta-detail-button{border:1px solid #ffbf48;color:#ffbf48;background:#173c58;padding:6px 9px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;min-height:32px}.zok-t-horta-live{color:#087b3b;background:#e2f5e8;border-radius:999px;padding:3px 7px;font-size:14px;font-weight:850}.zok-t-fixture.zok-t-horta-inplay .zok-t-duel-score{color:#79e0a2!important}
