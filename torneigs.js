@@ -270,7 +270,7 @@ if(typeof document!=='undefined')(()=>{
  }
  const hortaId='vi-nadal-horta-2027';
  let hortaDetails=null,hortaDetailModule=null;
- const hortaDetailReader=()=>import('./zonaok-horta-detall.js?v=20270102-horta1');
+ const hortaDetailReader=()=>import('./zonaok-horta-detall.js?v=20270102-horta2');
  let localTournaments=[],archive=null,archiveDraftId=null;
  const archiveDraftIds=new Set(['vi-nadal-horta-2027','geieg-la-bola-2026','reus-deportiu-2026','patins-de-gel-4x4-caldes-2026','copa-ok-3x3-2027'].map(id=>'copia-'+id));
  async function loadCanonical(){

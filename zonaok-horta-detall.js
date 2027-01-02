@@ -37,7 +37,7 @@ export async function openHortaDetail(id,expected={},restore=null){
   const x=found||live||null;
   if(x&&((expected.home&&teamKey(expected.home)!==teamKey(x.home))||(expected.away&&teamKey(expected.away)!==teamKey(x.away))))throw Error('Els equips de la fitxa no coincideixen.');
   const home=x?.home||expected.home||'Local',away=x?.away||expected.away||'Visitant',current=found?null:hortaLiveState(p,id,home,away);
-  const info=x||{},score=found?found:current;
+  const info=x||{},score=found?found:current,detail=found||current;
   content.replaceChildren();const stamp=info.checkedAt?new Date(info.checkedAt).toLocaleString('ca-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}):'';
   content.append(elt('p',[info.category||expected.category,info.phase||expected.phase,info.date||expected.date,info.time||expected.time,info.venue||expected.venue].filter(Boolean).join(' · '),'horta-muted'));
   const box=elt('div',null,'horta-score');box.append(elt('b',home),elt('strong',validScore(score)?score.homeScore+'–'+score.awayScore:'– : –'),elt('b',away));content.append(box);
@@ -51,21 +51,22 @@ export async function openHortaDetail(id,expected={},restore=null){
   function view(mode){
    body.replaceChildren();for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
    if(mode==='partit'){
-     if(!found){body.append(elt('p','El detall definitiu i l’acta s’incorporaran quan els publiqui l’organització.'));return;}
+     if(!detail){body.append(elt('p','El detall definitiu i l’acta s’incorporaran quan els publiqui l’organització.'));return;}
+     if(!found)body.append(elt('p','Incidències i alineacions provisionals · darrer control, no marcador en temps real.','horta-muted'));
      const grid=elt('div',null,'horta-grid');
      for(const side of ['home','away']){
-       const s=section(teamLabel(side),table(['Núm.','Jugador/a','P/C','G'],listRows(found,side)));
-       if(found.staff?.[side]?.length){s.append(elt('h3','Cos tècnic'),table(['Nom','Funció'],found.staff[side].map(x=>[x.name,x.role])));}
+       const s=section(teamLabel(side),table(['Núm.','Jugador/a','P/C','G'],listRows(detail,side)));
+       if(detail.staff?.[side]?.length){s.append(elt('h3','Cos tècnic'),table(['Nom','Funció'],detail.staff[side].map(x=>[x.name,x.role])));}
        grid.append(s);
      }
      body.append(grid);
-     if(found.events?.length)body.append(section('Cronologia · temps de rellotge',table(['Part','Temps','Equip','Incidència'],found.events.map(e=>[e.part,e.clock,teamLabel(e.team),[e.type,e.number!=null?e.number+' · '+(e.name||''):''].filter(Boolean).join(' · ')]),'horta-timeline')));
+     if(detail.events?.length)body.append(section('Cronologia · temps de rellotge',table(['Part','Temps','Equip','Incidència'],detail.events.map(e=>[e.part,e.clock,teamLabel(e.team),[e.type,e.number!=null?e.number+' · '+(e.name||''):''].filter(Boolean).join(' · ')]),'horta-timeline')));
      else body.append(elt('p','Cronologia pendent de verificar.'));
    }else if(mode==='stats'){
-     const rows=[[found?.homeScore??current?.homeScore,'Gols',found?.awayScore??current?.awayScore],...(found?.periods||[]).map(x=>[x.home,x.label,x.away]),...(found?.stats||[]).map(x=>[x.home,x.label,x.away])];
+     const rows=[[found?.homeScore??current?.homeScore,'Gols',found?.awayScore??current?.awayScore],...(found?.periods||[]).map(x=>[x.home,x.label,x.away]),...(detail?.stats||[]).map(x=>[x.home,x.label,x.away])];
      body.append(section('Estadístiques',table([home,'',away],rows,'horta-stats')));
      if(found?.scorers?.length)body.append(section('Golejadors',table(['Núm.','Jugador/a','Equip','Gols'],found.scorers.map(p=>[p.number,p.name,teamLabel(p.team),p.goals]))));
-     if(!found)body.append(elt('p','Estadístiques definitives pendents.'));
+     if(!found)body.append(elt('p','Estadístiques provisionals · les definitives es contrastaran amb l’acta.'));
    }else if(mode==='acta'){
      const s=section('Acta del partit');
      s.append(elt('p',found?.actaRead?'Dades extretes de l’acta pública de l’organització, sense signatures.':found?.actaAvailable?'Acta pública disponible, pendent de lectura.':'Acta encara no publicada.'));

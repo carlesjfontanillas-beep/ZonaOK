@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-horta-details-v1",
-  "checkedAt": "2027-01-02T10:09:25Z",
+  "checkedAt": "2027-01-02T10:12:38Z",
   "rows": [
     {
       "id": "amistos-horta-20270102-0900-toda",
@@ -1421,9 +1421,223 @@
       "status": "live",
       "category": "Infantil",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/c4dc08ef-1b5c-4b54-b73a-af9f8f6bf2b4",
-      "phaseLabel": "1a part · 00:15",
-      "checkedAt": "2027-01-02T10:09:25Z",
-      "referees": null
+      "phaseLabel": "Descans",
+      "checkedAt": "2027-01-02T10:12:38Z",
+      "referees": null,
+      "videoUrl": null,
+      "videoCheckedAt": "2027-01-02T10:12:38Z",
+      "events": [
+        {
+          "part": "1a part",
+          "clock": "14:57",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "13:22",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "13:14",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "11:40",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "11:14",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "06:19",
+          "team": "away",
+          "type": "Gol",
+          "number": 3,
+          "name": "Martí M."
+        },
+        {
+          "part": "1a part",
+          "clock": "03:12",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "02:03",
+          "team": "away",
+          "type": "Gol",
+          "number": 2,
+          "name": "Pol Robert S."
+        }
+      ],
+      "lineups": {
+        "home": [
+          {
+            "number": 6,
+            "name": "Marti F.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 8,
+            "name": "Leo F.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 12,
+            "name": "Theo B.",
+            "role": "C",
+            "goals": 0
+          },
+          {
+            "number": 14,
+            "name": "Biel S.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 21,
+            "name": "Oriol J.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 23,
+            "name": "Jordi C.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 27,
+            "name": "Bernat M.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 33,
+            "name": "Bruno C.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 77,
+            "name": "David R.",
+            "role": "P",
+            "goals": 0
+          },
+          {
+            "number": 88,
+            "name": "Biel B.",
+            "role": "",
+            "goals": 0
+          }
+        ],
+        "away": [
+          {
+            "number": 2,
+            "name": "Pol Robert S.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 3,
+            "name": "Martí M.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 7,
+            "name": "Blai R.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 10,
+            "name": "Xavi S.",
+            "role": "PC",
+            "goals": 0
+          },
+          {
+            "number": 17,
+            "name": "Nil S.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 72,
+            "name": "Biel V.",
+            "role": "",
+            "goals": 0
+          }
+        ]
+      },
+      "staff": {
+        "home": [
+          {
+            "name": "Pol F."
+          },
+          {
+            "name": "Marc R."
+          },
+          {
+            "name": "Daniel B."
+          }
+        ],
+        "away": [
+          {
+            "name": "Andreu V."
+          },
+          {
+            "name": "Alejandro D."
+          },
+          {
+            "name": "Marc V."
+          }
+        ]
+      },
+      "stats": [
+        {
+          "label": "Faltes d'equip 1a part",
+          "home": "2",
+          "away": "4"
+        },
+        {
+          "label": "Faltes d'equip 2a part",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Targetes blaves",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Targetes vermelles",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Directes (marcades/llançades)",
+          "home": "0/0",
+          "away": "0/0"
+        },
+        {
+          "label": "Penals (marcats/llançats)",
+          "home": "0/0",
+          "away": "0/0"
+        }
+      ]
     },
     {
       "id": "amistos-horta-20270102-1100-feliu",
@@ -1438,11 +1652,240 @@
       "status": "live",
       "category": "Infantil",
       "sourceUrl": "https://torneig-nadal-ueh.vercel.app/ca/partit/aa748523-3d91-41fc-a985-2617671284a0",
-      "phaseLabel": "1a part · 04:23",
-      "checkedAt": "2027-01-02T10:09:25Z",
+      "phaseLabel": "1a part · 02:25",
+      "checkedAt": "2027-01-02T10:12:38Z",
       "referees": "MUIÑOS DURAN, ZIUMA",
       "videoUrl": null,
-      "videoCheckedAt": "2027-01-02T10:01:43Z"
+      "videoCheckedAt": "2027-01-02T10:12:38Z",
+      "events": [
+        {
+          "part": "1a part",
+          "clock": "11:44",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "11:37",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "11:35",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "10:40",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "09:57",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "09:35",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "07:50",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "06:47",
+          "team": "home",
+          "type": "Gol",
+          "number": 83,
+          "name": "Pau M."
+        },
+        {
+          "part": "1a part",
+          "clock": "05:30",
+          "team": "home",
+          "type": "Gol",
+          "number": 57,
+          "name": "Carlos C."
+        },
+        {
+          "part": "1a part",
+          "clock": "04:02",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "03:27",
+          "team": "home",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "03:25",
+          "team": "away",
+          "type": "Falta d'equip"
+        },
+        {
+          "part": "1a part",
+          "clock": "02:25",
+          "team": "home",
+          "type": "Blava",
+          "number": 48,
+          "name": "Èric S."
+        }
+      ],
+      "lineups": {
+        "home": [
+          {
+            "number": 10,
+            "name": "Marc d.",
+            "role": "PC",
+            "goals": 0
+          },
+          {
+            "number": 15,
+            "name": "Nil P.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 17,
+            "name": "Jordi G.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 27,
+            "name": "Egoitz V.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 48,
+            "name": "Èric S.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 52,
+            "name": "Gabriel E.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 57,
+            "name": "Carlos C.",
+            "role": "",
+            "goals": 1
+          },
+          {
+            "number": 83,
+            "name": "Pau M.",
+            "role": "",
+            "goals": 1
+          }
+        ],
+        "away": [
+          {
+            "number": 1,
+            "name": "Jofre E.",
+            "role": "P",
+            "goals": 0
+          },
+          {
+            "number": 2,
+            "name": "Noah M.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 5,
+            "name": "Ferran A.",
+            "role": "C",
+            "goals": 0
+          },
+          {
+            "number": 34,
+            "name": "Aniol O.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 79,
+            "name": "Pau P.",
+            "role": "",
+            "goals": 0
+          },
+          {
+            "number": 87,
+            "name": "Jan Biel C.",
+            "role": "",
+            "goals": 0
+          }
+        ]
+      },
+      "staff": {
+        "home": [
+          {
+            "name": "Oriol P."
+          },
+          {
+            "name": "Marta R."
+          },
+          {
+            "name": "Cristina R."
+          }
+        ],
+        "away": [
+          {
+            "name": "Xavier A."
+          },
+          {
+            "name": "Victor M."
+          }
+        ]
+      },
+      "stats": [
+        {
+          "label": "Faltes d'equip 1a part",
+          "home": "5",
+          "away": "5"
+        },
+        {
+          "label": "Faltes d'equip 2a part",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Targetes blaves",
+          "home": "1",
+          "away": "0"
+        },
+        {
+          "label": "Targetes vermelles",
+          "home": "0",
+          "away": "0"
+        },
+        {
+          "label": "Directes (marcades/llançades)",
+          "home": "0/0",
+          "away": "0/0"
+        },
+        {
+          "label": "Penals (marcats/llançats)",
+          "home": "0/0",
+          "away": "0/0"
+        }
+      ]
     }
   ]
 }
